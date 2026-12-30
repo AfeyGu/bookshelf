@@ -10,91 +10,91 @@
   "chapters": [
     {
       "slug": "preface-for-the-instructor",
-      "title": "Preface for the Instructor",
+      "title": "致教师",
       "start": 12,
       "end": 15,
       "kind": "front"
     },
     {
       "slug": "preface-for-the-student",
-      "title": "Preface for the Student",
+      "title": "致学生",
       "start": 16,
       "end": 16,
       "kind": "front"
     },
     {
       "slug": "acknowledgments",
-      "title": "Acknowledgments",
+      "title": "致谢",
       "start": 17,
       "end": 17,
       "kind": "front"
     },
     {
       "slug": "01-vector-spaces",
-      "title": "Chapter 1 Vector Spaces",
+      "title": "第 1 章 向量空间",
       "start": 18,
       "end": 43,
       "kind": "chapter"
     },
     {
       "slug": "02-finite-dimensional-vector-spaces",
-      "title": "Chapter 2 Finite-Dimensional Vector Spaces",
+      "title": "第 2 章 有限维向量空间",
       "start": 44,
       "end": 66,
       "kind": "chapter"
     },
     {
       "slug": "03-linear-maps",
-      "title": "Chapter 3 Linear Maps",
+      "title": "第 3 章 线性映射",
       "start": 67,
       "end": 132,
       "kind": "chapter"
     },
     {
       "slug": "04-polynomials",
-      "title": "Chapter 4 Polynomials",
+      "title": "第 4 章 多项式",
       "start": 133,
       "end": 146,
       "kind": "chapter"
     },
     {
       "slug": "05-eigenvalues-eigenvectors-and-invariant-subspaces",
-      "title": "Chapter 5 Eigenvalues, Eigenvectors, and Invariant Subspaces",
+      "title": "第 5 章 特征值、特征向量与不变子空间",
       "start": 147,
       "end": 177,
       "kind": "chapter"
     },
     {
       "slug": "06-inner-product-spaces",
-      "title": "Chapter 6 Inner Product Spaces",
+      "title": "第 6 章 内积空间",
       "start": 178,
       "end": 217,
       "kind": "chapter"
     },
     {
       "slug": "07-operators-on-inner-product-spaces",
-      "title": "Chapter 7 Operators on Inner Product Spaces",
+      "title": "第 7 章 内积空间上的算子",
       "start": 218,
       "end": 255,
       "kind": "chapter"
     },
     {
       "slug": "08-operators-on-complex-vector-spaces",
-      "title": "Chapter 8 Operators on Complex Vector Spaces",
+      "title": "第 8 章 复向量空间上的算子",
       "start": 256,
       "end": 289,
       "kind": "chapter"
     },
     {
       "slug": "09-operators-on-real-vector-spaces",
-      "title": "Chapter 9 Operators on Real Vector Spaces",
+      "title": "第 9 章 实向量空间上的算子",
       "start": 290,
       "end": 309,
       "kind": "chapter"
     },
     {
       "slug": "10-trace-and-determinant",
-      "title": "Chapter 10 Trace and Determinant",
+      "title": "第 10 章 迹与行列式",
       "start": 310,
       "end": 346,
       "kind": "chapter"

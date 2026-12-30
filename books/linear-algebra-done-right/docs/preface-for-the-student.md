@@ -1,25 +1,25 @@
-## Preface for the Student
+# 致学生
 
-You are probably about to begin your second exposure to linear algebra. Unlike your first brush with the subject, which probably emphasized Euclidean spaces and matrices, this encounter will focus on abstract vector spaces and linear maps. These terms will be defined later, so don’t worry if you do not know what they mean. This book starts from the beginning of the subject, assuming no knowledge of linear algebra. The key point is that you are about to immerse yourself in serious mathematics, with an emphasis on attaining a deep understanding of the definitions, theorems, and proofs.
+你大概即将开始第二次接触线性代数。与你第一次接触这门学科时可能强调欧几里得空间和矩阵不同，这一次我们将聚焦于抽象向量空间和线性映射。这些术语将在后面定义，所以如果你不知道它们是什么意思，不必担心。本书从这门学科的起点开始，假设读者没有线性代数知识。关键在于，你即将沉浸在严肃的数学之中，重点在于深入理解定义、定理和证明。
 
-You cannot read mathematics the way you read a novel. If you zip through a page in less than an hour, you are probably going too fast. When you encounter the phrase “as you should verify”, you should indeed do the verification, which will usually require some writing on your part. When steps are left out, you need to supply the missing pieces. You should ponder and internalize each definition. For each theorem, you should seek examples to show why each hypothesis is necessary. Discussions with other students should help.
+你不能像读小说那样读数学。如果你不到一小时就匆匆翻完一页，你很可能读得太快了。当你遇到「正如你应该验证的」这句话时，你确实应该去做验证，这通常需要你动笔写一些东西。当有步骤被省略时，你需要补上缺失的部分。你应该仔细思考并内化每一个定义。对于每个定理，你应该寻找例子来说明为什么每个假设都是必要的。与其他学生讨论应该会有所帮助。
 
-As a visual aid, definitions are in beige boxes and theorems are in blue boxes (in color versions of the book). Each theorem has a descriptive name.
+作为视觉辅助，定义放在米色框中，定理放在蓝色框中（在本书的彩色版本中）。每个定理都有一个描述性的名称。
 
-Please check the website below for additional information about the book. I may occasionally write new sections on additional topics. These new sections will be posted on the website. Your suggestions, comments, and corrections are most welcome.
+请查看下面的网站以获取关于本书的更多信息。我偶尔可能会就额外主题撰写新的章节。这些新章节将发布在网站上。非常欢迎你的建议、评论和指正。
 
-Best wishes for success and enjoyment in learning linear algebra!
+祝你在学习线性代数中取得成功并享受其中的乐趣！
 
 Sheldon Axler
 
-Mathematics Department
+数学系
 
-San Francisco State University
+旧金山州立大学
 
 San Francisco, CA 94132, USA
 
-website: linear.axler.net
+网站：linear.axler.net
 
-e-mail: linear@axler.net
+电子邮件：linear@axler.net
 
-Twitter: @AxlerLinear
+Twitter：@AxlerLinear

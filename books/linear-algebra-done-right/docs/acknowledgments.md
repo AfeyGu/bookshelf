@@ -1,14 +1,14 @@
-## Acknowledgments
+# 致谢
 
-I owe a huge intellectual debt to the many mathematicians who created linear algebra over the past two centuries. The results in this book belong to the common heritage of mathematics. A special case of a theorem may first have been proved in the nineteenth century, then slowly sharpened and improved by many mathematicians. Bestowing proper credit on all the contributors would be a difficult task that I have not undertaken. In no case should the reader assume that any theorem presented here represents my original contribution. However, in writing this book I tried to think about the best way to present linear algebra and to prove its theorems, without regard to the standard methods and proofs used in most textbooks.
+我要向过去两个世纪中创造线性代数的众多数学家致以深深的学术敬意。本书中的成果属于数学的共同遗产。一个定理的特殊情形可能最早在十九世纪得到证明，随后经过许多数学家的逐步完善与改进。对所有贡献者给予恰当的认可是一项艰巨的任务，我并未承担此项工作。读者在任何情况下都不应假定本书中呈现的任何定理代表了我的原创贡献。然而，在撰写本书时，我力求思考呈现线性代数及其定理证明的最佳方式，而不拘泥于大多数教科书所使用的标准方法与证明。
 
-Many people helped make this a better book. The two previous editions of this book were used as a textbook at about 300 universities and colleges. I received thousands of suggestions and comments from faculty and students who used the second edition. I looked carefully at all those suggestions as I was working on this edition. At first, I tried keeping track of whose suggestions I used so that those people could be thanked here. But as changes were made and then replaced with better suggestions, and as the list grew longer, keeping track of the sources of each suggestion became too complicated. And lists are boring to read anyway. Thus in lieu of a long list of people who contributed good ideas, I will just say how truly grateful I am to everyone who sent me suggestions and comments. Many many thanks!
+许多人帮助本书变得更好。本书的前两版被大约300所大学和学院用作教科书。我收到了使用第二版的教师和学生提出的数千条建议和意见。在撰写本版时，我仔细审视了所有这些建议。起初，我试图记录我采纳了谁的建议，以便在此致谢。但随着修改不断进行、又被更好的建议所取代，且名单越来越长，追踪每条建议的来源变得过于复杂。而且名单读起来也很无聊。因此，与其列出一长串贡献了良好想法的人，我只想说，我对每一位向我发送建议和意见的人由衷感激。非常感谢！
 
-Special thanks to Ken Ribet and his giant (220 students) linear algebra class at Berkeley that class-tested a preliminary version of this third edition and that sent me more suggestions and corrections than any other group.
+特别感谢 Ken Ribet 及其在 Berkeley 的大型线性代数班（220名学生），该班对本书第三版的初稿进行了课堂测试，并向我发送了比其他任何群体都多的建议和更正。
 
-Finally, I thank Springer for providing me with help when I needed it and for allowing me the freedom to make the final decisions about the content and appearance of this book. Special thanks to Elizabeth Loew for her wonderful work as editor and David Kramer for unusually skillful copyediting.
+最后，感谢 Springer 在我需要时提供帮助，并允许我自由决定本书的内容与外观。特别感谢 Elizabeth Loew 出色的编辑工作，以及 David Kramer 异常娴熟的文字编辑。
 
 ![](/images/60a2bd1a3c690d8c6dfb65d9768e953a1766f054e0edb3dfa712bbbb1efef840.jpg)
 
 ![](/images/e8533a044d867c5824db396d2fd32e22aa68c3f45b4e7b7fd4bc5a731ff7f369.jpg)  
-René Descartes explaining his work to Queen Christina of Sweden. Vector spaces are a generalization ofthe description ofa plane using two coordinates, as published by Descartes in 1637.
+René Descartes 向瑞典女王 Christina 解释他的工作。向量空间是对用两个坐标描述平面的推广，正如 Descartes 于 1637 年发表的那样。

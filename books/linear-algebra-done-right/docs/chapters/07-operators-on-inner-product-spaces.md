@@ -1,334 +1,334 @@
-# Operators on Inner Product Spaces
+# 第 7 章 内积空间上的算子
 
-The deepest results related to inner product spaces deal with the subject to which we now turn—operators on inner product spaces. By exploiting properties of the adjoint, we will develop a detailed description of several important classes of operators on inner product spaces.
+与内积空间相关的最深刻结果涉及我们现在要讨论的主题——内积空间上的算子。通过利用伴随的性质，我们将详细描述内积空间上的几类重要算子。
 
-A new assumption for this chapter is listed in the second bullet point below:
+本章的一个新假设列在下面的第二个项目符号中：
 
-7.1 Notation F, V
+7.1 记号 F，V
 
-F denotes R or C.
+F 表示 R 或 C。
 
-\- V and W denote finite-dimensional inner product spaces over F.
+- V 和 W 表示 F 上的有限维内积空间。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-adjoint
+伴随
 
-Spectral Theorem
+谱定理
 
-positive operators
+正算子
 
-isometries
+等距同构
 
-Polar Decomposition
+极分解
 
-Singular Value Decomposition
+奇异值分解
 
-## 7.A Self-Adjoint and Normal Operators
+## 7.A 自伴算子与正规算子
 
-## Adjoints
+## 伴随
 
-## 7.2 Definition adjoint, $T ^ { * }$
+## 7.2 定义 伴随，$T ^ { * }$
 
-Suppose $T \in { \mathcal { L } } ( V , W )$ . The adjoint of T is the function $T ^ { * } \colon W \to V$ such that
+假设 $T \in { \mathcal { L } } ( V , W )$。T 的伴随是函数 $T ^ { * } \colon W \to V$，使得
 
 $$
 \langle T v, w \rangle = \langle v, T ^ {*} w \rangle
 $$
 
-for every $\nu \in V$ and every $w \in W .$
+对每个 $\nu \in V$ 和每个 $w \in W .$ 成立
 
-The word adjoint has another meaning in linear algebra. We do not need the second meaning in this book. In case you encounter the second meaning for adjoint elsewhere, be warned that the two meaningsfor adjoint are unrelated to each other.
+伴随一词在线性代数中还有另一种含义。本书不需要第二种含义。如果你在其他地方遇到伴随的第二种含义，请注意伴随的这两种含义彼此无关。
 
-To see why the definition above makes sense, suppose $T \in \mathcal { L } ( V , W )$ Fix $w \in W .$ Consider the linear functional on V that maps $\nu \in V$ to $\langle T \nu , w \rangle$ ; this linear functional depends on T and w. By the Riesz Representation Theorem (6.42), there exists a unique vector in V such that this linear functional is
+为了理解上述定义为何合理，假设 $T \in \mathcal { L } ( V , W )$ 固定 $w \in W .$ 考虑 V 上把 $\nu \in V$ 映到 $\langle T \nu , w \rangle$ 的线性泛函；这个线性泛函依赖于 T 和 w。由 Riesz 表示定理（6.42），V 中存在唯一一个向量，使得该线性泛函
 
-given by taking the inner product with it. We call this unique vector $T ^ { * } w$ . In other words, $T ^ { * } w$ is the unique vector in V such that $\langle T \nu , w \rangle = \langle \nu , T ^ { * } w \rangle$ for every $\nu \in V .$
+由与该向量取内积给出。我们称这个唯一向量为 $T ^ { * } w$。换言之，$T ^ { * } w$ 是 V 中唯一满足 $\langle T \nu , w \rangle = \langle \nu , T ^ { * } w \rangle$ 对每个 $\nu \in V .$ 成立的向量
 
-## 7.3 Example Define $T \colon \mathbf { R } ^ { 3 }  \mathbf { R } ^ { 2 }$ by
+## 7.3 例 定义 $T \colon \mathbf { R } ^ { 3 }  \mathbf { R } ^ { 2 }$ 为
 
 $$
 T (x _ {1}, x _ {2}, x _ {3}) = (x _ {2} + 3 x _ {3}, 2 x _ {1}).
 $$
 
-Find a formula for $T ^ { * }$
+求 $T ^ { * }$ 的公式。
 
-Solution Here $T ^ { * }$ will be a function from ${ \bf R } ^ { 2 }$ to $\mathbf { R } ^ { 3 }$ . To compute $T ^ { * } ,$ fix a point $( y _ { 1 } , y _ { 2 } ) \in \mathbf { R } ^ { 2 }$ . Then for every $( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { R } ^ { 3 }$ we have
+解 这里 $T ^ { * }$ 将是一个从 ${ \bf R } ^ { 2 }$ 到 $\mathbf { R } ^ { 3 }$ 的函数。为计算 $T ^ { * } ,$，固定一点 $( y _ { 1 } , y _ { 2 } ) \in \mathbf { R } ^ { 2 }$。那么对每个 $( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { R } ^ { 3 }$，我们有
 
 $$
 \begin{array}{r l} & {\langle (x _ {1}, x _ {2}, x _ {3}), T ^ {*} (y _ {1}, y _ {2}) \rangle = \langle T (x _ {1}, x _ {2}, x _ {3}), (y _ {1}, y _ {2}) \rangle} \\ & {\qquad = \langle (x _ {2} + 3 x _ {3}, 2 x _ {1}), (y _ {1}, y _ {2}) \rangle} \\ & {\qquad = x _ {2} y _ {1} + 3 x _ {3} y _ {1} + 2 x _ {1} y _ {2}} \\ & {\qquad = \langle (x _ {1}, x _ {2}, x _ {3}), (2 y _ {2}, y _ {1}, 3 y _ {1}) \rangle .} \end{array}
 $$
 
-Thus
+因此
 
 $$
 T ^ {*} (y _ {1}, y _ {2}) = (2 y _ {2}, y _ {1}, 3 y _ {1}).
 $$
 
-7.4 Example Fix $u \in V$ and $x \in W .$ . Define $T \in { \mathcal { L } } ( V , W )$ by
+7.4 例 固定 $u \in V$ 和 $x \in W .$。定义 $T \in { \mathcal { L } } ( V , W )$ 为
 
 $$
 T v = \langle v, u \rangle x
 $$
 
-for every $\nu \in V .$ Find a formula for $T ^ { * } .$
+对每个 $\nu \in V .$。求 $T ^ { * } .$ 的公式。
 
-Solution Fix $w \in W .$ . Then for every $\nu \in V$ we have
+解 固定 $w \in W .$。那么对每个 $\nu \in V$，我们有
 
 $$
 \begin{array}{r l} \langle v, T ^ {*} w \rangle & = \langle T v, w \rangle \\ & = \big \langle \langle v, u \rangle x, w \big \rangle \\ & = \langle v, u \rangle \langle x, w \rangle \\ & = \big \langle v, \langle w, x \rangle u \big \rangle . \end{array}
 $$
 
-Thus
+因此
 
 $$
 T ^ {*} w = \langle w, x \rangle u.
 $$
 
-In the two examples above, $T ^ { * }$ turned out to be not just a function but a linear map. This is true in general, as shown by the next result.
+在上面两个例子中，$T ^ { * }$ 结果不仅是一个函数，而且是一个线性映射。一般情形下也是如此，如下一个结果所示。
 
-The proofs of the next two results use a common technique: flip $T ^ { * }$ from one side of an inner product to become $T$ on the other side.
+接下来两个结果的证明使用一个共同技巧：把 $T ^ { * }$ 从内积的一侧移到另一侧，成为 $T$。
 
-7.5 The adjoint is a linear map
+7.5 伴随是线性映射
 
-If $T \in { \mathcal { L } } ( V , W )$ , then $T ^ { * } \in { \mathcal { L } } ( W , V )$
+若 $T \in { \mathcal { L } } ( V , W )$，则 $T ^ { * } \in { \mathcal { L } } ( W , V )$
 
-Proof Suppose $T \in { \mathcal { L } } ( V , W )$ . Fix $w _ { 1 } , w _ { 2 } \in W .$ If $\nu \in V ,$ then
+证明 假设 $T \in { \mathcal { L } } ( V , W )$。固定 $w _ { 1 } , w _ { 2 } \in W .$。若 $\nu \in V ,$，则
 
 $$
 \begin{array}{r l} \langle v, T ^ {*} (w _ {1} + w _ {2}) \rangle & = \langle T v, w _ {1} + w _ {2} \rangle \\ & = \langle T v, w _ {1} \rangle + \langle T v, w _ {2} \rangle \\ & = \langle v, T ^ {*} w _ {1} \rangle + \langle v, T ^ {*} w _ {2} \rangle \\ & = \langle v, T ^ {*} w _ {1} + T ^ {*} w _ {2} \rangle , \end{array}
 $$
 
-which shows that $T ^ { * } ( w _ { 1 } + w _ { 2 } ) = T ^ { * } w _ { 1 } + T ^ { * } w _ { 2 }$
+这表明 $T ^ { * } ( w _ { 1 } + w _ { 2 } ) = T ^ { * } w _ { 1 } + T ^ { * } w _ { 2 }$
 
-Fix $w \in W$ and $\lambda \in \mathbf { F } . \operatorname { I f } \nu \in V ,$ then
+固定 $w \in W$ 和 $\lambda \in \mathbf { F } . \operatorname { I f } \nu \in V ,$，则
 
 $$
 \begin{array}{r l} \langle v, T ^ {*} (\lambda w) \rangle & = \langle T v, \lambda w \rangle \\ & = \bar {\lambda} \langle T v, w \rangle \\ & = \bar {\lambda} \langle v, T ^ {*} w \rangle \\ & = \langle v, \lambda T ^ {*} w \rangle , \end{array}
 $$
 
-which shows that $T ^ { * } ( \lambda w ) = \lambda T ^ { * } w$
+这表明 $T ^ { * } ( \lambda w ) = \lambda T ^ { * } w$
 
-Thus $T ^ { * }$ is a linear map, as desired.
+因此 $T ^ { * }$ 是线性映射，正如所要求的那样。
 
-7.6 Properties of the adjoint
+7.6 伴随的性质
 
-(a) $( S + T ) ^ { * } = S ^ { * } + T ^ { * }$ for all S; $T \in { \mathcal { L } } ( V , W )$ ;
+(a) 对所有 S，$( S + T ) ^ { * } = S ^ { * } + T ^ { * }$；$T \in { \mathcal { L } } ( V , W )$；
 
-(b) $( \lambda T ) ^ { * } = { \bar { \lambda } } T ^ { * }$ for all $\lambda \in \mathbf { F }$ and $T \in { \mathcal { L } } ( V , W )$ ;
+(b) 对所有 $\lambda \in \mathbf { F }$ 和 $T \in { \mathcal { L } } ( V , W )$，$( \lambda T ) ^ { * } = { \bar { \lambda } } T ^ { * }$；
 
-(c) $( T ^ { * } ) ^ { * } = T$ for all $T \in { \mathcal { L } } ( V , W )$ ;
+(c) 对所有 $T \in { \mathcal { L } } ( V , W )$，$( T ^ { * } ) ^ { * } = T$；
 
-(d) $I ^ { * } = I ,$ where I is the identity operator on $V$
+(d) $I ^ { * } = I ,$，其中 I 是 $V$ 上的恒等算子
 
-(e) $( S T ) ^ { * } = T ^ { * } S ^ { * }$ for all $T \in { \mathcal { L } } ( V , W )$ and $S \in { \mathcal { L } } ( W , U )$ (here U is an inner product space over F).
+(e) 对所有 $( S T ) ^ { * } = T ^ { * } S ^ { * }$ 和 $T \in { \mathcal { L } } ( V , W )$ 有 $S \in { \mathcal { L } } ( W , U )$（这里 U 是 F 上的内积空间）。
 
-Proof
+证明
 
-(a) Suppose S; $T \in { \mathcal { L } } ( V , W )$ . If $\nu \in V$ and $w \in W ,$ then
+(a) 设 S；$T \in { \mathcal { L } } ( V , W )$。若 $\nu \in V$ 且 $w \in W ,$，则
 
 $$
 \begin{array}{r l} \langle v, (S + T) ^ {*} w \rangle & = \langle (S + T) v, w \rangle \\ & = \langle S v, w \rangle + \langle T v, w \rangle \\ & = \langle v, S ^ {*} w \rangle + \langle v, T ^ {*} w \rangle \\ & = \langle v, S ^ {*} w + T ^ {*} w \rangle . \end{array}
 $$
 
-Thus $( S + T ) ^ { * } w = S ^ { * } w + T ^ { * } w ,$ , as desired.
+因此 $( S + T ) ^ { * } w = S ^ { * } w + T ^ { * } w ,$，正如所愿。
 
-(b) Suppose $\lambda \in \mathbf { F }$ and $T \in { \mathcal { L } } ( V , W )$ . If $\nu \in V$ and $w \in W ,$ then
+(b) 设 $\lambda \in \mathbf { F }$ 且 $T \in { \mathcal { L } } ( V , W )$。若 $\nu \in V$ 且 $w \in W ,$，则
 
 $$
 \langle v, (\lambda T) ^ {*} w \rangle = \langle \lambda T v, w \rangle = \lambda \langle T v, w \rangle = \lambda \langle v, T ^ {*} w \rangle = \langle v, \bar {\lambda} T ^ {*} w \rangle .
 $$
 
-Thus $( \lambda T ) ^ { * } w = \bar { \lambda } T ^ { * } w .$ as desired.
+因此 $( \lambda T ) ^ { * } w = \bar { \lambda } T ^ { * } w .$，正如所愿。
 
-(c) Suppose $T \in { \mathcal { L } } ( V , W )$ . If $\nu \in V$ and $w \in W ,$ , then
+(c) 设 $T \in { \mathcal { L } } ( V , W )$。若 $\nu \in V$ 且 $w \in W ,$，则
 
 $$
 \langle w, (T ^ {*}) ^ {*} v \rangle = \langle T ^ {*} w, v \rangle = \overline {{\langle v , T ^ {*} w \rangle}} = \overline {{\langle T v , w \rangle}} = \langle w, T v \rangle .
 $$
 
-Thus $( T ^ { * } ) ^ { * } \nu = T \nu .$ , as desired.
+因此 $( T ^ { * } ) ^ { * } \nu = T \nu .$，正如所愿。
 
-(d) If $\nu , u \in V ,$ then
+(d) 若 $\nu , u \in V ,$，则
 
 $$
 \langle v, I ^ {*} u \rangle = \langle I v, u \rangle = \langle v, u \rangle .
 $$
 
-Thus $I ^ { * } u = u .$ , as desired.
+因此 $I ^ { * } u = u .$，正如所愿。
 
-(e) Suppose $T \in { \mathcal { L } } ( V , W )$ and $S \in { \mathcal { L } } ( W , U )$ . If $\nu \in V$ and $u \in U ,$ then
+(e) 设 $T \in { \mathcal { L } } ( V , W )$ 且 $S \in { \mathcal { L } } ( W , U )$。若 $\nu \in V$ 且 $u \in U ,$，则
 
 $$
 \langle v, (S T) ^ {*} u \rangle = \langle S T v, u \rangle = \langle T v, S ^ {*} u \rangle = \langle v, T ^ {*} (S ^ {*} u) \rangle .
 $$
 
-Thus $( S T ) ^ { * } u = T ^ { * } ( S ^ { * } u )$ , as desired.
+因此 $( S T ) ^ { * } u = T ^ { * } ( S ^ { * } u )$，正如所愿。
 
-The next result shows the relationship between the null space and the range of a linear map and its adjoint. The symbol () used in the proof means ${ } ^ { 6 6 } \mathrm { \ddot { 1 } f }$ and only $\mathrm { i f } ^ { \dag }$ ; this symbol could also be read to mean “is equivalent to”.
+下一个结果展示了线性映射及其伴随的零空间与值域之间的关系。证明中使用的符号 () 表示 ${ } ^ { 6 6 } \mathrm { \ddot { 1 } f }$ 且仅表示 $\mathrm { i f } ^ { \dag }$；该符号也可以读作「等价于」。
 
-7.7 Null space and range of $T ^ { * }$
+7.7 $T ^ { * }$ 的零空间与值域
 
-Suppose $T \in { \mathcal { L } } ( V , W )$ . Then
+假设 $T \in { \mathcal { L } } ( V , W )$。则
 
 (a) null $T ^ { * } = ( { \mathrm { r a n g e } } T ) ^ { \perp } ;$
 
-(b) range $T ^ { * } = ( \mathrm { n u l l } T ) ^ { \perp } ;$ ;
+(b) range $T ^ { * } = ( \mathrm { n u l l } T ) ^ { \perp } ;$；
 
-(c) null $T = ( { \mathrm { r a n g e } } T ^ { * } ) ^ { \perp } { \mathrm { ; } }$ ;
+(c) null $T = ( { \mathrm { r a n g e } } T ^ { * } ) ^ { \perp } { \mathrm { ; } }$；
 
 (d) range $T = ( \mathrm { n u l l } T ^ { * } ) ^ { \perp }$
 
-Proof We begin by proving (a). Let $w \in W .$ Then
+证明 我们先证明 (a)。设 $w \in W .$。则
 
 $$
 \begin{array}{l} w \in \text { null }   T ^ {*} \iff T ^ {*} w = 0 \\ \qquad \iff \langle v, T ^ {*} w \rangle = 0 \text { for   all } v \in V \\ \qquad \iff \langle T v, w \rangle = 0 \text { for   all } v \in V \\ \qquad \iff w \in (\text { range }   T) ^ {\perp}. \end{array}
 $$
 
-Thus null $T ^ { * } = ( { \mathrm { r a n g e } } T ) ^ { \perp }$ , proving (a).
+因此 null $T ^ { * } = ( { \mathrm { r a n g e } } T ) ^ { \perp }$，这就证明了 (a)。
 
-If we take the orthogonal complement of both sides of (a), we get (d), where we have used 6.51. Replacing T with $T ^ { * }$ in (a) gives (c), where we have used 7.6(c). Finally, replacing T with $T ^ { * }$ in (d) gives (b). ■
+如果对 (a) 的两边取正交补，就得到 (d)，其中用到了 6.51。在 (a) 中用 $T ^ { * }$ 替换 T 便得到 (c)，其中用到了 7.6(c)。最后，在 (d) 中用 $T ^ { * }$ 替换 T 便得到 (b)。■
 
-## 7.8 Definition conjugate transpose
+## 7.8 定义 共轭转置
 
-The conjugate transpose of an m-by-n matrix is the n-by-m matrix obtained by interchanging the rows and columns and then taking the complex conjugate of each entry.
+一个 m 行 n 列矩阵的共轭转置，是交换其行与列、然后对每个元素取复共轭所得到的 n 行 m 列矩阵。
 
-## 7.9 Example
+## 7.9 例
 
-The conjugate transpose of the matrix $\left( \begin{array} { l l l } { 2 } & { 3 + 4 i } & { 7 } \\ { 6 } & { 5 } & { 8 i } \end{array} \right)$ is the matrix
+矩阵 $\left( \begin{array} { l l l } { 2 } & { 3 + 4 i } & { 7 } \\ { 6 } & { 5 } & { 8 i } \end{array} \right)$ 的共轭转置是矩阵
 
 $$
 \left( \begin{array}{c c} 2 & 6 \\ 3 - 4 i & 5 \\ 7 & - 8 i \end{array} \right).
 $$
 
-$I f \mathbf { F } = \mathbf { R }$ , then the conjugate transpose ofa matrix is the same as its transpose, which is the matrix obtained by interchanging the rows and columns.
+$I f \mathbf { F } = \mathbf { R }$，那么矩阵的共轭转置与其转置相同，而转置是通过交换行和列得到的矩阵。
 
-The adjoint of a linear map does not depend on a choice of basis. This explains why this book emphasizes adjoints of linear maps instead ofconjugate transposes of matrices.
+线性映射的伴随不依赖于基的选择。这解释了为什么本书强调线性映射的伴随而不是矩阵的共轭转置。
 
-The next result shows how to compute the matrix of $T ^ { * }$ from the matrix of $T .$
+下一个结果表明如何从 $T .$ 的矩阵计算 $T ^ { * }$ 的矩阵
 
-Caution: Remember that the result below applies only when we are dealing with orthonormal bases. With respect to nonorthonormal bases, the matrix of $T ^ { * }$ does not necessarily equal the conjugate transpose of the matrix of $T .$
+注意：请记住，下面的结果仅适用于我们处理标准正交基的情形。对于非标准正交基，$T ^ { * }$ 的矩阵不一定等于 $T .$ 的矩阵的共轭转置
 
-## 7.10 The matrix of $T ^ { * }$
+## 7.10 $T ^ { * }$ 的矩阵
 
-Let $T \in { \mathcal { L } } ( V , W )$ . Suppose $e _ { 1 } , \ldots , e _ { n }$ is an orthonormal basis of $V$ and $f _ { 1 } , \ldots , f _ { m }$ is an orthonormal basis of W. Then
+设 $T \in { \mathcal { L } } ( V , W )$。假设 $e _ { 1 } , \ldots , e _ { n }$ 是 $V$ 的标准正交基，且 $f _ { 1 } , \ldots , f _ { m }$ 是 W 的标准正交基。那么
 
 $$
 \mathcal {M} \big (T ^ {*}, (f _ {1}, \dots , f _ {m}), (e _ {1}, \dots , e _ {n}) \big)
 $$
 
-is the conjugate transpose of
+是……的共轭转置
 
 $$
 \mathcal {M} \big (T, (e _ {1}, \dots , e _ {n}), (f _ {1}, \dots , f _ {m}) \big).
 $$
 
-Proof In this proof, we will write ${ \mathcal { M } } ( T )$ instead of the longer expression $\mathcal { M } \big ( T , ( e _ { 1 } , \ldots , e _ { n } ) , ( f _ { 1 } , \ldots , f _ { m } ) \big )$ ; we will also write ${ \mathcal { M } } ( T ^ { * } )$ instead of $\mathcal { M } \big ( T ^ { * } , ( f _ { 1 } , \dots , f _ { m } ) , ( e _ { 1 } , \dots , e _ { n } ) \big )$
+证明 在本证明中，我们将用 ${ \mathcal { M } } ( T )$ 代替较长的表达式 $\mathcal { M } \big ( T , ( e _ { 1 } , \ldots , e _ { n } ) , ( f _ { 1 } , \ldots , f _ { m } ) \big )$；我们也将用 ${ \mathcal { M } } ( T ^ { * } )$ 代替 $\mathcal { M } \big ( T ^ { * } , ( f _ { 1 } , \dots , f _ { m } ) , ( e _ { 1 } , \dots , e _ { n } ) \big )$
 
--Recall that we obtain the $k ^ { \mathrm { { t h } } }$ column of ${ \mathcal { M } } ( T )$ by writing $T e _ { k }$ as a linear combination of the $f _ { j } \mathrm { \mathrm { ' s } } ;$ ; the scalars used in this linear combination then become the $k ^ { \mathrm { { t h } } }$ column of ${ \mathcal { M } } ( T )$ . Because $f _ { 1 } , \ldots , f _ { m }$ is an orthonormal basis of $W ,$ we know how to write $T e _ { k }$ as a linear combination of the $f _ { j } \mathrm { ' s }$ (see 6.30):
+-回忆一下，我们通过将 $T e _ { k }$ 写成 $f _ { j } \mathrm { \mathrm { ' s } } ;$ 的线性组合来得到 ${ \mathcal { M } } ( T )$ 的第 $k ^ { \mathrm { { t h } } }$ 列；这个线性组合中使用的标量随后成为 ${ \mathcal { M } } ( T )$ 的第 $k ^ { \mathrm { { t h } } }$ 列。因为 $f _ { 1 } , \ldots , f _ { m }$ 是 $W ,$ 的标准正交基，我们知道如何将 $T e _ { k }$ 写成 $f _ { j } \mathrm { ' s }$ 的线性组合（见 6.30）：
 
 $$
 T e _ {k} = \langle T e _ {k}, f _ {1} \rangle f _ {1} + \dots + \langle T e _ {k}, f _ {m} \rangle f _ {m}.
 $$
 
-Thus the entry in row $j$ , column $k$ , of ${ \mathcal { M } } ( T )$ is $\langle T e _ { k } , f _ { j } \rangle$
+因此，${ \mathcal { M } } ( T )$ 的第 $j$ 行、第 $k$ 列的元素是 $\langle T e _ { k } , f _ { j } \rangle$
 
-Replacing $T$ with $T ^ { * }$ and interchanging the roles played by the $e \mathrm { { : } } \mathrm { { s } }$ and $f ^ { \ast } { \mathbf { s } }$ , we see that the entry in row $j$ , column $k$ , of $\mathcal { M } ( T ^ { * } )$ is $\langle T ^ { * } f _ { k } , e _ { j } \rangle$ which equals $\langle f _ { k } , T e _ { j } \rangle$ , which equals $\overline { { \langle T e _ { j } , f _ { k } \rangle } }$ , which equals the complex conjugate of the entry in row $k$ , column $j$ , of ${ \mathcal { M } } ( T )$ . In other words, $\mathcal { M } ( T ^ { * } )$ is the conjugate transpose of ${ \mathcal { M } } ( T )$
+将 $T$ 替换为 $T ^ { * }$ 并交换 $e \mathrm { { : } } \mathrm { { s } }$ 与 $f ^ { \ast } { \mathbf { s } }$ 所扮演的角色，我们看到 $\mathcal { M } ( T ^ { * } )$ 的第 $j$ 行、第 $k$ 列的元素是 $\langle T ^ { * } f _ { k } , e _ { j } \rangle$，它等于 $\langle f _ { k } , T e _ { j } \rangle$，又等于 $\overline { { \langle T e _ { j } , f _ { k } \rangle } }$，还等于 ${ \mathcal { M } } ( T )$ 的第 $k$ 行、第 $j$ 列元素的复共轭。换句话说，$\mathcal { M } ( T ^ { * } )$ 是 ${ \mathcal { M } } ( T )$ 的共轭转置
 
-## Self-Adjoint Operators
+## 自伴算子
 
-Now we switch our attention to operators on inner product spaces. Thus instead of considering linear maps from V to W, we will be focusing on linear maps from V to V; recall that such linear maps are called operators.
+现在我们将注意力转向内积空间上的算子。因此，我们不再考虑从 V 到 W 的线性映射，而是关注从 V 到 V 的线性映射；回忆一下，这样的线性映射称为算子。
 
-## 7.11 Definition self-adjoint
+## 7.11 定义 自伴的
 
-An operator $T \in { \mathcal { L } } ( V )$ is called self-adjoint if $T = T ^ { * }$ . In other words, $T \in { \mathcal { L } } ( V )$ is self-adjoint if and only if
+算子 $T \in { \mathcal { L } } ( V )$ 称为自伴的，如果 $T = T ^ { * }$。换言之，$T \in { \mathcal { L } } ( V )$ 是自伴的当且仅当
 
 $$
 \langle T v, w \rangle = \langle v, T w \rangle
 $$
 
-for all $\nu , w \in V .$
+对所有 $\nu , w \in V .$ 成立。
 
-7.12 Example Suppose $T$ is the operator on $\mathbf { F } ^ { 2 }$ whose matrix (with respect to the standard basis) is
+7.12 例 设 $T$ 是 $\mathbf { F } ^ { 2 }$ 上的算子，其（关于标准基的）矩阵为
 
 $$
 \left( \begin{array}{c c} 2 & b \\ 3 & 7 \end{array} \right).
 $$
 
-Find all numbers b such that T is self-adjoint.
+求所有数 b，使得 T 是自伴的。
 
-Solution The operator T is self-adjoint if and only if $b \ = \ 3$ (because $\mathcal { M } ( T ) = \mathcal { M } ( T ^ { * } )$ if and only if $b = 3$ ; recall that ${ \mathcal { M } } ( T ^ { * } )$ is the conjugate transpose of ${ \mathcal { M } } ( T ) { \mathrm { - s e e } } 7 { \mathrm { . } } 1 0 )$ .
+解 算子 T 是自伴的当且仅当 $b \ = \ 3$（因为 $\mathcal { M } ( T ) = \mathcal { M } ( T ^ { * } )$ 当且仅当 $b = 3$；回忆 ${ \mathcal { M } } ( T ^ { * } )$ 是 ${ \mathcal { M } } ( T ) { \mathrm { - s e e } } 7 { \mathrm { . } } 1 0 )$ 的共轭转置）。
 
-You should verify that the sum of two self-adjoint operators is self-adjoint and that the product of a real scalar and a self-adjoint operator is self-adjoint.
+你应当验证：两个自伴算子之和是自伴的，且实数标量与自伴算子的乘积是自伴的。
 
-A good analogy to keep in mind (especially when $\mathbf { F } = \mathbf { C } )$ is that the adjoint on ${ \mathcal { L } } ( V )$ plays a role similar to complex conjugation on C. A complex number z is real if and only if $z = \bar { z }$ ; thus a selfadjoint operator $( T = T ^ { * } )$ is analogous to a real number.
+一个值得记住的良好类比（尤其当 $\mathbf { F } = \mathbf { C } )$ 时）是：${ \mathcal { L } } ( V )$ 上的伴随所起的作用类似于 C 上的复共轭。复数 z 是实数当且仅当 $z = \bar { z }$；因此自伴算子 $( T = T ^ { * } )$ 类似于实数。
 
-Some mathematicians use the term Hermitian instead of self-adjoint, honoring French mathematician Charles Hermite, who in 1873 published thefirst proofthat e is not a zero ofany polynomial with integer coefficients.
+一些数学家使用 Hermitian 一词而不是自伴的，以纪念法国数学家 Charles Hermite，他于 1873 年发表了第一个证明：e 不是任何整系数多项式的零点。
 
-We will see that the analogy discussed above is reflected in some important properties of self-adjoint operators, beginning with eigenvalues in the next result.
+我们将看到，上述类比反映在自伴算子的一些重要性质中，从下一个结果中的特征值开始。
 
-If $\mathbf { F } = \mathbf { R }$ , then by definition every eigenvalue is real, so the next result is interesting only when $\mathbf { F } = \mathbf { C }$
+若 $\mathbf { F } = \mathbf { R }$，则按定义每个特征值都是实数，因此下一个结果只在 $\mathbf { F } = \mathbf { C }$ 时才有意义。
 
-## 7.13 Eigenvalues of self-adjoint operators are real
+## 7.13 自伴算子的特征值是实数
 
-Every eigenvalue of a self-adjoint operator is real.
+自伴算子的每个特征值都是实数。
 
-Proof Suppose T is a self-adjoint operator on V. Let - be an eigenvalue of T, and let v be a nonzero vector in V such that $T \nu = \lambda \nu .$ . Then
+证明 设 T 是 V 上的自伴算子。设 - 是 T 的一个特征值，并设 v 是 V 中的非零向量，使得 $T \nu = \lambda \nu .$。则
 
 $$
 \lambda \| v \| ^ {2} = \langle \lambda v, v \rangle = \langle T v, v \rangle = \langle v, T v \rangle = \langle v, \lambda v \rangle = \bar {\lambda} \| v \| ^ {2}.
 $$
 
-Thus $\lambda = \bar { \lambda }$ , which means that - is real, as desired.
+因此 $\lambda = \bar { \lambda }$，这意味着 - 是实数，正如所愿。
 
-The next result is false for real inner product spaces. As an example, consider the operator $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$ that is a counterclockwise rotation of $9 0 ^ { \circ }$ around the origin; thus $T ( x , y ) = ( - y , x )$ . Obviously $T \nu$ is orthogonal to v for every $ { \boldsymbol \nu } \in { \mathbf { R } ^ { 2 } }$ , even though $T \neq 0 .$
+下一个结果对实内积空间不成立。例如，考虑算子 $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$，它是绕原点逆时针旋转 $9 0 ^ { \circ }$；因此 $T ( x , y ) = ( - y , x )$。显然，对每个 $ { \boldsymbol \nu } \in { \mathbf { R } ^ { 2 } }$，$T \nu$ 都与 v 正交，尽管 $T \neq 0 .$
 
-## 7.14 Over C, Tv is orthogonal to v for all v only for the 0 operator
+## 7.14 在 C 上，对所有 v 都有 Tv 与 v 正交只对 0 算子成立
 
-Suppose V is a complex inner product space and $T \in { \mathcal { L } } ( V )$ . Suppose
+设 V 是复内积空间，且 $T \in { \mathcal { L } } ( V )$。假设
 
 $$
 \langle T v, v \rangle = 0
 $$
 
-for all $\nu \in V .$ Then $T = 0$
+对所有 $\nu \in V .$ 成立。则 $T = 0$
 
-Proof We have
+证明 我们有
 
 $$
 \begin{array}{c} \langle T u, w \rangle = \frac {\langle T (u + w) , u + w \rangle - \langle T (u - w) , u - w \rangle}{4} \\ + \frac {\langle T (u + i w) , u + i w \rangle - \langle T (u - i w) , u - i w \rangle}{4}   i \end{array}
 $$
 
-for all $u , w \in V ,$ as can be verified by computing the right side. Note that each term on the right side is of the form $\langle T \nu , \nu \rangle$ for appropriate $\nu \in V .$ Thus our hypothesis implies that $\langle T u , w \rangle = 0$ for all u; $w \in V .$ . This implies that $T = 0 ( { \mathrm { t a k e } } w = T u )$
+对所有的 $u , w \in V ,$，这可以通过计算右侧来验证。注意右侧的每一项都具有 $\langle T \nu , \nu \rangle$ 的形式，其中 $\nu \in V .$ 是适当的。因此我们的假设蕴含对所有 u 有 $\langle T u , w \rangle = 0$；$w \in V .$。这意味着 $T = 0 ( { \mathrm { t a k e } } w = T u )$
 
-The next result is false for real inner product spaces, as shown by considering any operator on a real inner product space that is not self-adjoint.
+下一个结果对实内积空间不成立，考虑实内积空间上任何非自伴的算子即可看出这一点。
 
-7.15 Over C, $\langle T \nu , \nu \rangle$ is real for all v only for self-adjoint operators
+7.15 在 C 上，$\langle T \nu , \nu \rangle$ 对所有 v 为实数仅对自伴算子成立
 
-Suppose V is a complex inner product space and $T \in { \mathcal { L } } ( V )$ . Then T is self-adjoint if and only if
+假设 V 是复内积空间且 $T \in { \mathcal { L } } ( V )$。那么 T 是自伴的当且仅当
 
 $$
 \langle T v, v \rangle \in \mathbf {R}
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$ 成立
 
-Proof Let $\nu \in V .$ Then
+证明 令 $\nu \in V .$。那么
 
 $$
 \langle T v, v \rangle - \overline {{\langle T v , v \rangle}} = \langle T v, v \rangle - \langle v, T v \rangle = \langle T v, v \rangle - \langle T ^ {*} v, v \rangle = \langle (T - T ^ {*}) v, v \rangle .
 $$
 
-If $\left. T \nu , \nu \right. \in \mathbf { R }$ for every $\nu \in V ,$ then the left side of the equation above equals 0, so $\langle ( T - T ^ { * } ) \nu , \nu \rangle = 0$ for every $\nu \in V .$ This implies that $T - T ^ { * } = 0$ (by 7.14). Hence T is self-adjoint.
+如果对每个 $\nu \in V ,$ 有 $\left. T \nu , \nu \right. \in \mathbf { R }$，那么上述方程的左侧等于 0，所以对每个 $\nu \in V .$ 有 $\langle ( T - T ^ { * } ) \nu , \nu \rangle = 0$。这意味着 $T - T ^ { * } = 0$（由 7.14）。因此 T 是自伴的。
 
-Conversely, if T is self-adjoint, then the right side of the equation above equals 0, so $\langle T \nu , \nu \rangle = { \overline { { \langle T \nu , \nu \rangle } } }$ for every $\nu \in V .$ This implies that $\left. T \nu , \nu \right. \in \mathbf { R }$ for every $\nu \in V ,$ as desired. ■
+反之，如果 T 是自伴的，那么上述方程的右侧等于 0，所以对每个 $\nu \in V .$ 有 $\langle T \nu , \nu \rangle = { \overline { { \langle T \nu , \nu \rangle } } }$。这意味着对每个 $\nu \in V ,$ 有 $\left. T \nu , \nu \right. \in \mathbf { R }$，正如所愿。■
 
-On a real inner product space V, a nonzero operator T might satisfy $\langle T \nu , \nu \rangle = 0$ for all $\nu \in V .$ However, the next result shows that this cannot happen for a self-adjoint operator.
+在实内积空间 V 上，非零算子 T 可能对所有 $\nu \in V .$ 满足 $\langle T \nu , \nu \rangle = 0$。然而，下一个结果表明这对自伴算子不可能发生。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-7.16 If $T = T^{*}$ and $\langle Tv, v \rangle = 0$ for all $v$, then $T = 0$. Suppose $T$ is a self-adjoint operator on $V$ such that $\langle Tv, v \rangle = 0$ for all $v \in V$. Then $T = 0$.
+7.16 若对所有 $v$ 都有 $T = T^{*}$ 且 $\langle Tv, v \rangle = 0$，则 $T = 0$。假设 $T$ 是 $V$ 上的自伴算子，且对所有 $v \in V$ 都有 $\langle Tv, v \rangle = 0$。则 $T = 0$。
 </div>
 
-Proof We have already proved this (without the hypothesis that T is selfadjoint) when V is a complex inner product space (see 7.14). Thus we can assume that V is a real inner product space. If u; $w \in V ,$ , then
+证明 当 V 是复内积空间时，我们已经证明了这一点（无需假设 T 是自伴的）（见 7.14）。因此我们可以假设 V 是实内积空间。若 u；$w \in V ,$，则
 
 ## 7.17
 
@@ -336,267 +336,267 @@ $$
 \langle T u, w \rangle = \frac {\langle T (u + w) , u + w \rangle - \langle T (u - w) , u - w \rangle}{4};
 $$
 
-this is proved by computing the right side using the equation
+这可以通过使用方程
 
 $$
 \langle T w, u \rangle = \langle w, T u \rangle = \langle T u, w \rangle ,
 $$
 
-where the first equality holds because T is self-adjoint and the second equality holds because we are working in a real inner product space.
+计算右侧来证明，其中第一个等号成立是因为 T 是自伴的，第二个等号成立是因为我们在实内积空间中工作。
 
-Each term on the right side of 7.17 is of the form $\langle T \nu , \nu \rangle$ for appropriate v. Thus $\langle T u , w \rangle = 0$ for all $u , w \in V .$ . This implies that $T = 0 ( { \mathrm { t a k e } } w = T u )$ .
+7.17 右侧的每一项都具有 $\langle T \nu , \nu \rangle$ 的形式，其中 v 取适当的值。因此对所有 $u , w \in V .$ 都有 $\langle T u , w \rangle = 0$。这意味着 $T = 0 ( { \mathrm { t a k e } } w = T u )$。
 
-## Normal Operators
+## 正规算子
 
-## 7.18 Definition normal
+## 7.18 定义 正规
 
-\- An operator on an inner product space is called normal if it commutes with its adjoint.
+- 内积空间上的算子如果与其伴随可交换，则称为正规的。
 
-\- In other words, $T \in { \mathcal { L } } ( V )$ is normal if
+- 换言之，$T \in { \mathcal { L } } ( V )$ 是正规的，如果
 
 $$
 T T ^ {*} = T ^ {*} T.
 $$
 
-Obviously every self-adjoint operator is normal, because if T is self-adjoint then $T ^ { * } = T .$
+显然每个自伴算子都是正规的，因为如果 T 是自伴的，则 $T ^ { * } = T .$
 
-7.19 Example Let $T$ be the operator on $\mathbf { F } ^ { 2 }$ whose matrix (with respect to the standard basis) is
+7.19 例 设 $T$ 是 $\mathbf { F } ^ { 2 }$ 上的算子，其（关于标准基的）矩阵为
 
 $$
 \left( \begin{array}{c c} 2 & - 3 \\ 3 & 2 \end{array} \right).
 $$
 
-Show that T is not self-adjoint and that T is normal.
+证明 T 不是自伴的，且 T 是正规的。
 
-Solution This operator is not self-adjoint because the entry in row 2, column 1 (which equals 3) does not equal the complex conjugate of the entry in row 1, column 2 (which equals 3).
+解 这个算子不是自伴的，因为第 2 行第 1 列的条目（等于 3）不等于第 1 行第 2 列的条目（等于 3）的复共轭。
 
-The matrix of $T T ^ { * }$ equals
+$T T ^ { * }$ 的矩阵等于
 
 $$
 \left( \begin{array}{c c} 2 & - 3 \\ 3 & 2 \end{array} \right) \left( \begin{array}{c c} 2 & 3 \\ - 3 & 2 \end{array} \right), \text {   which   equals   } \left( \begin{array}{c c} 1 3 & 0 \\ 0 & 1 3 \end{array} \right).
 $$
 
-Similarly, the matrix of $T ^ { * } T$ equals
+类似地，$T ^ { * } T$ 的矩阵等于
 
 $$
 \left( \begin{array}{c c} 2 & 3 \\ - 3 & 2 \end{array} \right) \left( \begin{array}{c c} 2 & - 3 \\ 3 & 2 \end{array} \right), \text {   which   equals   } \left( \begin{array}{c c} 1 3 & 0 \\ 0 & 1 3 \end{array} \right).
 $$
 
-Because $T T ^ { * }$ and $T ^ { * } T$ have the same matrix, we see that $T T ^ { * } = T ^ { * } T .$ Thus T is normal.
+因为 $T T ^ { * }$ 和 $T ^ { * } T$ 有相同的矩阵，我们看到 $T T ^ { * } = T ^ { * } T .$ 因此 T 是正规的。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-The next result implies that null $T =$ null $T^{*}$ for every normal operator $T$.
+下一个结果表明，对每个正规算子 $T$，都有 null $T =$ null $T^{*}$。
 </div>
 
-In the next section we will see why normal operators are worthy of special attention.
+在下一节中，我们将看到为什么正规算子值得特别关注。
 
-The next result provides a simple characterization of normal operators.
+下一个结果给出了正规算子的一个简单刻画。
 
-## 7.20 T is normal if and only if $\| T \nu \| = \| T ^ { * } \nu \|$ for all v
+## 7.20 T 是正规的当且仅当对所有 v 都有 $\| T \nu \| = \| T ^ { * } \nu \|$
 
-An operator $T \in { \mathcal { L } } ( V )$ is normal if and only if
+算子 $T \in { \mathcal { L } } ( V )$ 是正规的当且仅当
 
 $$
 \| T v \| = \| T ^ {*} v \|
 $$
 
-for all $\nu \in V .$
+对所有 $\nu \in V .$
 
-Proof Let $T \in { \mathcal { L } } ( V )$ . We will prove both directions of this result at the same time. Note that
+证明 设 $T \in { \mathcal { L } } ( V )$。我们将同时证明这个结果的两个方向。注意
 
 $$
 \begin{array}{l} T \text {   is   normal   } \Longleftrightarrow T ^ {*} T - T T ^ {*} = 0 \\ \qquad \Longleftrightarrow \langle (T ^ {*} T - T T ^ {*}) v, v \rangle = 0 \quad \text { for   all   } v \in V \\ \qquad \Longleftrightarrow \langle T ^ {*} T v, v \rangle = \langle T T ^ {*} v, v \rangle \quad \text { for   all   } v \in V \\ \qquad \Longleftrightarrow \| T v \| ^ {2} = \| T ^ {*} v \| ^ {2} \quad \text { for   all   } v \in V, \end{array}
 $$
 
-where we used 7.16 to establish the second equivalence (note that the operator $T ^ { * } T - T T ^ { * }$ is self-adjoint). The equivalence of the first and last conditions above gives the desired result. ■
+其中我们使用了 7.16 来确立第二个等价关系（注意算子 $T ^ { * } T - T T ^ { * }$ 是自伴的）。上述第一个条件与最后一个条件的等价性给出了所需结果。■
 
-Compare the next corollary to Exercise 2. That exercise states that the eigenvalues of the adjoint of each operator are equal (as a set) to the complex conjugates of the eigenvalues of the operator. The exercise says nothing about eigenvectors, because an operator and its adjoint may have different eigenvectors. However, the next corollary implies that a normal operator and its adjoint have the same eigenvectors.
+将下一个推论与习题 2 进行比较。该习题指出，每个算子的伴随的特征值（作为集合）等于该算子的特征值的复共轭。该习题没有提及特征向量，因为一个算子与其伴随可能具有不同的特征向量。然而，下一个推论表明，正规算子与其伴随具有相同的特征向量。
 
-## 7.21 For T normal, T and $T ^ { * }$ have the same eigenvectors
+## 7.21 对于正规的 T，T 与 $T ^ { * }$ 具有相同的特征向量
 
-Suppose $T \in { \mathcal { L } } ( V )$ is normal and $\nu \in V$ is an eigenvector of $T$ with eigenvalue -. Then v is also an eigenvector of $T ^ { * }$ with eigenvalue $\bar { \lambda }$
+假设 $T \in { \mathcal { L } } ( V )$ 是正规的，且 $\nu \in V$ 是 $T$ 的特征向量，特征值为 -。那么 v 也是 $T ^ { * }$ 的特征向量，特征值为 $\bar { \lambda }$
 
-Proof Because $T$ is normal, so is $T - \lambda I ,$ as you should verify. Using 7.20, we have
+证明 因为 $T$ 是正规的，所以 $T - \lambda I ,$ 也是正规的，这一点你应该验证。利用 7.20，我们有
 
 $$
 0 = \| (T - \lambda I) v \| = \| (T - \lambda I) ^ {*} v \| = \| (T ^ {*} - \bar {\lambda} I) v \|.
 $$
 
-Hence v is an eigenvector of $T ^ { * }$ with eigenvalue $\bar { \lambda }$ , as desired.
+因此 v 是 $T ^ { * }$ 的特征向量，特征值为 $\bar { \lambda }$，正如所需。
 
-Because every self-adjoint operator is normal, the next result applies in particular to self-adjoint operators.
+因为每个自伴算子都是正规的，所以下一个结果特别适用于自伴算子。
 
-## 7.22 Orthogonal eigenvectors for normal operators
+## 7.22 正规算子的正交特征向量
 
-Suppose $T \in { \mathcal { L } } ( V )$ is normal. Then eigenvectors of $T$ corresponding to distinct eigenvalues are orthogonal.
+假设 $T \in { \mathcal { L } } ( V )$ 是正规的。那么 $T$ 对应于不同特征值的特征向量是正交的。
 
-Proof Suppose ˛; $\beta$ are distinct eigenvalues of T, with corresponding eigenvectors u; v. Thus $T u = \alpha u$ and $T \nu = \beta \nu$ . From 7.21 we have $T ^ { * } \nu = \bar { \beta } \nu$ Thus
+证明 假设 α；$\beta$ 是 T 的不同特征值，对应的特征向量为 u；v。于是 $T u = \alpha u$ 且 $T \nu = \beta \nu$。由 7.21 我们有 $T ^ { * } \nu = \bar { \beta } \nu$。因此
 
 $$
 \begin{array}{r l} & {(\alpha - \beta) \langle u, v \rangle = \langle \alpha u, v \rangle - \langle u, \bar {\beta} v \rangle} \\ & {\qquad = \langle T u, v \rangle - \langle u, T ^ {*} v \rangle} \\ & {\qquad = 0.} \end{array}
 $$
 
-Because $\alpha \neq \beta$ , the equation above implies that $\langle u , \nu \rangle = 0$ . Thus u and v are orthogonal, as desired. ■
+因为 $\alpha \neq \beta$，上述等式蕴含 $\langle u , \nu \rangle = 0$。因此 u 和 v 正交，正如所愿。■
 
-## EXERCISES 7.A
+## 习题 7.A
 
-1 Suppose n is a positive integer. Define $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ by
+1 假设 n 是正整数。定义 $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ 为
 
 $$
 T (z _ {1}, \dots , z _ {n}) = (0, z _ {1}, \dots , z _ {n - 1}).
 $$
 
-Find a formula for $T ^ { * } ( z _ { 1 } , \ldots , z _ { n } )$
+求 $T ^ { * } ( z _ { 1 } , \ldots , z _ { n } )$ 的公式。
 
-2 Suppose $T \in { \mathcal { L } } ( V )$ and $\lambda \in \mathbf { F }$ . Prove that - is an eigenvalue of T if and only if $\bar { \lambda }$ is an eigenvalue of $T ^ { * }$
+2 假设 $T \in { \mathcal { L } } ( V )$ 且 $\lambda \in \mathbf { F }$。证明 - 是 T 的特征值当且仅当 $\bar { \lambda }$ 是 $T ^ { * }$ 的特征值。
 
-3 Suppose $T \in { \mathcal { L } } ( V )$ and U is a subspace of V. Prove that U is invariant under T if and only if $U ^ { \perp }$ is invariant under $T ^ { * }$
+3 假设 $T \in { \mathcal { L } } ( V )$ 且 U 是 V 的子空间。证明 U 在 T 下不变当且仅当 $U ^ { \perp }$ 在 $T ^ { * }$ 下不变。
 
-4 Suppose $T \in { \mathcal { L } } ( V , W )$ . Prove that
+4 假设 $T \in { \mathcal { L } } ( V , W )$。证明
 
-(a) T is injective if and only if $T ^ { * }$ is surjective;
+(a) T 是单射的当且仅当 $T ^ { * }$ 是满射的；
 
-(b) T is surjective if and only if $T ^ { * }$ is injective.
+(b) T 是满射的当且仅当 $T ^ { * }$ 是单射的。
 
-5 Prove that
+5 证明
 
 $$
 \dim \operatorname{null} T ^ {*} = \dim \operatorname{null} T + \dim W - \dim V
 $$
 
-and
+以及
 
 $$
 \dim \text { range } T ^ {*} = \dim \text { range } T
 $$
 
-for every $T \in { \mathcal { L } } ( V , W )$
+对每个 $T \in { \mathcal { L } } ( V , W )$ 成立。
 
-6 Make $\mathcal { P } _ { 2 } ( \mathbf { R } )$ into an inner product space by defining
+6 通过定义
 
 $$
 \langle p, q \rangle = \int_ {0} ^ {1} p (x) q (x) d x.
 $$
 
-Define $T \in \mathcal { L } \big ( \mathcal { P } _ { 2 } ( { \bf R } ) \big )$ by $T ( a _ { 0 } + a _ { 1 } x + a _ { 2 } x ^ { 2 } ) = a _ { 1 } x .$
+使 $\mathcal { P } _ { 2 } ( \mathbf { R } )$ 成为内积空间。定义 $T \in \mathcal { L } \big ( \mathcal { P } _ { 2 } ( { \bf R } ) \big )$ 为 $T ( a _ { 0 } + a _ { 1 } x + a _ { 2 } x ^ { 2 } ) = a _ { 1 } x .$
 
-(a) Show that T is not self-adjoint.
+(a) 证明 T 不是自伴的。
 
-(b) The matrix of T with respect to the basis $( 1 , x , x ^ { 2 } )$ is
+(b) T 关于基 $( 1 , x , x ^ { 2 } )$ 的矩阵是
 
 $$
 \left( \begin{array}{c c c} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{array} \right).
 $$
 
-This matrix equals its conjugate transpose, even though T is not self-adjoint. Explain why this is not a contradiction.
+该矩阵等于其共轭转置，尽管 T 不是自伴的。解释为什么这并不矛盾。
 
-7 Suppose $S , T \in { \mathcal { L } } ( V )$ are self-adjoint. Prove that ST is self-adjoint if and only if $S T = T S$
+7 设 $S , T \in { \mathcal { L } } ( V )$ 是自伴的。证明 ST 是自伴的当且仅当 $S T = T S$
 
-8 Suppose V is a real inner product space. Show that the set of self-adjoint operators on V is a subspace of ${ \mathcal { L } } ( V )$
+8 设 V 是实内积空间。证明 V 上自伴算子的集合是 ${ \mathcal { L } } ( V )$ 的子空间。
 
-9 Suppose V is a complex inner product space with $V \neq \{ 0 \}$ . Show that the set of self-adjoint operators on V is not a subspace of ${ \mathcal { L } } ( V )$
+9 设 V 是复内积空间，且 $V \neq \{ 0 \}$。证明 V 上自伴算子的集合不是 ${ \mathcal { L } } ( V )$ 的子空间。
 
-10 Suppose dim $V \geq 2$ . Show that the set of normal operators on V is not a subspace of ${ \mathcal { L } } ( V )$
+10 设 dim $V \geq 2$。证明 V 上正规算子的集合不是 ${ \mathcal { L } } ( V )$ 的子空间。
 
-11 Suppose $P \in { \mathcal { L } } ( V )$ is such that $P ^ { 2 } = P$ . Prove that there is a subspace U of V such that $P = P _ { U }$ if and only if P is self-adjoint.
+11 设 $P \in { \mathcal { L } } ( V )$ 满足 $P ^ { 2 } = P$。证明存在 V 的子空间 U 使得 $P = P _ { U }$ 当且仅当 P 是自伴的。
 
-12 Suppose that T is a normal operator on V and that 3 and 4 are eigenvalues of T. Prove that there exists a vector $\nu \in V$ such that $\| \nu \| = { \sqrt { 2 } }$ and $\| T \nu \| = 5$
+12 设 T 是 V 上的正规算子，且 3 和 4 是 T 的特征值。证明存在向量 $\nu \in V$ 使得 $\| \nu \| = { \sqrt { 2 } }$ 且 $\| T \nu \| = 5$
 
-13 Give an example of an operator $T \in \mathcal { L } ( \mathbf { C } ^ { 4 } )$ such that T is normal but not self-adjoint.
+13 给出一个算子 $T \in \mathcal { L } ( \mathbf { C } ^ { 4 } )$ 的例子，使得 T 是正规的但不是自伴的。
 
-14 Suppose T is a normal operator on V. Suppose also that v; $w \in V$ satisfy the equations
+14 设 T 是 V 上的正规算子。又设 v；$w \in V$ 满足方程
 
 $$
 \| v \| = \| w \| = 2, \quad T v = 3 v, \quad T w = 4 w.
 $$
 
-Show that $\| T ( \nu + w ) \| = 1 0$
+证明 $\| T ( \nu + w ) \| = 1 0$
 
-15 Fix $u , x \in V .$ Define $T \in { \mathcal { L } } ( V )$ by
+15 固定 $u , x \in V .$ 定义 $T \in { \mathcal { L } } ( V )$ 为
 
 $$
 T v = \langle v, u \rangle x
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$
 
-(a) Suppose $\mathbf { F } = \mathbf { R }$ . Prove that $T$ is self-adjoint if and only if $u , x$ is linearly dependent.
+(a) 假设 $\mathbf { F } = \mathbf { R }$。证明 $T$ 是自伴的当且仅当 $u , x$ 线性相关。
 
-(b) Prove that T is normal if and only if u; x is linearly dependent.
+(b) 证明 T 是正规的当且仅当 u; x 线性相关。
 
-Suppose $T \in { \mathcal { L } } ( V )$ is normal. Prove that
+假设 $T \in { \mathcal { L } } ( V )$ 是正规的。证明
 
 $$
 \text { range } T = \text { range } T ^ {*}.
 $$
 
-17 Suppose $T \in { \mathcal { L } } ( V )$ is normal. Prove that
+17 假设 $T \in { \mathcal { L } } ( V )$ 是正规的。证明
 
 $$
 \text { null } T ^ {k} = \text { null } T \quad \text { and } \quad \text { range } T ^ {k} = \text { range } T
 $$
 
-for every positive integer k.
+对每个正整数 k。
 
-18 Prove or give a counterexample: If $T \in { \mathcal { L } } ( V )$ and there exists an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V such that $\| T e _ { j } \| = \| T ^ { * } e _ { j } \|$ for each $j$ , then T is normal.
+18 证明或给出反例：如果 $T \in { \mathcal { L } } ( V )$ 且存在 V 的一个标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 使得对每个 $j$ 都有 $\| T e _ { j } \| = \| T ^ { * } e _ { j } \|$，那么 T 是正规的。
 
-19 Suppose $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ is normal and $T ( 1 , 1 , 1 ) \ : = \ : ( 2 , 2 , 2 )$ . Suppose $( z _ { 1 } , z _ { 2 } , z _ { 3 } ) \in \mathrm { n u l l } \ T .$ Prove that $z _ { 1 } + z _ { 2 } + z _ { 3 } = 0$
+19 假设 $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ 是正规的且 $T ( 1 , 1 , 1 ) \ : = \ : ( 2 , 2 , 2 )$。假设 $( z _ { 1 } , z _ { 2 } , z _ { 3 } ) \in \mathrm { n u l l } \ T .$ 证明 $z _ { 1 } + z _ { 2 } + z _ { 3 } = 0$
 
-20 Suppose $T \in { \mathcal { L } } ( V , W )$ and $\mathbf { F } = \mathbf { R }$ . Let $\Phi _ { V }$ be the isomorphism from V onto the dual space $V ^ { \prime }$ given by Exercise 17 in Section 6.B, and let $\Phi _ { W }$ be the corresponding isomorphism from $W$ onto $W ^ { \prime } .$ . Show that if $\Phi _ { V }$ and $\Phi _ { W }$ are used to identify $V$ and W with $V ^ { \prime }$ and $W ^ { \prime } ,$ then $T ^ { * }$ is identified with the dual map $T ^ { \prime } .$ More precisely, show that $\Phi _ { V } \circ T ^ { * } = T ^ { \prime } \circ \Phi _ { W } .$
+20 设 $T \in { \mathcal { L } } ( V , W )$ 且 $\mathbf { F } = \mathbf { R }$。令 $\Phi _ { V }$ 为 6.B 节习题 17 给出的从 V 到对偶空间 $V ^ { \prime }$ 的同构，并令 $\Phi _ { W }$ 为从 $W$ 到 $W ^ { \prime } .$ 的相应同构。证明：如果用 $\Phi _ { V }$ 和 $\Phi _ { W }$ 将 $V$ 和 W 分别等同于 $V ^ { \prime }$ 和 $W ^ { \prime } ,$，那么 $T ^ { * }$ 等同于对偶映射 $T ^ { \prime } .$。更确切地说，证明 $\Phi _ { V } \circ T ^ { * } = T ^ { \prime } \circ \Phi _ { W } .$
 
-21 Fix a positive integer n. In the inner product space of continuous realvalued functions on $[ - \pi , \pi ]$ with inner product
+21 固定正整数 n。在 $[ - \pi , \pi ]$ 上连续实值函数的内积空间（内积为
 
 $$
 \langle f, g \rangle = \int_ {- \pi} ^ {\pi} f (x) g (x) d x,
 $$
 
-let
+）中，令
 
 $$
 V = \operatorname{span} (1, \cos x, \cos 2 x, \dots , \cos n x, \sin x, \sin 2 x, \dots , \sin n x).
 $$
 
-(a) Define $D \in { \mathcal { L } } ( V )$ by $D f = f ^ { \prime } .$ Show that $D ^ { * } = - D$ . Conclude that $D$ is normal but not self-adjoint.
+(a) 通过 $D f = f ^ { \prime } .$ 定义 $D \in { \mathcal { L } } ( V )$。证明 $D ^ { * } = - D$。由此得出 $D$ 是正规的但不是自伴的。
 
-(b) Define $T \in { \mathcal { L } } ( V )$ by $T f = f ^ { \prime \prime } .$ Show that T is self-adjoint.
+(b) 通过 $T f = f ^ { \prime \prime } .$ 定义 $T \in { \mathcal { L } } ( V )$。证明 T 是自伴的。
 
-## 7.B The Spectral Theorem
+## 7.B 谱定理
 
-Recall that a diagonal matrix is a square matrix that is 0 everywhere except possibly along the diagonal. Recall also that an operator on V has a diagonal matrix with respect to a basis if and only if the basis consists of eigenvectors of the operator (see 5.41).
+回忆一下，对角矩阵是除对角线外处处为 0 的方阵。还要回忆，V 上的算子在某个基下具有对角矩阵，当且仅当该基由该算子的特征向量组成（见 5.41）。
 
-The nicest operators on V are those for which there is an orthonormal basis of V with respect to which the operator has a diagonal matrix. These are precisely the operators $T \in { \mathcal { L } } ( V )$ such that there is an orthonormal basis of V consisting of eigenvectors of T. Our goal in this section is to prove the Spectral Theorem, which characterizes these operators as the normal operators when $\mathbf { F } = \mathbf { C }$ and as the self-adjoint operators when $\mathbf { F } = \mathbf { R }$ . The Spectral Theorem is probably the most useful tool in the study of operators on inner product spaces.
+V 上最好的算子是那些存在 V 的一个标准正交基，使得该算子关于这个基具有对角矩阵的算子。这些恰好是满足以下条件的算子 $T \in { \mathcal { L } } ( V )$：存在由 T 的特征向量组成的 V 的标准正交基。本节的目标是证明谱定理，该定理将这些算子刻画为当 $\mathbf { F } = \mathbf { C }$ 时的正规算子以及当 $\mathbf { F } = \mathbf { R }$ 时的自伴算子。谱定理大概是研究内积空间上算子时最有用的工具。
 
-Because the conclusion of the Spectral Theorem depends on F, we will break the Spectral Theorem into two pieces, called the Complex Spectra Theorem and the Real Spectral Theorem. As is often the case in linear algebra, complex vector spaces are easier to deal with than real vector spaces. Thus we present the Complex Spectral Theorem first.
+由于谱定理的结论依赖于 F，我们将把谱定理分成两部分，称为复谱定理和实谱定理。正如线性代数中常见的情形，复向量空间比实向量空间更容易处理。因此我们先介绍复谱定理。
 
-## The Complex Spectral Theorem
+## 复谱定理
 
-The key part of the Complex Spectral Theorem (7.24) states that if $\mathbf { F } = \mathbf { C }$ and $T \in { \mathcal { L } } ( V )$ is normal, then T has a diagonal matrix with respect to some orthonormal basis of V. The next example illustrates this conclusion.
+复谱定理（7.24）的关键部分指出，如果 $\mathbf { F } = \mathbf { C }$ 且 $T \in { \mathcal { L } } ( V )$ 是正规的，那么 T 关于 V 的某个标准正交基具有对角矩阵。下面的例子说明了这一结论。
 
-7.23 Example Consider the normal operator $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$ from Example 7.19, whose matrix (with respect to the standard basis) is
+7.23 例 考虑例 7.19 中的正规算子 $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$，其（关于标准基的）矩阵为
 
 $$
 \left( \begin{array}{c c} 2 & - 3 \\ 3 & 2 \end{array} \right).
 $$
 
-As you can verify, $\textstyle { \frac { ( i , 1 ) } { \sqrt { 2 } } } , { \frac { ( - i , 1 ) } { \sqrt { 2 } } }$ is an orthonormal basis of $\mathbf { C } ^ { 2 }$ consisting of eigenvectors of T, and with respect to this basis the matrix of T is the diagonal matrix
+正如你可以验证的，$\textstyle { \frac { ( i , 1 ) } { \sqrt { 2 } } } , { \frac { ( - i , 1 ) } { \sqrt { 2 } } }$ 是由 T 的特征向量组成的 $\mathbf { C } ^ { 2 }$ 的标准正交基，并且关于这个基，T 的矩阵是对角矩阵
 
 $$
 \left( \begin{array}{c c} 2 + 3 i & 0 \\ 0 & 2 - 3 i \end{array} \right).
 $$
 
-In the next result, the equivalence of (b) and (c) is easy (see 5.41). Thus we prove only that (c) implies (a) and that (a) implies (c).
+在下一个结果中，(b) 与 (c) 的等价性是容易的（见 5.41）。因此我们只证明 (c) 蕴含 (a) 以及 (a) 蕴含 (c)。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-7.24 Complex Spectral Theorem
-Suppose $\mathbf{F} = \mathbf{C}$ and $T \in \mathcal{L}(V)$. Then the following are equivalent:
-(a) $T$ is normal.
-(b) $V$ has an orthonormal basis consisting of eigenvectors of $T$.
-(c) $T$ has a diagonal matrix with respect to some orthonormal basis of $V$.
+7.24 复谱定理
+假设 $\mathbf{F} = \mathbf{C}$ 且 $T \in \mathcal{L}(V)$。则以下条件等价：
+(a) $T$ 是正规的。
+(b) $V$ 有一个由 $T$ 的特征向量组成的标准正交基。
+(c) $T$ 关于 $V$ 的某个标准正交基有对角矩阵。
 </div>
 
-Proof First suppose (c) holds, so $T$ has a diagonal matrix with respect to some orthonormal basis of V. The matrix of $T ^ { * }$ (with respect to the same basis) is obtained by taking the conjugate transpose of the matrix of $T$ ; hence $T ^ { * }$ also has a diagonal matrix. Any two diagonal matrices commute; thus $T$ commutes with $T ^ { * } ,$ which means that $T$ is normal. In other words, (a) holds.
+证明 首先假设 (c) 成立，于是 $T$ 关于 V 的某个标准正交基有对角矩阵。$T ^ { * }$ 的矩阵（关于同一组基）可通过取 $T$ 的矩阵的共轭转置得到；因此 $T ^ { * }$ 也有对角矩阵。任意两个对角矩阵可交换；于是 $T$ 与 $T ^ { * } ,$ 可交换，这意味着 $T$ 是正规的。换言之，(a) 成立。
 
-Now suppose (a) holds, so $T$ is normal. By Schur’s Theorem (6.38), there is an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of $V$ with respect to which T has an upper-triangular matrix. Thus we can write
+现在假设 (a) 成立，于是 $T$ 是正规的。由舒尔定理（6.38），存在 $V$ 的一个标准正交基 $e _ { 1 } , \ldots , e _ { n }$，使得 T 关于该基有上三角矩阵。于是我们可以写出
 
 $$
 \mathcal {M} \big (T, (e _ {1}, \ldots , e _ {n}) \big) = \left( \begin{array}{c c c} a _ {1, 1} & \ldots & a _ {1, n} \\ & \ddots & \vdots \\ 0 & & a _ {n, n} \end{array} \right).
@@ -604,391 +604,391 @@ $$
 
 ## 7.25
 
-We will show that this matrix is actually a diagonal matrix.
+我们将证明这个矩阵实际上是对角矩阵。
 
-We see from the matrix above that
+从上面的矩阵我们看到
 
 $$
 \| T e _ {1} \| ^ {2} = | a _ {1, 1} | ^ {2}
 $$
 
-and
+以及
 
 $$
 \left\| T ^ {*} e _ {1} \right\| ^ {2} = \left| a _ {1, 1} \right| ^ {2} + \left| a _ {1, 2} \right| ^ {2} + \dots + \left| a _ {1, n} \right| ^ {2}.
 $$
 
-Because $T$ is normal, $\| T e _ { 1 } \| = \| T ^ { * } e _ { 1 } \|$ (see 7.20). Thus the two equations above imply that all entries in the first row of the matrix in 7.25, except possibly the first entry $^ { a _ { 1 , 1 } }$ , equal 0.
+因为 $T$ 是正规的，$\| T e _ { 1 } \| = \| T ^ { * } e _ { 1 } \|$（见 7.20）。因此，上面的两个等式蕴含 7.25 中矩阵第一行的所有元素（可能除第一个元素 $^ { a _ { 1 , 1 } }$ 外）都等于 0。
 
-Now from 7.25 we see that
+现在由 7.25 我们看到
 
 $$
 \| T e _ {2} \| ^ {2} = | a _ {2, 2} | ^ {2}
 $$
 
-(because $a _ { 1 , 2 } = 0 \nonumber$ , as we showed in the paragraph above) and
+（因为 $a _ { 1 , 2 } = 0 \nonumber$，正如我们在上一段中所证明的）以及
 
 $$
 \| T ^ {*} e _ {2} \| ^ {2} = | a _ {2, 2} | ^ {2} + | a _ {2, 3} | ^ {2} + \dots + | a _ {2, n} | ^ {2}.
 $$
 
-Because $T$ is normal, $\| T e _ { 2 } \| = \| T ^ { * } e _ { 2 } \|$ . Thus the two equations above imply that all entries in the second row of the matrix in 7.25, except possibly the diagonal entry $_ { a _ { 2 , 2 } }$ , equal 0.
+因为 $T$ 是正规的，$\| T e _ { 2 } \| = \| T ^ { * } e _ { 2 } \|$。因此，上面的两个等式蕴含 7.25 中矩阵第二行的所有元素（可能除对角元素 $_ { a _ { 2 , 2 } }$ 外）都等于 0。
 
-Continuing in this fashion, we see that all the nondiagonal entries in the matrix 7.25 equal 0. Thus (c) holds. ■
+依此类推，我们看到矩阵 7.25 中所有非对角元素都等于 0。因此 (c) 成立。■
 
-## The Real Spectral Theorem
+## 实谱定理
 
-We will need a few preliminary results, which apply to both real and complex inner product spaces, for our proof of the Real Spectral Theorem.
+在证明实谱定理时，我们需要几个预备结果，它们对实内积空间和复内积空间都适用。
 
-You could guess that the next result is true and even discover its proof by thinking about quadratic polynomials with real coefficients. Specifically, suppose $b , c \in \mathbf { R }$ and $b ^ { 2 } < 4 c$ . Let x be a real number. Then
+你可以猜到下一个结果是正确的，甚至可以通过思考实系数二次多项式来发现它的证明。具体地说，假设 $b , c \in \mathbf { R }$ 且 $b ^ { 2 } < 4 c$。设 x 为实数。那么
 
-This technique of completing the square can be used to derive the quadraticformula.
+这种配方法可以用来推导二次公式。
 
 $$
 x ^ {2} + b x + c = \left(x + \frac {b}{2}\right) ^ {2} + \left(c - \frac {b ^ {2}}{4}\right) > 0.
 $$
 
-In particular, $x ^ { 2 } + b x + c$ is an invertible real number (a convoluted way of saying that it is not 0). Replacing the real number x with a self-adjoint operator (recall the analogy between real numbers and self-adjoint operators), we are led to the result below.
+特别地，$x ^ { 2 } + b x + c$ 是可逆实数（这是「它不是 0」的一种绕弯说法）。把实数 x 替换为自伴算子（回想实数与自伴算子之间的类比），我们就得到了下面的结果。
 
-## 7.26 Invertible quadratic expressions
+## 7.26 可逆二次表达式
 
-Suppose $T \in { \mathcal { L } } ( V )$ is self-adjoint and $b , c \in \mathbf { R }$ are such that $b ^ { 2 } < 4 c$ Then
+假设 $T \in { \mathcal { L } } ( V )$ 是自伴的，且 $b , c \in \mathbf { R }$ 满足 $b ^ { 2 } < 4 c$。那么
 
 $$
 T ^ {2} + b T + c I
 $$
 
-is invertible.
+是可逆的。
 
-Proof Let v be a nonzero vector in V. Then
+证明 设 v 是 V 中的非零向量。那么
 
 $$
 \begin{array}{l} \langle (T ^ {2} + b T + c I) v, v \rangle = \langle T ^ {2} v, v \rangle + b \langle T v, v \rangle + c \langle v, v \rangle \\ \qquad = \langle T v, T v \rangle + b \langle T v, v \rangle + c \| v \| ^ {2} \\ \qquad \geq \| T v \| ^ {2} - | b | \| T v \| \| v \| + c \| v \| ^ {2} \\ \qquad = \Big (\| T v \| - \frac {| b | \| v \|}{2} \Big) ^ {2} + \Big (c - \frac {b ^ {2}}{4} \Big) \| v \| ^ {2} \\ \qquad > 0, \end{array}
 $$
 
-where the third line above holds by the Cauchy–Schwarz Inequality (6.15). The last inequality implies that $( T ^ { 2 } + b T + c I ) \nu \neq 0$ . Thus $T ^ { 2 } + b T + c I$ is injective, which implies that it is invertible (see 3.69). ■
+其中上面第三行由柯西-施瓦茨不等式（6.15）成立。最后一个不等式蕴含 $( T ^ { 2 } + b T + c I ) \nu \neq 0$。因此 $T ^ { 2 } + b T + c I$ 是单射的，这意味着它是可逆的（见 3.69）。■
 
-We know that every operator, self-adjoint or not, on a finite-dimensional nonzero complex vector space has an eigenvalue (see 5.21). Thus the next result tells us something new only for real inner product spaces.
+我们知道，有限维非零复向量空间上的每个算子，无论是否自伴，都有特征值（见 5.21）。因此下一个结果只对实内积空间告诉我们一些新东西。
 
-## 7.27 Self-adjoint operators have eigenvalues
+## 7.27 自伴算子有特征值
 
-Suppose $V \neq \{ 0 \}$ and $T \in { \mathcal { L } } ( V )$ is a self-adjoint operator. Then $T$ has an eigenvalue.
+假设 $V \neq \{ 0 \}$ 且 $T \in { \mathcal { L } } ( V )$ 是自伴算子。那么 $T$ 有特征值。
 
-Proof We can assume that V is a real inner product space, as we have already noted. Let $n = \dim V$ and choose $\nu \in V$ with $\nu \neq 0$ . Then
+证明 我们可以假设 V 是实内积空间，正如我们已经指出的。设 $n = \dim V$ 并选取 $\nu \in V$ 使得 $\nu \neq 0$。那么
 
 $$
 v, T v, T ^ {2} v, \ldots , T ^ {n} v
 $$
 
-cannot be linearly independent, because V has dimension n and we have $n + 1$ vectors. Thus there exist real numbers $a _ { 0 } , \ldots , a _ { n }$ , not all 0, such that
+不可能线性无关，因为 V 的维数为 n，而我们有 $n + 1$ 个向量。因此存在不全为 0 的实数 $a _ { 0 } , \ldots , a _ { n }$，使得
 
 $$
 0 = a _ {0} v + a _ {1} T v + \dots + a _ {n} T ^ {n} v.
 $$
 
-Make the $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ the coefficients of a polynomial, which can be written in factored form (see 4.17) as
+令 $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ 为多项式的系数，该多项式可以写成因式分解形式（见 4.17）
 
 $$
 \begin{array}{r l} & a _ {0} + a _ {1} x + \dots + a _ {n} x ^ {n} \\ & \qquad = c (x ^ {2} + b _ {1} x + c _ {1}) \dots (x ^ {2} + b _ {M} x + c _ {M}) (x - \lambda_ {1}) \dots (x - \lambda_ {m}), \end{array}
 $$
 
-where $c$ is a nonzero real number, each $b _ { j } , c _ { j }$ , and $\lambda _ { j }$ is real, each ${ b _ { j } } ^ { 2 }$ is less than $4 c _ { j } , m + M \geq 1$ , and the equation holds for all real x. We then have
+其中 $c$ 是非零实数，每个 $b _ { j } , c _ { j }$ ，且 $\lambda _ { j }$ 是实数，每个 ${ b _ { j } } ^ { 2 }$ 小于 $4 c _ { j } , m + M \geq 1$ ，并且该等式对所有实数 x 成立。于是我们有
 
 $$
 \begin{array}{l} 0 = a _ {0} v + a _ {1} T v + \dots + a _ {n} T ^ {n} v \\ = (a _ {0} I + a _ {1} T + \dots + a _ {n} T ^ {n}) v \\ = c (T ^ {2} + b _ {1} T + c _ {1} I) \dots (T ^ {2} + b _ {M} T + c _ {M} I) (T - \lambda_ {1} I) \dots (T - \lambda_ {m} I) v. \end{array}
 $$
 
-By 7.26, each $T ^ { 2 } + b _ { j } T + c _ { j } I$ is invertible. Recall also that $c \neq 0$ . Thus the equation above implies that $m > 0$ and
+由 7.26，每个 $T ^ { 2 } + b _ { j } T + c _ { j } I$ 都是可逆的。还回忆一下 $c \neq 0$ 。因此上面的等式蕴含 $m > 0$ 以及
 
 $$
 0 = (T - \lambda_ {1} I) \dots (T - \lambda_ {m} I) v.
 $$
 
-Hence $T - \lambda _ { j } I$ is not injective for at least one $j$ . In other words, $T$ has an eigenvalue.
+因此，对于至少一个 $j$ ，$T - \lambda _ { j } I$ 不是单射的。换句话说，$T$ 有一个特征值。
 
-The next result shows that if U is a subspace of V that is invariant under a self-adjoint operator $T ,$ then $U ^ { \perp }$ is also invariant under T. Later we will show that the hypothesis that $T$ is self-adjoint can be replaced with the weaker hypothesis that $T$ is normal (see 9.30).
+下一个结果表明，如果 U 是 V 的子空间且在自伴算子 $T ,$ 下不变，那么 $U ^ { \perp }$ 在 T 下也不变。稍后我们将证明，$T$ 是自伴的这一假设可以替换为较弱的假设：$T$ 是正规的（见 9.30）。
 
-## 7.28 Self-adjoint operators and invariant subspaces
+## 7.28 自伴算子与不变子空间
 
-Suppose $T ~ \in ~ { \mathcal { L } } ( V )$ is self-adjoint and U is a subspace of V that is invariant under T. Then
+假设 $T ~ \in ~ { \mathcal { L } } ( V )$ 是自伴的，且 U 是 V 的子空间并在 T 下不变。那么
 
-(a) $U ^ { \perp }$ is invariant under T;
+(a) $U ^ { \perp }$ 在 T 下不变；
 
-(b) $T | _ { U } \in { \mathcal { L } } ( U )$ is self-adjoint;
+(b) $T | _ { U } \in { \mathcal { L } } ( U )$ 是自伴的；
 
-(c) $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ is self-adjoint.
+(c) $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ 是自伴的。
 
-Proof To prove (a), suppose $\nu \in U ^ { \perp }$ . Let $u \in U .$ . Then
+证明 为证明 (a)，假设 $\nu \in U ^ { \perp }$。令 $u \in U .$。则
 
 $$
 \langle T v, u \rangle = \langle v, T u \rangle = 0,
 $$
 
-where the first equality above holds because T is self-adjoint and the second equality above holds because U is invariant under T (and hence $T u \in U )$ and because $\nu \in U ^ { \perp }$ . Because the equation above holds for each $u \in U ,$ we conclude that $T \nu \in U ^ { \perp }$ . Thus $U ^ { \perp }$ is invariant under $T ,$ completing the proof of (a).
+其中上面的第一个等式成立是因为 T 是自伴的，第二个等式成立是因为 U 在 T 下不变（从而 $T u \in U )$），并且因为 $\nu \in U ^ { \perp }$。由于上述等式对每个 $u \in U ,$ 都成立，我们得出 $T \nu \in U ^ { \perp }$。因此 $U ^ { \perp }$ 在 $T ,$ 下不变，从而完成了 (a) 的证明。
 
-To prove (b), note that if $u , \nu \in U ,$ then
+为证明 (b)，注意若 $u , \nu \in U ,$，则
 
 $$
 \langle (T | _ {U}) u, v \rangle = \langle T u, v \rangle = \langle u, T v \rangle = \langle u, (T | _ {U}) v \rangle .
 $$
 
-Thus $T | _ { U }$ is self-adjoint.
+因此 $T | _ { U }$ 是自伴的。
 
-Now (c) follows from replacing U with $U ^ { \perp }$ in (b), which makes sense by (a). ■
+现在，在 (b) 中用 $U ^ { \perp }$ 替换 U 即可得到 (c)，由 (a) 知这一替换是合理的。■
 
-We can now prove the next result, which is one of the major theorems in linear algebra.
+我们现在可以证明下一个结果，它是线性代数中的主要定理之一。
 
-## 7.29 Real Spectral Theorem
+## 7.29 实谱定理
 
-Suppose $\mathbf { F } = \mathbf { R }$ and $T \in { \mathcal { L } } ( V )$ . Then the following are equivalent:
+假设 $\mathbf { F } = \mathbf { R }$ 且 $T \in { \mathcal { L } } ( V )$。则以下条件等价：
 
-(a) T is self-adjoint.
+(a) T 是自伴的。
 
-(b) V has an orthonormal basis consisting of eigenvectors of T.
+(b) V 有一个由 T 的特征向量组成的标准正交基。
 
-(c) T has a diagonal matrix with respect to some orthonormal basis of V.
+(c) T 关于 V 的某个标准正交基有对角矩阵。
 
-Proof First suppose (c) holds, so $T$ has a diagonal matrix with respect to some orthonormal basis of V. A diagonal matrix equals its transpose. Hence $T = T ^ { * }$ , and thus T is self-adjoint. In other words, (a) holds.
+证明 首先假设 (c) 成立，即 $T$ 关于 V 的某个标准正交基有对角矩阵。对角矩阵等于其转置。因此 $T = T ^ { * }$，从而 T 是自伴的。换言之，(a) 成立。
 
-We will prove that (a) implies (b) by induction on dim V. To get started, note that if dim $V = 1$ , then (a) implies (b). Now assume that dim $V > 1$ and that (a) implies (b) for all real inner product spaces of smaller dimension.
+我们将通过对 dim V 的归纳来证明 (a) 蕴含 (b)。首先注意，若 dim $V = 1$，则 (a) 蕴含 (b)。现在假设 dim $V > 1$，并且 (a) 蕴含 (b) 对所有维数更小的实内积空间成立。
 
-Suppose (a) holds, so $T \in { \mathcal { L } } ( V )$ is self-adjoint. Let u be an eigenvector of $T$ with $\Vert u \Vert = 1 ( 7 . 2 7$ guarantees that $T$ has an eigenvector, which can then be divided by its norm to produce an eigenvector with norm 1). Let $U = \mathfrak { s p a n } ( u )$ . Then U is a 1-dimensional subspace of $V$ that is invariant under T. By 7.28(c), the operator $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ is self-adjoint.
+假设 (a) 成立，因此 $T \in { \mathcal { L } } ( V )$ 是自伴的。设 u 是 $T$ 的一个特征向量，其中 $\Vert u \Vert = 1 ( 7 . 2 7$ 保证 $T$ 有特征向量，然后可以将其除以它的范数，得到范数为 1 的特征向量）。令 $U = \mathfrak { s p a n } ( u )$。那么 U 是 $V$ 的一个 1 维子空间，并且在 T 下不变。由 7.28(c)，算子 $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ 是自伴的。
 
-By our induction hypothesis, there is an orthonormal basis of $U ^ { \perp }$ consisting of eigenvectors of $T | _ { U ^ { \perp } }$ . Adjoining u to this orthonormal basis of $U ^ { \perp }$ gives an orthonormal basis of V consisting of eigenvectors of $T ,$ completing the proof that (a) implies (b).
+由归纳假设，存在 $U ^ { \perp }$ 的一个由 $T | _ { U ^ { \perp } }$ 的特征向量组成的标准正交基。将 u 添加到这个 $U ^ { \perp }$ 的标准正交基中，就得到 V 的一个由 $T ,$ 的特征向量组成的标准正交基，从而完成了 (a) 蕴含 (b) 的证明。
 
-We have proved that (c) implies (a) and that (a) implies (b). Clearly (b) implies (c), completing the proof.
+我们已经证明了 (c) 蕴含 (a) 以及 (a) 蕴含 (b)。显然 (b) 蕴含 (c)，从而完成了证明。
 
-7.30 Example Consider the self-adjoint operator $T$ on $\mathbf { R } ^ { 3 }$ whose matrix (with respect to the standard basis) is
+7.30 例 考虑 $\mathbf { R } ^ { 3 }$ 上的自伴算子 $T$，其（关于标准基的）矩阵为
 
 $$
 \left( \begin{array}{c c c} 1 4 & - 1 3 & 8 \\ - 1 3 & 1 4 & 8 \\ 8 & 8 & - 7 \end{array} \right).
 $$
 
-As you can verify,
+正如你可以验证的，
 
 $$
 \frac {(1 , - 1 , 0)}{\sqrt {2}}, \frac {(1 , 1 , 1)}{\sqrt {3}}, \frac {(1 , 1 , - 2)}{\sqrt {6}}
 $$
 
-is an orthonormal basis of ${ \mathbf { R } } ^ { 3 }$ consisting of eigenvectors of $T ,$ and with respect to this basis, the matrix of T is the diagonal matrix
+是 ${ \mathbf { R } } ^ { 3 }$ 的一个由 $T ,$ 的特征向量组成的标准正交基，并且关于这个基，T 的矩阵是对角矩阵
 
 $$
 \left( \begin{array}{c c c} 2 7 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & - 1 5 \end{array} \right).
 $$
 
-If $\mathbf { F } = \mathbf { C }$ , then the Complex Spectral Theorem gives a complete description of the normal operators on V. A complete description of the self-adjoint operators on V then easily follows (they are the normal operators on V whose eigenvalues all are real; see Exercise 6).
+若 $\mathbf { F } = \mathbf { C }$，则复谱定理给出了 V 上正规算子的完整刻画。于是 V 上自伴算子的完整刻画便容易得到（它们就是 V 上所有特征值均为实数的正规算子；见习题 6）。
 
-If $\mathbf { F } = \mathbf { R }$ , then the Real Spectral Theorem gives a complete description of the self-adjoint operators on V. In Chapter 9, we will give a complete description of the normal operators on V (see 9.34).
+若 $\mathbf { F } = \mathbf { R }$，则实谱定理给出了 V 上自伴算子的完整刻画。在第 9 章中，我们将给出 V 上正规算子的完整刻画（见 9.34）。
 
-1 True or false (and give a proof of your answer): There exists $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ such that T is not self-adjoint (with respect to the usual inner product) and such that there is a basis of $\mathbf { R } ^ { 3 }$ consisting of eigenvectors of T.
+1 判断正误（并给出你的答案的证明）：存在 $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$，使得 T 不是自伴的（关于通常的内积），并且存在由 T 的特征向量构成的 $\mathbf { R } ^ { 3 }$ 的基。
 
-2 Suppose that T is a self-adjoint operator on a finite-dimensional inner product space and that 2 and 3 are the only eigenvalues of T. Prove that $T ^ { 2 } - 5 T + 6 I = 0$
+2 假设 T 是有限维内积空间上的自伴算子，且 2 和 3 是 T 仅有的特征值。证明 $T ^ { 2 } - 5 T + 6 I = 0$
 
-3 Give an example of an operator $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ such that 2 and 3 are the only eigenvalues of T and $T ^ { 2 } - 5 T + 6 I \neq 0$
+3 给出一个算子 $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ 的例子，使得 2 和 3 是 T 仅有的特征值且 $T ^ { 2 } - 5 T + 6 I \neq 0$
 
-4 Suppose $\mathbf { F } = \mathbf { C }$ and $T \in { \mathcal { L } } ( V )$ . Prove that T is normal if and only if all pairs of eigenvectors corresponding to distinct eigenvalues of $T$ are orthogonal and
-
-$$
-V = E (\lambda_ {1}, T) \oplus \dots \oplus E (\lambda_ {m}, T),
-$$
-
-where $\lambda _ { 1 } , \ldots , \lambda _ { m }$ denote the distinct eigenvalues of T.
-
-Suppose $\mathbf { F } = \mathbf { R }$ and $T \in { \mathcal { L } } ( V )$ . Prove that T is self-adjoint if and only if all pairs of eigenvectors corresponding to distinct eigenvalues of $T$ are orthogonal and
+4 假设 $\mathbf { F } = \mathbf { C }$ 且 $T \in { \mathcal { L } } ( V )$。证明 T 是正规的当且仅当 $T$ 的对应于不同特征值的所有特征向量对都正交，并且
 
 $$
 V = E (\lambda_ {1}, T) \oplus \dots \oplus E (\lambda_ {m}, T),
 $$
 
-where $\lambda _ { 1 } , \ldots , \lambda _ { m }$ denote the distinct eigenvalues of T.
+其中 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 表示 T 的互不相同的特征值。
 
-6 Prove that a normal operator on a complex inner product space is selfadjoint if and only if all its eigenvalues are real.
+假设 $\mathbf { F } = \mathbf { R }$ 且 $T \in { \mathcal { L } } ( V )$。证明 T 是自伴的当且仅当 $T$ 的对应于不同特征值的所有特征向量对都正交，并且
 
-[The exercise above strengthens the analogy (for normal operators) between self-adjoint operators and real numbers.]
+$$
+V = E (\lambda_ {1}, T) \oplus \dots \oplus E (\lambda_ {m}, T),
+$$
 
-Suppose V is a complex inner product space and $T \in { \mathcal { L } } ( V )$ is a normal operator such that $T ^ { 9 } = T ^ { 8 }$ . Prove that T is self-adjoint and $T ^ { 2 } = T .$
+其中 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 表示 T 的互不相同的特征值。
 
-8 Give an example of an operator T on a complex vector space such that $T ^ { 9 } = T ^ { 8 }$ but $T ^ { 2 } \neq T .$
+6 证明：复内积空间上的正规算子自伴当且仅当其所有特征值都是实数。
 
-9 Suppose V is a complex inner product space. Prove that every normal operator on V has a square root. (An operator $S \in { \mathcal { L } } ( V )$ is called a square root of $T \in { \mathcal { L } } ( V ) { \mathrm { i f ~ } } S ^ { 2 } = T . )$
+[上述习题加强了（对于正规算子而言）自伴算子与实数之间的类比。]
 
-Give an example of a real inner product space V and $T \in { \mathcal { L } } ( V )$ and real numbers b; c with $b ^ { 2 } < 4 c$ such that $T ^ { 2 } + b T + c I$ is not invertible. [The exercise above shows that the hypothesis that T is self-adjoint is needed in 7.26, evenfor real vector spaces.]
+假设 V 是复内积空间，$T \in { \mathcal { L } } ( V )$ 是正规算子，且 $T ^ { 9 } = T ^ { 8 }$。证明 T 是自伴的且 $T ^ { 2 } = T .$
 
-11 Prove or give a counterexample: every self-adjoint operator on V has a cube root. (An operator $S \in { \mathcal { L } } ( V )$ is called a cube root of $T \in { \mathcal { L } } ( V )$ if $S ^ { 3 } = T . )$
+8 给出复向量空间上的一个算子 T 的例子，使得 $T ^ { 9 } = T ^ { 8 }$ 但 $T ^ { 2 } \neq T .$
 
-12 Suppose $T \in { \mathcal { L } } ( V )$ is self-adjoint, $\lambda \in \mathbf { F }$ , and $\epsilon > 0$ . Suppose there exists $\nu \in V$ such that $\left\| \nu \right\| = 1$ and
+9 假设 V 是复内积空间。证明 V 上的每个正规算子都有平方根。（算子 $S \in { \mathcal { L } } ( V )$ 称为 $T \in { \mathcal { L } } ( V ) { \mathrm { i f ~ } } S ^ { 2 } = T . )$ 的平方根）
+
+给出一个实内积空间 V 以及 $T \in { \mathcal { L } } ( V )$ 和实数 b、c 的例子，满足 $b ^ { 2 } < 4 c$，使得 $T ^ { 2 } + b T + c I$ 不可逆。[上述习题表明，即使在实向量空间中，7.26 中 T 是自伴的这一假设也是必要的。]
+
+11 证明或给出反例：V 上的每个自伴算子都有立方根。（算子 $S \in { \mathcal { L } } ( V )$ 称为 $T \in { \mathcal { L } } ( V )$ 的立方根，如果 $S ^ { 3 } = T . )$）
+
+12 假设 $T \in { \mathcal { L } } ( V )$ 是自伴的，$\lambda \in \mathbf { F }$，且 $\epsilon > 0$。假设存在 $\nu \in V$ 使得 $\left\| \nu \right\| = 1$ 且
 
 $$
 \left\| T v - \lambda v \right\| <   \epsilon .
 $$
 
-Prove that T has an eigenvalue $\lambda ^ { \prime }$ such that $| \lambda - \lambda ^ { \prime } | < \epsilon$
+证明 T 有一个特征值 $\lambda ^ { \prime }$ 使得 $| \lambda - \lambda ^ { \prime } | < \epsilon$
 
-13 Give an alternative proof of the Complex Spectral Theorem that avoids Schur’s Theorem and instead follows the pattern of the proof of the Real Spectral Theorem.
+13 给出复谱定理的另一种证明，避免使用舒尔定理，而是遵循实谱定理证明的模式。
 
-14 Suppose U is a finite-dimensional real vector space and $T \in { \mathcal { L } } ( U )$ Prove that U has a basis consisting of eigenvectors of T if and only if there is an inner product on U that makes T into a self-adjoint operator.
+14 假设 U 是有限维实向量空间，且 $T \in { \mathcal { L } } ( U )$ 证明：U 有一个由 T 的特征向量组成的基，当且仅当 U 上存在一个内积使 T 成为自伴算子。
 
-15 Find the matrix entry below that is covered up.
+15 找出下面被遮盖的矩阵元素。
 
 ![](/images/ce1b715eb95719831f547e5a1f6136a422e667f72b9cfa220b901a9b155f15dd.jpg)
 
-## 7.C Positive Operators and Isometries
+## 7.C 正算子与等距同构
 
-## Positive Operators
+## 正算子
 
-## 7.31 Definition positive operator
+## 7.31 定义 正算子
 
-An operator $T \in { \mathcal { L } } ( V )$ is called positive if T is self-adjoint and
+算子 $T \in { \mathcal { L } } ( V )$ 称为正的，如果 T 是自伴的且
 
 $$
 \langle T v, v \rangle \geq 0
 $$
 
-for all $\nu \in V .$
+对所有 $\nu \in V .$
 
-If V is a complex vector space, then the requirement that $T$ is self-adjoint can be dropped from the definition above (by 7.15).
+如果 V 是复向量空间，那么由 7.15，上述定义中要求 $T$ 是自伴的这一条件可以去掉。
 
-## 7.32 Example positive operators
+## 7.32 例 正算子
 
-(a) If U is a subspace of $V ,$ then the orthogonal projection $P _ { U }$ is a positive operator, as you should verify.
+(a) 如果 U 是 $V ,$ 的子空间，那么正交投影 $P _ { U }$ 是正算子，这一点你应该验证。
 
-(b) If $T \in { \mathcal { L } } ( V )$ is self-adjoint and $b , c \in \mathbf { R }$ are such that $b ^ { 2 } < 4 c$ , then $T ^ { 2 } + b T + c I$ is a positive operator, as shown by the proof of 7.26.
+(b) 如果 $T \in { \mathcal { L } } ( V )$ 是自伴的且 $b , c \in \mathbf { R }$ 满足 $b ^ { 2 } < 4 c$，那么 $T ^ { 2 } + b T + c I$ 是正算子，如 7.26 的证明所示。
 
-## 7.33 Definition square root
+## 7.33 定义 平方根
 
-An operator R is called a square root of an operator T if $R ^ { 2 } = T .$
+算子 R 称为算子 T 的平方根，如果 $R ^ { 2 } = T .$
 
-7.34 Example If $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ is defined by $T ( z _ { 1 } , z _ { 2 } , z _ { 3 } ) = ( z _ { 3 } , 0 , 0 )$ then the operator $R \in \mathcal L ( \mathbf F ^ { 3 } )$ defined by $R ( z _ { 1 } , z _ { 2 } , z _ { 3 } ) = ( z _ { 2 } , z _ { 3 } , 0 )$ is a square root of T.
+7.34 例 如果 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 由 $T ( z _ { 1 } , z _ { 2 } , z _ { 3 } ) = ( z _ { 3 } , 0 , 0 )$ 定义，那么由 $R ( z _ { 1 } , z _ { 2 } , z _ { 3 } ) = ( z _ { 2 } , z _ { 3 } , 0 )$ 定义的算子 $R \in \mathcal L ( \mathbf F ^ { 3 } )$ 是 T 的平方根。
 
-The characterizations of the positive operators in the next result correspond to characterizations of the nonnegative numbers among C. Specifically, a complex number z is nonnegative if and only if it has a nonnegative square root, corresponding to condition (c). Also,
+下一个结果中正算子的刻画对应于 C 中非负数的刻画。具体地说，一个复数 z 是非负的，当且仅当它有一个非负的平方根，这对应于条件 (c)。此外，
 
-The positive operators correspond to the numbers Œ0; /, so better terminology would use the term nonnegative instead of positive. However, operator theorists consistently call these the positive operators, so we willfollow that custom.
+正算子对应于数 [0; /，所以更好的术语是使用非负而不是正。然而，算子理论家一贯称这些为正算子，因此我们将遵循这一惯例。
 
-$z$ is nonnegative if and only if it has a real square root, corresponding to condition (d). Finally, z is nonnegative if and only if there exists a complex number w such that $z = { \bar { w } } w$ , corresponding to condition (e).
+$z$ 是非负的，当且仅当它有一个实的平方根，这对应于条件 (d)。最后，z 是非负的，当且仅当存在一个复数 w 使得 $z = { \bar { w } } w$，这对应于条件 (e)。
 
-## 7.35 Characterization of positive operators
+## 7.35 正算子的刻画
 
-Let $T \in { \mathcal { L } } ( V )$ . Then the following are equivalent:
+设 $T \in { \mathcal { L } } ( V )$。则以下条件等价：
 
-(a) T is positive;
+(a) T 是正的；
 
-(b) T is self-adjoint and all the eigenvalues of T are nonnegative;
+(b) T 是自伴的，且 T 的所有特征值都是非负的；
 
-(c) T has a positive square root;
+(c) T 有一个正的平方根；
 
-(d) T has a self-adjoint square root;
+(d) T 有一个自伴的平方根；
 
-(e) there exists an operator $R \in { \mathcal { L } } ( V )$ such that $T = R ^ { * } R$
+(e) 存在一个算子 $R \in { \mathcal { L } } ( V )$ 使得 $T = R ^ { * } R$
 
-Proof We will prove that ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( a ) } }$
+证明 我们将证明 ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( a ) } }$
 
-First suppose (a) holds, so that T is positive. Obviously T is self-adjoint (by the definition of a positive operator). To prove the other condition in (b), suppose - is an eigenvalue of T. Let v be an eigenvector of $T$ corresponding to -. Then
+首先假设 (a) 成立，即 T 是正的。显然 T 是自伴的（由正算子的定义）。为证明 (b) 中的另一个条件，假设 - 是 T 的一个特征值。设 v 是 $T$ 对应于 - 的一个特征向量。则
 
 $$
 0 \leq \langle T v, v \rangle = \langle \lambda v, v \rangle = \lambda \langle v, v \rangle .
 $$
 
-Thus - is a nonnegative number. Hence (b) holds.
+因此 - 是一个非负数。故 (b) 成立。
 
-Now suppose (b) holds, so that T is self-adjoint and all the eigenvalues of T are nonnegative. By the Spectral Theorem (7.24 and 7.29), there is an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V consisting of eigenvectors of T. Let $\lambda _ { 1 } , \ldots , \lambda _ { n }$ be the eigenvalues of T corresponding to $e _ { 1 } , \ldots , e _ { n }$ ,; thus each $\lambda _ { j }$ is a nonnegative number. Let R be the linear map from V to Vsuch that
+现在假设 (b) 成立，即 T 是自伴的且 T 的所有特征值都是非负的。由谱定理（7.24 和 7.29），存在 V 的一个由 T 的特征向量组成的标准正交基 $e _ { 1 } , \ldots , e _ { n }$。设 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 是 T 对应于 $e _ { 1 } , \ldots , e _ { n }$ 的特征值；因此每个 $\lambda _ { j }$ 都是非负数。设 R 是从 V 到 V 的线性映射，使得
 
 $$
 R e _ {j} = \sqrt {\lambda_ {j}} e _ {j}
 $$
 
-for $j = 1 , \dotsc , n$ (see 3.5). Then R is a positive operator, as you should verify. Furthermore, $R ^ { 2 } e _ { j } = \lambda _ { j } e _ { j } = T e _ { j }$ for each j , which implies that $R ^ { 2 } = T .$ Thus R is a positive square root of T. Hence (c) holds.
+对 $j = 1 , \dotsc , n$ 成立（见 3.5）。那么 R 是正算子，这一点你应该验证。此外，对每个 j 有 $R ^ { 2 } e _ { j } = \lambda _ { j } e _ { j } = T e _ { j }$，这意味着 $R ^ { 2 } = T .$。因此 R 是 T 的一个正平方根。故 (c) 成立。
 
-Clearly (c) implies (d) (because, by definition, every positive operator is self-adjoint).
+显然 (c) 蕴含 (d)（因为按定义，每个正算子都是自伴的）。
 
-Now suppose (d) holds, meaning that there exists a self-adjoint operator R on V such that $T = R ^ { 2 }$ . Then $T = R ^ { * } R$ (because $R ^ { * } = R )$ . Hence (e) holds.
+现在假设 (d) 成立，即存在 V 上的自伴算子 R 使得 $T = R ^ { 2 }$。那么 $T = R ^ { * } R$（因为 $R ^ { * } = R )$）。故 (e) 成立。
 
-Finally, suppose (e) holds. Let $R \in { \mathcal { L } } ( V )$ be such that $T = R ^ { * } R$ . Then $T ^ { * } = ( R ^ { * } R ) ^ { * } = R ^ { * } ( R ^ { * } ) ^ { * } = R ^ { * } R = T .$ . Hence T is self-adjoint. To complete the proof that (a) holds, note that
+最后，假设 (e) 成立。设 $R \in { \mathcal { L } } ( V )$ 使得 $T = R ^ { * } R$。那么 $T ^ { * } = ( R ^ { * } R ) ^ { * } = R ^ { * } ( R ^ { * } ) ^ { * } = R ^ { * } R = T .$。因此 T 是自伴的。为完成 (a) 成立的证明，注意
 
 $$
 \langle T v, v \rangle = \langle R ^ {*} R v, v \rangle = \langle R v, R v \rangle \geq 0
 $$
 
-for every $\nu \in V .$ Thus T is positive.
+对每个 $\nu \in V .$ 成立。因此 T 是正的。
 
-Each nonnegative number has a unique nonnegative square root. The next result shows that positive operators enjoy a similar property.
+每个非负数都有唯一的非负平方根。下一个结果表明正算子也具有类似的性质。
 
-Some mathematicians also use the term positive semidefinite operator, which means the same as positive operator.
+有些数学家也使用术语正半定算子，其含义与正算子相同。
 
-## 7.36 Each positive operator has only one positive square root
+## 7.36 每个正算子只有一个正平方根
 
-Every positive operator on V has a unique positive square root.
+V 上的每个正算子都有唯一的正平方根。
 
-Proof Suppose $T \in { \mathcal { L } } ( V )$ is positive. Suppose $\nu \in V$ is an eigenvector of T. Thus there exists $\lambda \geq 0$ such that $T \nu =$ $\lambda \nu$
+证明 假设 $T \in { \mathcal { L } } ( V )$ 是正的。假设 $\nu \in V$ 是 T 的一个特征向量。于是存在 $\lambda \geq 0$ 使得 $T \nu =$ $\lambda \nu$
 
-Let R be a positive square root of $T .$ We will prove that $R \nu = \sqrt { \lambda } \nu$ . This
+设 R 是 $T .$ 的一个正平方根。我们将证明 $R \nu = \sqrt { \lambda } \nu$。这
 
-A positive operator can have infinitely many square roots (although only one of them can be positive). For example, the identity operator on V has infinitely many square roots if dim $V > 1$
+一个正算子可以有无穷多个平方根（尽管其中只有一个可以是正的）。例如，若 dim $V > 1$，则 V 上的恒等算子有无穷多个平方根。
 
-will imply that the behavior of R on the eigenvectors of T is uniquely determined. Because there is a basis of V consisting of eigenvectors of $T$ (by the Spectral Theorem), this will imply that R is uniquely determined.
+将意味着 R 在 T 的特征向量上的行为被唯一确定。因为由谱定理，存在由 $T$ 的特征向量组成的 V 的基，这将意味着 R 被唯一确定。
 
-To prove that $R \nu = \sqrt { \lambda } \nu .$ note that the Spectral Theorem asserts that there is an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V consisting of eigenvectors of R. Because R is a positive operator, all its eigenvalues are nonnegative. Thus there exist nonnegative numbers $\lambda _ { 1 } , \ldots , \lambda _ { n }$ such that $R e _ { j } = \sqrt { \lambda _ { j } } e _ { j }$ for $j = 1 , \dotsc , n$
+为证明 $R \nu = \sqrt { \lambda } \nu .$，注意谱定理断言存在由 R 的特征向量组成的 V 的标准正交基 $e _ { 1 } , \ldots , e _ { n }$。因为 R 是正算子，它的所有特征值都是非负的。因此存在非负数 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 使得 $R e _ { j } = \sqrt { \lambda _ { j } } e _ { j }$ 对 $j = 1 , \dotsc , n$
 
-Because $e _ { 1 } , \ldots , e _ { n }$ is a basis of V, we can write
+因为 $e _ { 1 } , \ldots , e _ { n }$ 是 V 的基，我们可以写成
 
 $$
 v = a _ {1} e _ {1} + \dots + a _ {n} e _ {n}
 $$
 
-for some numbers $a _ { 1 } , \ldots , a _ { n } \in \mathbf { F }$ . Thus
+其中 $a _ { 1 } , \ldots , a _ { n } \in \mathbf { F }$ 是某些数。于是
 
 $$
 R v = a _ {1} \sqrt {\lambda_ {1}} e _ {1} + \dots + a _ {n} \sqrt {\lambda_ {n}} e _ {n}
 $$
 
-and hence
+因此
 
 $$
 R ^ {2} v = a _ {1} \lambda_ {1} e _ {1} + \dots + a _ {n} \lambda_ {n} e _ {n}.
 $$
 
-But $R ^ { 2 } = T ,$ and $T \nu = \lambda \nu$ . Thus the equation above implies
+但 $R ^ { 2 } = T ,$ 且 $T \nu = \lambda \nu$。因此上述方程蕴含
 
 $$
 a _ {1} \lambda e _ {1} + \dots + a _ {n} \lambda e _ {n} = a _ {1} \lambda_ {1} e _ {1} + \dots + a _ {n} \lambda_ {n} e _ {n}.
 $$
 
-The equation above implies that $a _ { j } ( \lambda - \lambda _ { j } ) = 0$ for $j = 1 , \dotsc , n$ . Hence
+上述等式意味着对于 $j = 1 , \dotsc , n$ 有 $a _ { j } ( \lambda - \lambda _ { j } ) = 0$。因此
 
 $$
 v = \sum_ {\{j: \lambda_ {j} = \lambda \}} a _ {j} e _ {j},
 $$
 
-and thus
+从而
 
 $$
 R v = \sum_ {\{j: \lambda_ {j} = \lambda \}} a _ {j} \sqrt {\lambda} e _ {j} = \sqrt {\lambda} v,
 $$
 
-as desired.
+正如所愿。
 
-## Isometries
+## 等距同构
 
-Operators that preserve norms are sufficiently important to deserve a name:
+保持范数的算子足够重要，值得给它一个名称：
 
-## 7.37 Definition isometry
+## 7.37 定义 等距同构
 
-\- An operator $S \in { \mathcal { L } } ( V )$ is called an isometry if
+- 算子 $S \in { \mathcal { L } } ( V )$ 称为等距同构，如果
 
 $$
 \| S v \| = \| v \|
 $$
 
-for all $\nu \in V .$
+对所有 $\nu \in V .$ 成立。
 
-\- In other words, an operator is an isometry if it preserves norms.
+- 换言之，算子是等距同构，如果它保持范数。
 
-The Greek word isos means equal; the Greek word metron means measure. Thus isometry literally means equal measure.
+希腊词 isos 意为相等；希腊词 metron 意为度量。因此等距同构字面意思就是相等的度量。
 
-For example, -I is an isometry whenever $\lambda \in \mathbf { F }$ satisfies $| \lambda | = 1$ . We will see soon that if $\mathbf { F } = \mathbf { C }$ , then the next example includes all isometries.
+例如，只要 $\lambda \in \mathbf { F }$ 满足 $| \lambda | = 1$，-I 就是等距同构。我们很快会看到，如果 $\mathbf { F } = \mathbf { C }$，那么下一个例子包含了所有等距同构。
 
-7.38 Example Suppose $\lambda _ { 1 } , \ldots , \lambda _ { n }$ are scalars with absolute value 1 and $S \in { \mathcal { L } } ( V )$ satisfies $S e _ { j } = \lambda _ { j } e _ { j }$ for some orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V. Show that S is an isometry.
+7.38 例 假设 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 是绝对值为 1 的标量，且 $S \in { \mathcal { L } } ( V )$ 对 V 的某个标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 满足 $S e _ { j } = \lambda _ { j } e _ { j }$。证明 S 是等距同构。
 
-Solution Suppose $\nu \in V .$ . Then
+解 假设 $\nu \in V .$。则
 
 7.39
 
@@ -996,7 +996,7 @@ $$
 v = \langle v, e _ {1} \rangle e _ {1} + \dots + \langle v, e _ {n} \rangle e _ {n}
 $$
 
-and
+以及
 
 7.40
 
@@ -1004,13 +1004,13 @@ $$
 \| v \| ^ {2} = | \langle v, e _ {1} \rangle | ^ {2} + \dots + | \langle v, e _ {n} \rangle | ^ {2},
 $$
 
-where we have used 6.30. Applying S to both sides of 7.39 gives
+其中我们使用了 6.30。对 7.39 两边应用 S 得到
 
 $$
 \begin{array}{c} S v = \langle v, e _ {1} \rangle S e _ {1} + \dots + \langle v, e _ {n} \rangle S e _ {n} \\ = \lambda_ {1} \langle v, e _ {1} \rangle e _ {1} + \dots + \lambda_ {n} \langle v, e _ {n} \rangle e _ {n}. \end{array}
 $$
 
-The last equation, along with the equation $| \lambda _ { j } | = 1$ , shows that
+最后一个等式连同等式 $| \lambda _ { j } | = 1$ 表明
 
 ## 7.41
 
@@ -1018,182 +1018,182 @@ $$
 \| S v \| ^ {2} = | \langle v, e _ {1} \rangle | ^ {2} + \dots + | \langle v, e _ {n} \rangle | ^ {2}.
 $$
 
-Comparing 7.40 and 7.41 shows that $\| \nu \| = \| S \nu \|$ . In other words, $S$ is an isometry.
+比较 7.40 和 7.41 可得 $\| \nu \| = \| S \nu \|$。换言之，$S$ 是等距同构。
 
-The next result provides several conditions that are equivalent to being an isometry. The equivalence of (a) and (b) shows that an operator is an isometry if and only if it preserves inner products. The equivalence of (a) and (c) [or (d)] shows that an operator is an isometry if and only if the list of columns of its
+下一个结果给出了若干与等距同构等价的条件。(a) 与 (b) 的等价性表明，一个算子是等距同构当且仅当它保持内积。(a) 与 (c)［或 (d)］的等价性表明，一个算子是等距同构当且仅当其关于每个［或某个］基的矩阵的列列表是标准正交的。
 
 ```txt
-An isometry on a real inner product space is often called an orthogonal operator. An isometry on a complex inner product space is often called a unitary operator. We use the term isometry so that our results can apply to both real and complex inner product spaces.
+实内积空间上的等距同构通常称为正交算子。复内积空间上的等距同构通常称为酉算子。我们使用等距同构这一术语，以便我们的结果能同时适用于实内积空间和复内积空间。
 ```
 
-matrix with respect to every [or some] basis is orthonormal. Exercise 10 implies that in the previous sentence we can replace “columns” with “rows”.
+习题 10 表明，在上一句话中我们可以把「列」替换为「行」。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-7.42 Characterization of isometries
-Suppose  $S \in \mathcal{L}(V)$ . Then the following are equivalent:
-(a) S is an isometry;
-(b)  $\langle Su, Sv \rangle = \langle u, v \rangle$  for all  $u, v \in V$ ;
-(c)  $Se_{1}, \ldots, Se_{n}$  is orthonormal for every orthonormal list of vectors  $e_{1}, \ldots, e_{n}$  in V;
-(d) there exists an orthonormal basis  $e_{1}, \ldots, e_{n}$  of V such that  $Se_{1}, \ldots, Se_{n}$  is orthonormal;
-(e)  $S^{*}S = I$ ;
-(f)  $SS^{*} = I$ ;
-(g)  $S^{*}$  is an isometry;
-(h) S is invertible and  $S^{-1} = S^{*}$ .
+7.42 等距同构的刻画
+假设 $S \in \mathcal{L}(V)$。则下列条件等价：
+(a) S 是等距同构；
+(b) 对所有 $u, v \in V$，$\langle Su, Sv \rangle = \langle u, v \rangle$；
+(c) 对 V 中每个标准正交向量列表 $e_{1}, \ldots, e_{n}$，$Se_{1}, \ldots, Se_{n}$ 是标准正交的；
+(d) 存在 V 的一个标准正交基 $e_{1}, \ldots, e_{n}$，使得 $Se_{1}, \ldots, Se_{n}$ 是标准正交的；
+(e) $S^{*}S = I$；
+(f) $SS^{*} = I$；
+(g) $S^{*}$ 是等距同构；
+(h) S 可逆且 $S^{-1} = S^{*}$。
 </div>
 
-Proof First suppose (a) holds, so S is an isometry. Exercises 19 and 20 in Section 6.A show that inner products can be computed from norms. Because S preserves norms, this implies that S preserves inner products, and hence (b) holds. More precisely, if V is a real inner product space, then for every $u , \nu \in V$ we have
+证明 首先假设 (a) 成立，即 S 是等距同构。6.A 节的习题 19 和 20 表明内积可以由范数计算得出。因为 S 保持范数，这意味着 S 保持内积，从而 (b) 成立。更确切地说，如果 V 是实内积空间，那么对每个 $u , \nu \in V$，我们有
 
 $$
 \begin{array}{r l} \langle S u, S v \rangle & = (\| S u + S v \| ^ {2} - \| S u - S v \| ^ {2}) / 4 \\ & = (\| S (u + v) \| ^ {2} - \| S (u - v) \| ^ {2}) / 4 \\ & = (\| u + v \| ^ {2} - \| u - v \| ^ {2}) / 4 \\ & = \langle u, v \rangle , \end{array}
 $$
 
-where the first equality comes from Exercise 19 in Section 6.A, the second equality comes from the linearity of S, the third equality holds because $S$ is an isometry, and the last equality again comes from Exercise 19 in Section 6.A. If V is a complex inner product space, then use Exercise 20 in Section 6.A instead of Exercise 19 to obtain the same conclusion. In either case, we see that (b) holds.
+其中第一个等号来自 6.A 节的习题 19，第二个等号来自 S 的线性性，第三个等号成立是因为 $S$ 是等距同构，最后一个等号同样来自 6.A 节的习题 19。如果 V 是复内积空间，则用 6.A 节的习题 20 代替习题 19 即可得到相同的结论。无论哪种情形，我们都看到 (b) 成立。
 
-Now suppose (b) holds, so $S$ preserves inner products. Suppose that $e _ { 1 } , \ldots , e _ { n }$ is an orthonormal list of vectors in V. Then we see that the list $S e _ { 1 } , \ldots , S e _ { n }$ is orthonormal because $\langle S e _ { j } , S e _ { k } \rangle = \langle e _ { j } , e _ { k } \rangle$ . Thus (c) holds. Clearly (c) implies (d).
+现在假设 (b) 成立，即 $S$ 保持内积。假设 $e _ { 1 } , \ldots , e _ { n }$ 是 V 中的标准正交向量列表。那么我们看到列表 $S e _ { 1 } , \ldots , S e _ { n }$ 是标准正交的，因为 $\langle S e _ { j } , S e _ { k } \rangle = \langle e _ { j } , e _ { k } \rangle$ 。因此 (c) 成立。显然 (c) 蕴含 (d)。
 
-Now suppose (d) holds. Let $e _ { 1 } , \ldots , e _ { n }$ be an orthonormal basis of V such that $S e _ { 1 } , \ldots , S e _ { n }$ is orthonormal. Thus
+现在假设 (d) 成立。设 $e _ { 1 } , \ldots , e _ { n }$ 是 V 的标准正交基，使得 $S e _ { 1 } , \ldots , S e _ { n }$ 是标准正交的。于是
 
 $$
 \langle S ^ {*} S e _ {j}, e _ {k} \rangle = \langle e _ {j}, e _ {k} \rangle
 $$
 
-for $j , k \ = \ 1 , \ldots , n$ [because the term on the left equals $\langle S e _ { j } , S e _ { k } \rangle$ and $( S e _ { 1 } , \ldots , S e _ { n } )$ is orthonormal]. All vectors $u , \nu \in \ V$ can be written as linear combinations of $e _ { 1 } , \ldots , e _ { n }$ , and thus the equation above implies that $\langle S ^ { * } S u , \nu \rangle = \langle u , \nu \rangle$ . Hence $S ^ { * } S = I$ ; in other words, (e) holds.
+对 $j , k \ = \ 1 , \ldots , n$ 成立 [因为左边的项等于 $\langle S e _ { j } , S e _ { k } \rangle$ ，且 $( S e _ { 1 } , \ldots , S e _ { n } )$ 是标准正交的]。所有向量 $u , \nu \in \ V$ 都可以写成 $e _ { 1 } , \ldots , e _ { n }$ 的线性组合，因此上述等式蕴含 $\langle S ^ { * } S u , \nu \rangle = \langle u , \nu \rangle$ 。于是 $S ^ { * } S = I$ ；换言之，(e) 成立。
 
-Now suppose (e) holds, so that $S ^ { * } S = I .$ . In general, an operator S need not commute with $S ^ { * }$ . However, $S ^ { * } S = I$ if and only if $S S ^ { * } = I$ ; this is a special case of Exercise 10 in Section 3.D. Thus $S S ^ { * } = I ,$ , showing that (f) holds.
+现在假设 (e) 成立，因此 $S ^ { * } S = I .$ 。一般而言，算子 S 不必与 $S ^ { * }$ 交换。然而，$S ^ { * } S = I$ 当且仅当 $S S ^ { * } = I$ ；这是 3.D 节习题 10 的一个特例。因此 $S S ^ { * } = I ,$ ，表明 (f) 成立。
 
-Now suppose (f) holds, so $S S ^ { * } = I . \operatorname { I f } \nu \in V ,$ then
+现在假设 (f) 成立，因此 $S S ^ { * } = I . \operatorname { I f } \nu \in V ,$ ，那么
 
 $$
 \| S ^ {*} v \| ^ {2} = \langle S ^ {*} v, S ^ {*} v \rangle = \langle S S ^ {*} v, v \rangle = \langle v, v \rangle = \| v \| ^ {2}.
 $$
 
-Thus $S ^ { * }$ is an isometry, showing that (g) holds.
+因此 $S ^ { * }$ 是等距同构，表明 (g) 成立。
 
-Now suppose (g) holds, so $S ^ { * }$ is an isometry. We know that $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { e } )$ and $\mathrm { { ( a ) \Rightarrow ( f ) } }$ because we have shown ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( f ) } }$ . Using the implications $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { e } )$ and $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { f } )$ but with S replaced with $S ^ { * }$ [and using the equation $\left( S ^ { * } \right) ^ { * } = S ]$ , we conclude that $S S ^ { * } = I$ and $S ^ { * } S = I$ Thus S is invertible and $S ^ { - 1 } = S ^ { * }$ ; in other words, (h) holds.
+现在假设 (g) 成立，因此 $S ^ { * }$ 是等距同构。我们知道 $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { e } )$ 和 $\mathrm { { ( a ) \Rightarrow ( f ) } }$，因为我们已经证明了 ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( f ) } }$。利用蕴含关系 $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { e } )$ 和 $\mathbf { \eta } ( \mathbf { a } ) \Rightarrow \mathbf { \eta } ( \mathbf { f } )$，但将 S 替换为 $S ^ { * }$［并使用等式 $\left( S ^ { * } \right) ^ { * } = S ]$］，我们得出结论：$S S ^ { * } = I$ 和 $S ^ { * } S = I$。因此 S 可逆且 $S ^ { - 1 } = S ^ { * }$；换言之，(h) 成立。
 
-Now suppose (h) holds, so S is invertible and $S ^ { - 1 } = S ^ { * }$ . Thus $S ^ { * } S = I .$ If $\nu \in V ,$ then
+现在假设 (h) 成立，因此 S 可逆且 $S ^ { - 1 } = S ^ { * }$。于是 $S ^ { * } S = I .$。如果 $\nu \in V ,$，那么
 
 $$
 \| S v \| ^ {2} = \langle S v, S v \rangle = \langle S ^ {*} S v, v \rangle = \langle v, v \rangle = \| v \| ^ {2}.
 $$
 
-Thus $S$ is an isometry, showing that (a) holds.
+因此 $S$ 是等距同构，这表明 (a) 成立。
 
-We have shown ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( f ) } } \Rightarrow { \mathrm { ( g ) } } \Rightarrow { \mathrm { ( h ) } } \Rightarrow { \mathrm { ( a ) } } ,$ completing the proof.
+我们已经证明了 ${ \mathrm { ( a ) } } \Rightarrow { \mathrm { ( b ) } } \Rightarrow { \mathrm { ( c ) } } \Rightarrow { \mathrm { ( d ) } } \Rightarrow { \mathrm { ( e ) } } \Rightarrow { \mathrm { ( f ) } } \Rightarrow { \mathrm { ( g ) } } \Rightarrow { \mathrm { ( h ) } } \Rightarrow { \mathrm { ( a ) } } ,$，从而完成了证明。
 
-The previous result shows that every isometry is normal [see (a), (e), and (f) of 7.42]. Thus characterizations of normal operators can be used to give descriptions of isometries. We do this in the next result in the complex case and in Chapter 9 in the real case (see 9.36).
+上述结果表明每个等距同构都是正规的［见 7.42 的 (a)、(e) 和 (f)］。因此，正规算子的刻画可以用来给出等距同构的描述。我们将在下一个结果中处理复情形，并在第 9 章处理实情形（见 9.36）。
 
-## 7.43 Description of isometries when F C
+## 7.43 当 F = C 时等距同构的描述
 
-Suppose V is a complex inner product space and $S \in { \mathcal { L } } ( V )$ . Then the following are equivalent:
+假设 V 是复内积空间且 $S \in { \mathcal { L } } ( V )$。则以下条件等价：
 
-(a) S is an isometry.
+(a) S 是等距同构。
 
-(b) There is an orthonormal basis of V consisting of eigenvectors of S whose corresponding eigenvalues all have absolute value 1.
+(b) V 存在由 S 的特征向量组成的标准正交基，且这些特征向量对应的特征值的绝对值均为 1。
 
-Proof We have already shown (see Example 7.38) that (b) implies (a).
+证明 我们已经证明了（见例 7.38）(b) 蕴含 (a)。
 
-To prove the other direction, suppose (a) holds, so S is an isometry. By the Complex Spectral Theorem (7.24), there is an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V consisting of eigenvectors of S. For $j ~ \in ~ \{ 1 , \dotsc , n \}$ , let $\lambda _ { j }$ be the eigenvalue corresponding to $e _ { j }$ . Then
+为证明另一方向，假设 (a) 成立，即 S 是等距同构。由复谱定理（7.24），V 存在由 S 的特征向量组成的标准正交基 $e _ { 1 } , \ldots , e _ { n }$。对 $j ~ \in ~ \{ 1 , \dotsc , n \}$，令 $\lambda _ { j }$ 为对应于 $e _ { j }$ 的特征值。则
 
 $$
 | \lambda_ {j} | = \| \lambda_ {j} e _ {j} \| = \| S e _ {j} \| = \| e _ {j} \| = 1.
 $$
 
-Thus each eigenvalue of S has absolute value 1, completing the proof.
+因此 S 的每个特征值的绝对值均为 1，证毕。
 
-## EXERCISES 7.C
+## 习题 7.C
 
-1 Prove or give a counterexample: If $T \in { \mathcal { L } } ( V )$ is self-adjoint and there exists an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V such that $\langle T e _ { j } , e _ { j } \rangle \geq 0$ for each j , then T is a positive operator.
+1 证明或给出反例：若 $T \in { \mathcal { L } } ( V )$ 是自伴的，且存在 V 的标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 使得对每个 j 都有 $\langle T e _ { j } , e _ { j } \rangle \geq 0$，则 T 是正算子。
 
-2 Suppose T is a positive operator on V. Suppose v; $w \in V$ are such that
+2 假设 T 是 V 上的正算子。假设 v、$w \in V$ 满足
 
 $$
 T v = w \quad \text { and } \quad T w = v.
 $$
 
-Prove that $\nu = w .$
+证明 $\nu = w .$
 
-3 Suppose T is a positive operator on V and U is a subspace of V invariant under T. Prove that $T | _ { U } \in { \mathcal { L } } ( U )$ is a positive operator on U.
+3 假设 T 是 V 上的正算子，且 U 是 V 的在 T 下不变子空间。证明 $T | _ { U } \in { \mathcal { L } } ( U )$ 是 U 上的正算子。
 
-4 Suppose $T \in { \mathcal { L } } ( V , W )$ . Prove that $T ^ { * } T$ is a positive operator on V and $T T ^ { * }$ is a positive operator on W.
+4 假设 $T \in { \mathcal { L } } ( V , W )$。证明 $T ^ { * } T$ 是 V 上的正算子，且 $T T ^ { * }$ 是 W 上的正算子。
 
-5 Prove that the sum of two positive operators on V is positive.
+5 证明 V 上两个正算子之和是正的。
 
-6 Suppose $T \in { \mathcal { L } } ( V )$ is positive. Prove that $T ^ { k }$ is positive for every positive integer k.
+6 设 $T \in { \mathcal { L } } ( V )$ 是正的。证明对每个正整数 k，$T ^ { k }$ 都是正的。
 
-7 Suppose T is a positive operator on V. Prove that T is invertible if and only if
+7 设 T 是 V 上的正算子。证明 T 可逆当且仅当
 
 $$
 \langle T v, v \rangle > 0
 $$
 
-for every $\nu \in V$ with $\nu \neq 0$
+对每个满足 $\nu \neq 0$ 的 $\nu \in V$ 成立。
 
-8 Suppose $T \in { \mathcal { L } } ( V )$ . For $u , \nu \in V ,$ define $\langle u , \nu \rangle _ { T }$ by
+8 设 $T \in { \mathcal { L } } ( V )$。对 $u , \nu \in V ,$，定义 $\langle u , \nu \rangle _ { T }$ 为
 
 $$
 \langle u, v \rangle_ {T} = \langle T u, v \rangle .
 $$
 
-Prove that $\langle \cdot , \cdot \rangle _ { T }$ is an inner product on V if and only if T is an invertible positive operator (with respect to the original inner product $\langle \cdot , \cdot \rangle )$
+证明 $\langle \cdot , \cdot \rangle _ { T }$ 是 V 上的内积当且仅当 T 是可逆正算子（关于原来的内积 $\langle \cdot , \cdot \rangle )$）。
 
-Prove or disprove: the identity operator on $\mathbf { F } ^ { 2 }$ has infinitely many selfadjoint square roots.
+证明或否定：$\mathbf { F } ^ { 2 }$ 上的恒等算子有无穷多个自伴平方根。
 
-10 Suppose $S \in { \mathcal { L } } ( V )$ . Prove that the following are equivalent:
+10 设 $S \in { \mathcal { L } } ( V )$。证明下列命题等价：
 
-(a) S is an isometry;
+(a) S 是等距同构；
 
-(b) hS<sup></sup>u; S<sup></sup>vi <sub>D</sub> hu; vi for all u; $\nu \in V$
+(b) 对所有 u、$\nu \in V$，有 hSu; Svi = hu; vi；
 
-(c) $S ^ { * } e _ { 1 } , \ldots , S ^ { * } e _ { m }$ is an orthonormal list for every orthonormal list of vectors $e _ { 1 } , \ldots , e _ { m }$ in V;
+(c) 对 V 中每个标准正交向量列表 $e _ { 1 } , \ldots , e _ { m }$，$S ^ { * } e _ { 1 } , \ldots , S ^ { * } e _ { m }$ 都是标准正交列表；
 
-(d) $S ^ { * } e _ { 1 } , \ldots , S ^ { * } e _ { n }$ is an orthonormal basis for some orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V.
+(d) 对 V 的某个标准正交基 $e _ { 1 } , \ldots , e _ { n }$，$S ^ { * } e _ { 1 } , \ldots , S ^ { * } e _ { n }$ 是标准正交基。
 
-Suppose $T _ { 1 } , T _ { 2 }$ are normal operators on $\mathcal { L } ( \mathbf { F } ^ { 3 } )$ and both operators have 2; 5; 7 as eigenvalues. Prove that there exists an isometry $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ such that $T _ { 1 } = S ^ { * } T _ { 2 } S$
+设 $T _ { 1 } , T _ { 2 }$ 是 $\mathcal { L } ( \mathbf { F } ^ { 3 } )$ 上的正规算子，且两个算子都以 2、5、7 为特征值。证明存在等距同构 $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 使得 $T _ { 1 } = S ^ { * } T _ { 2 } S$。
 
-12 Give an example of two self-adjoint operators $T _ { 1 } , T _ { 2 } \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ such that the eigenvalues of both operators are 2; 5; 7 but there does not exist an isometry $S \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ such that $T _ { 1 } = S ^ { * } T _ { 2 } S$ . Be sure to explain why there is no isometry with the required property.
+12 给出两个自伴算子 $T _ { 1 } , T _ { 2 } \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ 的例子，使得这两个算子的特征值都是 2；5；7，但不存在等距同构 $S \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ 使得 $T _ { 1 } = S ^ { * } T _ { 2 } S$ 。务必解释为什么不存在具有所需性质的等距同构。
 
-13 Prove or give a counterexample: if $S \in { \mathcal { L } } ( V )$ and there exists an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V such that $\| S e _ { j } \| = 1$ for each $e _ { j }$ , then S is an isometry.
+13 证明或给出反例：如果 $S \in { \mathcal { L } } ( V )$ 且存在 V 的一个标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 使得对每个 $e _ { j }$ 都有 $\| S e _ { j } \| = 1$ ，那么 S 是等距同构。
 
-14 Let T be the second derivative operator in Exercise 21 in Section 7.A. Show that $- T$ is a positive operator.
+14 设 T 是 7.A 节习题 21 中的二阶导数算子。证明 $- T$ 是正算子。
 
-## 7.D Polar Decomposition and Singular Value Decomposition
+## 7.D 极分解与奇异值分解
 
-## Polar Decomposition
+## 极分解
 
-Recall our analogy between C and ${ \mathcal { L } } ( V )$ . Under this analogy, a complex number z corresponds to an operator T, and zN corresponds to $T ^ { * } .$ The real numbers $( z = { \bar { z } } )$ correspond to the self-adjoint operators $( T = T ^ { * } )$ , and the nonnegative numbers correspond to the (badly named) positive operators.
+回想我们在 C 与 ${ \mathcal { L } } ( V )$ 之间的类比。在这个类比下，复数 z 对应于算子 T，而 zN 对应于 $T ^ { * } .$ 实数 $( z = { \bar { z } } )$ 对应于自伴算子 $( T = T ^ { * } )$ ，而非负数对应于（名称不恰当的）正算子。
 
-Another distinguished subset of C is the unit circle, which consists of the complex numbers z such that $| z | = 1$ . The condition $| z | = 1$ is equivalent to the condition $\bar { z } z = 1$ . Under our analogy, this would correspond to the condition $T ^ { * } T = I { \mathrm { . } }$ which is equivalent to T being an isometry (see 7.42). In other words, the unit circle in C corresponds to the isometries.
+C 的另一个特殊子集是单位圆，它由满足 $| z | = 1$ 的复数 z 组成。条件 $| z | = 1$ 等价于条件 $\bar { z } z = 1$ 。在我们的类比下，这将对应于条件 $T ^ { * } T = I { \mathrm { . } }$ ，而该条件等价于 T 是等距同构（见 7.42）。换言之，C 中的单位圆对应于等距同构。
 
-Continuing with our analogy, note that each complex number z except 0 can be written in the form
+继续我们的类比，注意除 0 外的每个复数 z 都可以写成如下形式
 
 $$
 z = \Big (\frac {z}{| z |} \Big) | z | = \Big (\frac {z}{| z |} \Big) \sqrt {\bar {z} z},
 $$
 
-where the first factor, namely, $z / | z |$ , is an element of the unit circle. Our analogy leads us to guess that each operator $T \in { \mathcal { L } } ( V )$ can be written as an isometry times $\sqrt { T ^ { * } T }$ . That guess is indeed correct, as we now prove after defining the obvious notation, which is justified by 7.36.
+其中第一个因子，即 $z / | z |$，是单位圆上的一个元素。我们的类比引导我们猜测每个算子 $T \in { \mathcal { L } } ( V )$ 都可以写成一个等距同构乘以 $\sqrt { T ^ { * } T }$。这个猜测确实正确，下面我们在定义了显然的记号之后加以证明，该记号的合理性由 7.36 保证。
 
-## 7.44 Notation $\sqrt { T }$
+## 7.44 记号 $\sqrt { T }$
 
-If $T$ is a positive operator, then $\sqrt { T }$ denotes the unique positive square root of T.
+若 $T$ 是正算子，则 $\sqrt { T }$ 表示 T 的唯一正平方根。
 
-Now we can state and prove the Polar Decomposition, which gives a beautiful description of an arbitrary operator on V. Note that $T ^ { * } T$ is a positive operator for every $T \in { \mathcal { L } } ( V )$ , and thus $\sqrt { T ^ { * } T }$ is well defined.
+现在我们可以陈述并证明极分解，它给出了 V 上任意算子的一个优美描述。注意，对每个 $T \in { \mathcal { L } } ( V )$，$T ^ { * } T$ 都是正算子，因此 $\sqrt { T ^ { * } T }$ 是有定义的。
 
-## 7.45 Polar Decomposition
+## 7.45 极分解
 
 $$
 T = S \sqrt {T ^ {*} T}.
 $$
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Then there exists an isometry $S \in { \mathcal { L } } ( V )$ such that
+假设 $T \in { \mathcal { L } } ( V )$。则存在等距同构 $S \in { \mathcal { L } } ( V )$ 使得
 
-Proof If $\nu \in V ,$ then
+证明 若 $\nu \in V ,$，则
 
 $$
 \begin{array}{r l} & {\| T v \| ^ {2} = \langle T v, T v \rangle = \langle T ^ {*} T v, v \rangle} \\ & {\qquad = \langle \sqrt {T ^ {*} T} \sqrt {T ^ {*} T} v, v \rangle} \\ & {\qquad = \langle \sqrt {T ^ {*} T} v, \sqrt {T ^ {*} T} v \rangle} \\ & {\qquad = \| \sqrt {T ^ {*} T} v \| ^ {2}.} \end{array}
 $$
 
-Thus
+因此
 
 7.46
 
@@ -1201,9 +1201,9 @@ $$
 \| T v \| = \| \sqrt {T ^ {*} T} v \|
 $$
 
-for all $\nu \in V .$
+对所有 $\nu \in V .$
 
-Define a linear map $S _ { 1 }$ W range ${ \sqrt { T ^ { * } T } } \to \operatorname { r a n g e } T$ by
+定义线性映射 $S _ { 1 }$ W 值域 ${ \sqrt { T ^ { * } T } } \to \operatorname { r a n g e } T$ 为
 
 7.47
 
@@ -1211,41 +1211,41 @@ $$
 S _ {1} (\sqrt {T ^ {*} T} v) = T v.
 $$
 
-The idea of the proof is to extend $S _ { 1 }$ to an isometry $S \in { \mathcal { L } } ( V )$ such that $T = S \sqrt { T ^ { * } T }$ . Now for the details.
+证明的思路是将 $S _ { 1 }$ 延拓为等距同构 $S \in { \mathcal { L } } ( V )$，使得 $T = S \sqrt { T ^ { * } T }$。下面给出细节。
 
-First we must check that $S _ { 1 }$ is well defined. To do this, suppose $\nu _ { 1 } , \nu _ { 2 } \in V$ are such that $\sqrt { T ^ { * } T } \nu _ { 1 } = \sqrt { T ^ { * } T } \nu _ { 2 }$ . For the definition given by 7.47 to make sense, we must show that $T \nu _ { 1 } = T \nu _ { 2 }$ . Note that
+首先我们必须检验 $S _ { 1 }$ 是良定义的。为此，假设 $\nu _ { 1 } , \nu _ { 2 } \in V$ 满足 $\sqrt { T ^ { * } T } \nu _ { 1 } = \sqrt { T ^ { * } T } \nu _ { 2 }$。为了使 7.47 给出的定义有意义，我们必须证明 $T \nu _ { 1 } = T \nu _ { 2 }$。注意
 
 $$
 \begin{array}{r l} & {\| T v _ {1} - T v _ {2} \| = \| T (v _ {1} - v _ {2}) \|} \\ & {\qquad = \| \sqrt {T ^ {*} T} (v _ {1} - v _ {2}) \|} \\ & {\qquad = \| \sqrt {T ^ {*} T} v _ {1} - \sqrt {T ^ {*} T} v _ {2} \|} \\ & {\qquad = 0,} \end{array}
 $$
 
-where the second equality holds by 7.46. The equation above shows that $T \nu _ { 1 } = T \nu _ { 2 }$ , so $S _ { 1 }$ is indeed well defined. You should verify that $S _ { 1 }$ is a linear map.
+其中第二个等号由 7.46 成立。上式表明 $T \nu _ { 1 } = T \nu _ { 2 }$，因此 $S _ { 1 }$ 确实是良定义的。你应当验证 $S _ { 1 }$ 是线性映射。
 
-We see from 7.47 that $S _ { 1 }$ maps range $\sqrt { T ^ { * } T }$ onto range T. Clearly 7.46 and 7.47 imply that
+由 7.47 我们看到，$S _ { 1 }$ 将 range $\sqrt { T ^ { * } T }$ 满射到 range T 上。显然，7.46 和 7.47 蕴含
 
 $$
 \| S _ {1} u \| = \| u \|
 $$
 
-for all $u \in$ range $\sqrt { T ^ { * } T }$
+对所有 $u \in$ range $\sqrt { T ^ { * } T }$
 
-The rest ofthe proofextends $S _ { 1 }$ to an isometry S on all of V.
+证明的其余部分将 $S _ { 1 }$ 延拓为整个 V 上的等距同构 S。
 
-In particular, $S _ { 1 }$ is injective. Thus from the Fundamental Theorem of Linear Maps (3.22), applied to $S _ { 1 }$ , we have
+特别地，$S _ { 1 }$ 是单射的。因此，将线性映射基本定理（3.22）应用于 $S _ { 1 }$，我们得到
 
 $$
 \sqrt {T ^ {*} T} = \dim \text { range } T.
 $$
 
-This implies that dim $\begin{array} { l l l } { { ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } } } & { { = } } & { { \mathrm { d i m } ( \mathrm { r a n g e } T ) ^ { \perp } } } \end{array}$ (see 6.50). Thus orthonormal bases $e _ { 1 } , \ldots , e _ { m }$ of $( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$ and $f _ { 1 } , \ldots , f _ { m }$ of .range $T ) ^ { \perp }$ can be chosen; the key point here is that these two orthonormal bases have the same length (denoted m). Now define a linear map $S _ { 2 } \colon ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } \to ( \mathrm { r a n g e } T ) ^ { \perp }$ by
+这意味着 dim $\begin{array} { l l l } { { ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } } } & { { = } } & { { \mathrm { d i m } ( \mathrm { r a n g e } T ) ^ { \perp } } } \end{array}$（见 6.50）。因此可以选取 $( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$ 的标准正交基 $e _ { 1 } , \ldots , e _ { m }$ 以及 $T ) ^ { \perp }$.range 的标准正交基 $f _ { 1 } , \ldots , f _ { m }$；这里的关键在于这两个标准正交基具有相同的长度（记为 m）。现在通过下式定义线性映射 $S _ { 2 } \colon ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } \to ( \mathrm { r a n g e } T ) ^ { \perp }$
 
 $$
 S _ {2} \left(a _ {1} e _ {1} + \dots + a _ {m} e _ {m}\right) = a _ {1} f _ {1} + \dots + a _ {m} f _ {m}.
 $$
 
-For all $w \in ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$ , we have $\| S _ { 2 } w \| = \| w \|$ (from 6.25).
+对所有 $w \in ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$，我们有 $\| S _ { 2 } w \| = \| w \|$（由 6.25）。
 
-Now let S be the operator on V that equals $S _ { 1 }$ on range $\sqrt { T ^ { * } T }$ and equals $S _ { 2 }$ on $( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$ . More precisely, recall that each $\nu \in V$ can be written uniquely in the form
+现在令 S 为 V 上的算子，它在 range $\sqrt { T ^ { * } T }$ 上等于 $S _ { 1 }$，在 $( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp }$ 上等于 $S _ { 2 }$。更确切地说，回忆每个 $\nu \in V$ 都可以唯一地写成如下形式
 
 ## 7.48
 
@@ -1253,225 +1253,225 @@ $$
 v = u + w,
 $$
 
-where $u \in { \mathrm { r a n g e } } \sqrt { T ^ { * } T }$ and $w \in ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } \ : ( \mathrm { s e e } \ : 6 . 4 7 )$ . For $\nu \in V$ with decomposition as above, define Sv by
+其中 $u \in { \mathrm { r a n g e } } \sqrt { T ^ { * } T }$ 且 $w \in ( \mathrm { r a n g e } \sqrt { T ^ { * } T } ) ^ { \perp } \ : ( \mathrm { s e e } \ : 6 . 4 7 )$。对于具有上述分解的 $\nu \in V$，定义 Sv 为
 
 $$
 S v = S _ {1} u + S _ {2} w.
 $$
 
-For each $\nu \in V$ we have
+对每个 $\nu \in V$，我们有
 
 $$
 S (\sqrt {T ^ {*} T} v) = S _ {1} (\sqrt {T ^ {*} T} v) = T v,
 $$
 
-so $T = S { \sqrt { T ^ { * } T } }$ , as desired. All that remains is to show that S is an isometry. However, this follows easily from two uses of the Pythagorean Theorem: if $\nu \in V$ has decomposition as in 7.48, then
+因此 $T = S { \sqrt { T ^ { * } T } }$，正如所愿。剩下的只需证明 S 是等距同构。然而，这很容易由两次使用勾股定理得到：如果 $\nu \in V$ 具有如 7.48 中的分解，那么
 
 $$
 \| S v \| ^ {2} = \| S _ {1} u + S _ {2} w \| ^ {2} = \| S _ {1} u \| ^ {2} + \| S _ {2} w \| ^ {2} = \| u \| ^ {2} + \| w \| ^ {2} = \| v \| ^ {2};
 $$
 
-the second equality holds because $S _ { 1 } u \in \mathrm { r a n g e } T$ and $S _ { 2 } w \in ( \mathrm { r a n g e } T ) ^ { \perp } . \perp$
+第二个等号成立是因为 $S _ { 1 } u \in \mathrm { r a n g e } T$ 和 $S _ { 2 } w \in ( \mathrm { r a n g e } T ) ^ { \perp } . \perp$
 
-The Polar Decomposition (7.45) states that each operator on V is the product of an isometry and a positive operator. Thus we can write each operator on V as the product of two operators, each of which comes from a class that we can completely describe and that we understand reasonably well. The isometries are described by 7.43 and 9.36; the positive operators are described by the Spectral Theorem (7.24 and 7.29).
+极分解（7.45）表明，V 上的每个算子都是一个等距同构与一个正算子的乘积。因此，我们可以把 V 上的每个算子写成两个算子的乘积，其中每个算子都属于一个我们可以完全描述并且理解得相当好的类。等距同构由 7.43 和 9.36 描述；正算子由谱定理（7.24 和 7.29）描述。
 
-Specifically, consider the case $\mathbf { F } = \mathbf { C }$ , and suppose $T = S { \sqrt { T ^ { * } T } }$ is a Polar Decomposition of an operator $T \in { \mathcal { L } } ( V )$ , where S is an isometry. Then there is an orthonormal basis of V with respect to which S has a diagonal matrix, and there is an orthonormal basis of V with respect to which $\sqrt { T ^ { * } T }$ has a diagonal matrix. Warning: there may not exist an orthonormal basis that simultaneously puts the matrices of both S and $\sqrt { T ^ { * } T }$ into these nice diagonal forms. In other words, S may require one orthonormal basis and $\sqrt { T ^ { * } T }$ may require a different orthonormal basis.
+具体来说，考虑 $\mathbf { F } = \mathbf { C }$ 的情形，并假设 $T = S { \sqrt { T ^ { * } T } }$ 是算子 $T \in { \mathcal { L } } ( V )$ 的一个极分解，其中 S 是等距同构。那么存在 V 的一个标准正交基，使得 S 关于该基有对角矩阵；并且存在 V 的一个标准正交基，使得 $\sqrt { T ^ { * } T }$ 关于该基有对角矩阵。注意：可能不存在一个标准正交基能同时使 S 和 $\sqrt { T ^ { * } T }$ 的矩阵都成为这些良好的对角形式。换言之，S 可能需要一个标准正交基，而 $\sqrt { T ^ { * } T }$ 可能需要另一个不同的标准正交基。
 
-## Singular Value Decomposition
+## 奇异值分解
 
-The eigenvalues of an operator tell us something about the behavior of the operator. Another collection of numbers, called the singular values, is also useful. Recall that eigenspaces and the notation E are defined in 5.36.
+算子的特征值告诉我们关于算子行为的一些信息。另一组数，称为奇异值，也很有用。回忆一下，特征空间和记号 E 在 5.36 中定义。
 
-## 7.49 Definition singular values
+## 7.49 定义 奇异值
 
-Suppose $T ~ \in ~ { \mathcal { L } } ( V )$ The singular values of $T$ are the eigenvalues of $\sqrt { T ^ { * } T }$ , with each eigenvalue - repeated dim $E ( \lambda , { \sqrt { T ^ { * } T } } )$ times.
+假设 $T ~ \in ~ { \mathcal { L } } ( V )$ $T$ 的奇异值是 $\sqrt { T ^ { * } T }$ 的特征值，其中每个特征值重复 dim $E ( \lambda , { \sqrt { T ^ { * } T } } )$ 次。
 
-The singular values of $T$ are all nonnegative, because they are the eigenvalues of the positive operator $\sqrt { T ^ { * } T }$
+$T$ 的奇异值都是非负的，因为它们是正算子 $\sqrt { T ^ { * } T }$ 的特征值。
 
-7.50 Example Define $T \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ by
+7.50 例 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ 为
 
 $$
 T (z _ {1}, z _ {2}, z _ {3}, z _ {4}) = (0, 3 z _ {1}, 2 z _ {2}, - 3 z _ {4}).
 $$
 
-Find the singular values of $T .$
+求 $T .$ 的奇异值。
 
-Solution A calculation shows $T ^ { * } T ( z _ { 1 } , z _ { 2 } , z _ { 3 } , z _ { 4 } ) = ( 9 z _ { 1 } , 4 z _ { 2 } , 0 , 9 z _ { 4 } )$ , as you should verify. Thus
+解 计算表明 $T ^ { * } T ( z _ { 1 } , z _ { 2 } , z _ { 3 } , z _ { 4 } ) = ( 9 z _ { 1 } , 4 z _ { 2 } , 0 , 9 z _ { 4 } )$，这一点你应当验证。因此
 
 $$
 \sqrt {T ^ {*} T} (z _ {1}, z _ {2}, z _ {3}, z _ {4}) = (3 z _ {1}, 2 z _ {2}, 0, 3 z _ {4}),
 $$
 
-and we see that the eigenvalues of $\sqrt { T ^ { * } T }$ are 3; 2; 0 and
+我们看到 $\sqrt { T ^ { * } T }$ 的特征值是 3；2；0，并且
 
-dim $E ( 3 , { \sqrt { T ^ { * } T } } ) = 2$ ; dim $E ( 2 , \sqrt { T ^ { * } T } ) = 1$ ; dim $E ( 0 , \sqrt { T ^ { * } T } ) = 1$
+dim $E ( 3 , { \sqrt { T ^ { * } T } } ) = 2$ ；dim $E ( 2 , \sqrt { T ^ { * } T } ) = 1$ ；dim $E ( 0 , \sqrt { T ^ { * } T } ) = 1$
 
-Hence the singular values of $T$ are 3; 3; 2; 0.
+因此 $T$ 的奇异值是 3；3；2；0。
 
-Note that 3 and 0 are the only eigenvalues of T. Thus in this case, the collection of eigenvalues did not pick up the number 2 that appears in the definition (and hence the behavior) of $T ,$ but the collection of singular values does include 2.
+注意 3 和 0 是 T 仅有的特征值。因此在这种情况下，特征值的集合没有捕捉到出现在 $T ,$ 的定义（因而其行为）中的数 2，但奇异值的集合确实包含 2。
 
-Each $T \in { \mathcal { L } } ( V )$ has dim V singular values, as can be seen by applying the Spectral Theorem and 5.41 [see especially part (e)] to the positive (hence self-adjoint) operator $\sqrt { T ^ { * } T }$ . For example, the operator $T$ defined in Example 7.50 on the four-dimensional vector space $\mathbf { F } ^ { 4 }$ has four singular values (they are 3; 3; 2; 0), as we saw above.
+每个 $T \in { \mathcal { L } } ( V )$ 都有 dim V 个奇异值，这可以通过将谱定理和 5.41［特别参见 (e) 部分］应用于正（因而自伴）算子 $\sqrt { T ^ { * } T }$ 看出。例如，例 7.50 中定义在四维向量空间 $\mathbf { F } ^ { 4 }$ 上的算子 $T$ 有四个奇异值（它们是 3；3；2；0），正如我们上面所见。
 
-The next result shows that every operator on V has a clean description in terms of its singular values and two orthonormal bases of $V .$
+下一个结果表明，V 上的每个算子都可以用其奇异值和 $V .$ 的两组标准正交基来清晰地描述。
 
-## 7.51 Singular Value Decomposition
+## 7.51 奇异值分解
 
-Suppose $T ~ \in ~ { \mathcal { L } } ( V )$ has singular values $s _ { 1 } , \ldots , s _ { n }$ Then there exist orthonormal bases $e _ { 1 } , \ldots , e _ { n }$ and $f _ { 1 } , \ldots , f _ { n }$ of $V$ such that
+假设 $T ~ \in ~ { \mathcal { L } } ( V )$ 的奇异值为 $s _ { 1 } , \ldots , s _ { n }$。则存在 $V$ 的标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 和 $f _ { 1 } , \ldots , f _ { n }$，使得
 
 $$
 T v = s _ {1} \langle v, e _ {1} \rangle f _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle f _ {n}
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$ 成立。
 
-Proof By the Spectral Theorem applied to $\sqrt { T ^ { * } T }$ , there is an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of $V$ such that $\sqrt { T ^ { * } T } e _ { j } = s _ { j } e _ { j }$ for $j = 1 , \dotsc , n$
+证明 对 $\sqrt { T ^ { * } T }$ 应用谱定理，存在 $V$ 的标准正交基 $e _ { 1 } , \ldots , e _ { n }$，使得 $\sqrt { T ^ { * } T } e _ { j } = s _ { j } e _ { j }$ 对 $j = 1 , \dotsc , n$ 成立。
 
-We have
+我们有
 
 $$
 v = \langle v, e _ {1} \rangle e _ {1} + \dots + \langle v, e _ {n} \rangle e _ {n}
 $$
 
-for every $\nu \in V$ (see 6.30). Apply $\sqrt { T ^ { * } T }$ to both sides of this equation, getting
+对每个 $\nu \in V$ 成立（见 6.30）。将 $\sqrt { T ^ { * } T }$ 作用于该等式两边，得到
 
 $$
 \sqrt {T ^ {*} T} v = s _ {1} \langle v, e _ {1} \rangle e _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle e _ {n}
 $$
 
-for every $\nu \in V .$ By the Polar Decomposition (see 7.45), there is an isometry $S \in { \mathcal { L } } ( V )$ such that $T = S { \sqrt { T ^ { * } T } }$ . Apply $S$ to both sides of the equation above, getting
+对每个 $\nu \in V .$ 成立。由极分解（见 7.45），存在等距同构 $S \in { \mathcal { L } } ( V )$，使得 $T = S { \sqrt { T ^ { * } T } }$。将 $S$ 作用于上述等式两边，得到
 
 $$
 T v = s _ {1} \langle v, e _ {1} \rangle S e _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle S e _ {n}
 $$
 
-for every $\nu \in V .$ . For each $j$ , let $f _ { j } = { \cal S } e _ { j }$ . Because $S$ is an isometry, $f _ { 1 } , \ldots , f _ { n }$ is an orthonormal basis of V (see 7.42). The equation above now becomes
+对每个 $\nu \in V .$ 成立。对每个 $j$，令 $f _ { j } = { \cal S } e _ { j }$。因为 $S$ 是等距同构，所以 $f _ { 1 } , \ldots , f _ { n }$ 是 V 的标准正交基（见 7.42）。上述等式现在变为
 
 $$
 T v = s _ {1} \langle v, e _ {1} \rangle f _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle f _ {n}
 $$
 
-for every $\nu \in V ,$ completing the proof.
+对每个 $\nu \in V ,$ 成立，从而完成了证明。
 
-When we worked with linear maps from one vector space to a second vector space, we considered the matrix of a linear map with respect to a basis of the first vector space and a basis of the second vector space. When dealing with operators, which are linear maps from a vector space to itself, we almost always use only one basis, making it play both roles.
+当我们处理从一个向量空间到另一个向量空间的线性映射时，我们考虑的是线性映射关于第一个向量空间的一个基和第二个向量空间的一个基的矩阵。当处理算子（即从向量空间到自身的线性映射）时，我们几乎总是只使用一个基，让它同时扮演这两个角色。
 
-The Singular Value Decomposition allows us a rare opportunity to make good use of two different bases for the matrix of an operator. To do this, suppose $T \in { \mathcal { L } } ( V )$ . Let $s _ { 1 } , \ldots , s _ { n }$ denote the singular values of $T ,$ and let $e _ { 1 } , \ldots , e _ { n }$ and $f _ { 1 } , \ldots , f _ { n }$ be orthonormal bases of V such that the Singular Value Decomposition 7.51 holds. Because $T e _ { j } = s _ { j } f _ { j }$ for each $j$ , we have
+奇异值分解让我们难得有机会为算子的矩阵好好利用两个不同的基。为此，假设 $T \in { \mathcal { L } } ( V )$。令 $s _ { 1 } , \ldots , s _ { n }$ 表示 $T ,$ 的奇异值，并令 $e _ { 1 } , \ldots , e _ { n }$ 和 $f _ { 1 } , \ldots , f _ { n }$ 是 V 的标准正交基，使得奇异值分解 7.51 成立。因为对每个 $j$ 都有 $T e _ { j } = s _ { j } f _ { j }$，我们有
 
 $$
 \mathcal {M} \big (T, (e _ {1}, \ldots , e _ {n}), (f _ {1}, \ldots , f _ {n}) \big) = \left( \begin{array}{c c c} s _ {1} & & 0 \\ & \ddots & \\ 0 & & s _ {n} \end{array} \right).
 $$
 
-In other words, every operator on V has a diagonal matrix with respect to some orthonormal bases of V, provided that we are permitted to use two different bases rather than a single basis as customary when working with operators.
+换言之，V 上的每个算子关于 V 的某组标准正交基都有对角矩阵，只要我们被允许使用两个不同的基，而不是处理算子时惯常使用的单个基。
 
-Singular values and the Singular Value Decomposition have many applications (some are given in the exercises), including applications in computational linear algebra. To compute numeric approximations to the singular values of an operator $T ,$ first compute $T ^ { * } T$ and then compute approximations to the eigenvalues of $T ^ { * } T$ (good techniques exist for approximating eigenvalues of positive operators). The nonnegative square roots of these (approximate) eigenvalues of $T ^ { * } T$ will be the (approximate) singular values of $T .$ In other words, the singular values of $T$ can be approximated without computing the square root of $T ^ { * } T$ . The next result helps justify working with $T ^ { * } T$ instead of $\sqrt { T ^ { * } T }$
+奇异值与奇异值分解有许多应用（其中一些在习题中给出），包括在计算线性代数中的应用。要计算算子 $T ,$ 的奇异值的数值近似，先计算 $T ^ { * } T$，然后计算 $T ^ { * } T$ 的特征值的近似值（存在很好的技术来近似正算子的特征值）。这些 $T ^ { * } T$ 的（近似）特征值的非负平方根就是 $T .$ 的（近似）奇异值。换言之，$T$ 的奇异值可以在不计算 $T ^ { * } T$ 的平方根的情况下近似得到。下面的结果有助于说明为什么使用 $T ^ { * } T$ 而不是 $\sqrt { T ^ { * } T }$ 是合理的。
 
-## 7.52 Singular values without taking square root of an operator
+## 7.52 无需对算子开平方的奇异值
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Then the singular values of $T$ are the nonnegative square roots of the eigenvalues of $T ^ { * } T _ { * }$ , with each eigenvalue - repeated dim $E ( \lambda , T ^ { * } T )$ times.
+假设 $T \in { \mathcal { L } } ( V )$。那么 $T$ 的奇异值是 $T ^ { * } T _ { * }$ 的特征值的非负平方根，其中每个特征值重复 dim $E ( \lambda , T ^ { * } T )$ 次。
 
-Proof The Spectral Theorem implies that there are an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ and nonnegative numbers $\lambda _ { 1 } , \ldots , \lambda _ { n }$ such that $T ^ { * } T e _ { j } = \lambda _ { j } e _ { j }$ for $j = 1 , \dotsc , n$ . It is easy to see that $\sqrt { T ^ { * } T } e _ { j } = \sqrt { \lambda _ { j } } e _ { j }$ for $j = 1 , \dotsc , n$ which implies the desired result. ■
+证明 谱定理蕴含存在标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 和非负数 $\lambda _ { 1 } , \ldots , \lambda _ { n }$，使得对 $j = 1 , \dotsc , n$ 有 $T ^ { * } T e _ { j } = \lambda _ { j } e _ { j }$。容易看出对 $j = 1 , \dotsc , n$ 有 $\sqrt { T ^ { * } T } e _ { j } = \sqrt { \lambda _ { j } } e _ { j }$，这蕴含了所需结果。■
 
-## EXERCISES 7.D
+## 习题 7.D
 
-1 Fix $u , x \in V$ with $u \ne 0$ . Define $T \in { \mathcal { L } } ( V )$ by
+1 固定 $u , x \in V$，其中 $u \ne 0$。定义 $T \in { \mathcal { L } } ( V )$ 为
 
 $$
 T v = \langle v, u \rangle x
 $$
 
-for every $\nu \in V .$ Prove that
+对每个 $\nu \in V .$。证明
 
 $$
 \sqrt {T ^ {*} T} v = \frac {\| x \|}{\| u \|} \langle v, u \rangle u
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$。
 
-2 Give an example of $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$ such that 0 is the only eigenvalue of $T$ and the singular values of $T$ are 5; 0.
+2 给出一个 $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$ 的例子，使得 0 是 $T$ 的唯一特征值，且 $T$ 的奇异值为 5；0。
 
-3 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that there exists an isometry $S \in { \mathcal { L } } ( V )$ such that
+3 假设 $T \in { \mathcal { L } } ( V )$。证明存在一个等距同构 $S \in { \mathcal { L } } ( V )$，使得
 
 $$
 T = \sqrt {T T ^ {*}} S.
 $$
 
-4 Suppose $T \in { \mathcal { L } } ( V )$ and s is a singular value of T. Prove that there exists a vector $\nu \in V$ such that $\| \nu \| = 1$ and $\| T \nu \| = s$
+4 假设 $T \in { \mathcal { L } } ( V )$，且 s 是 T 的一个奇异值。证明存在向量 $\nu \in V$，使得 $\| \nu \| = 1$ 且 $\| T \nu \| = s$
 
-5 Suppose $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$ is defined by $T ( x , y ) = ( - 4 y , x )$ . Find the singular values of T.
+5 假设 $T \in \mathcal { L } ( \mathbf { C } ^ { 2 } )$ 由 $T ( x , y ) = ( - 4 y , x )$ 定义。求 T 的奇异值。
 
-6 Find the singular values of the differentiation operator $D \in \mathcal { P } ( \mathbf { R } ^ { 2 } )$ defined by $\begin{array} { r } { D p = p ^ { \prime } , } \end{array}$ where the inner product on $\mathcal { P } ( \mathbf { R } ^ { 2 } )$ is as in Example 6.33.
+6 求微分算子 $D \in \mathcal { P } ( \mathbf { R } ^ { 2 } )$ 的奇异值，该算子由 $\begin{array} { r } { D p = p ^ { \prime } , } \end{array}$ 定义，其中 $\mathcal { P } ( \mathbf { R } ^ { 2 } )$ 上的内积如例 6.33 所示。
 
-7 Define $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ by
+7 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 为
 
 $$
 T (z _ {1}, z _ {2}, z _ {3}) = (z _ {3}, 2 z _ {1}, 3 z _ {2}).
 $$
 
-Find (explicitly) an isometry $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ such that $T = S \sqrt { T ^ { * } T }$
+（显式地）求一个等距同构 $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$，使得 $T = S \sqrt { T ^ { * } T }$
 
-8 Suppose $T \in \mathcal { L } ( V ) , S \in \mathcal { L } ( V )$ is an isometry, and $R \in { \mathcal { L } } ( V )$ is a positive operator such that $T = S R$ . Prove that $R = \sqrt { T ^ { * } T }$
+8 假设 $T \in \mathcal { L } ( V ) , S \in \mathcal { L } ( V )$ 是一个等距同构，且 $R \in { \mathcal { L } } ( V )$ 是一个正算子，满足 $T = S R$。证明 $R = \sqrt { T ^ { * } T }$
 
-[The exercise above shows that ifwe write T as the product ofan isometry and a positive operator (as in the Polar Decomposition 7.45), then the positive operator equals $\sqrt { T ^ { * } T } . ]$
+[上述习题表明，如果我们将 T 写成等距同构与正算子的乘积（如极分解 7.45 中那样），那么该正算子等于 $\sqrt { T ^ { * } T } . ]$
 
-9 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that T is invertible if and only if there exists a unique isometry $S \in { \mathcal { L } } ( V )$ such that $T = S \sqrt { T ^ { * } T }$
+9 假设 $T \in { \mathcal { L } } ( V )$。证明 T 可逆当且仅当存在唯一的等距同构 $S \in { \mathcal { L } } ( V )$，使得 $T = S \sqrt { T ^ { * } T }$
 
-10 Suppose $T \in { \mathcal { L } } ( V )$ is self-adjoint. Prove that the singular values of T equal the absolute values of the eigenvalues of T, repeated appropriately.
+10 设 $T \in { \mathcal { L } } ( V )$ 是自伴的。证明 T 的奇异值等于 T 的特征值的绝对值，并按适当方式重复。
 
-11 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that T and $T ^ { * }$ have the same singular values.
+11 设 $T \in { \mathcal { L } } ( V )$。证明 T 与 $T ^ { * }$ 有相同的奇异值。
 
-12 Prove or give a counterexample: if $T \in { \mathcal { L } } ( V )$ , then the singular values of $T ^ { 2 }$ equal the squares of the singular values of T.
+12 证明或给出反例：若 $T \in { \mathcal { L } } ( V )$，则 $T ^ { 2 }$ 的奇异值等于 T 的奇异值的平方。
 
-13 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that T is invertible if and only if 0 is not a singular value of T.
+13 设 $T \in { \mathcal { L } } ( V )$。证明 T 可逆当且仅当 0 不是 T 的奇异值。
 
-14 Suppose $T ~ \in ~ { \mathcal { L } } ( V )$ . Prove that dim range T equals the number of nonzero singular values of T.
+14 设 $T ~ \in ~ { \mathcal { L } } ( V )$。证明 dim range T 等于 T 的非零奇异值的个数。
 
-15 Suppose $S \in { \mathcal { L } } ( V )$ . Prove that S is an isometry if and only if all the singular values of S equal 1.
+15 设 $S \in { \mathcal { L } } ( V )$。证明 S 是等距同构当且仅当 S 的所有奇异值都等于 1。
 
-Suppose $T _ { 1 } , T _ { 2 } \in { \mathcal { L } } ( V )$ . Prove that $T _ { 1 }$ and $T _ { 2 }$ have the same singular values if and only if there exist isometries $S _ { 1 } , S _ { 2 } \in { \mathcal { L } } ( V )$ such that $T _ { 1 } = S _ { 1 } T _ { 2 } S _ { 2 }$
+设 $T _ { 1 } , T _ { 2 } \in { \mathcal { L } } ( V )$。证明 $T _ { 1 }$ 与 $T _ { 2 }$ 有相同的奇异值当且仅当存在等距同构 $S _ { 1 } , S _ { 2 } \in { \mathcal { L } } ( V )$ 使得 $T _ { 1 } = S _ { 1 } T _ { 2 } S _ { 2 }$
 
-17 Suppose $T \in { \mathcal { L } } ( V )$ has singular value decomposition given by
+17 设 $T \in { \mathcal { L } } ( V )$ 的奇异值分解由下式给出
 
 $$
 T v = s _ {1} \langle v, e _ {1} \rangle f _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle f _ {n}
 $$
 
-for every $\nu \in V ,$ , where $s _ { 1 } , \ldots , s _ { n }$ are the singular values of $T$ and $e _ { 1 } , \ldots , e _ { n }$ and $f _ { 1 } , \ldots , f _ { n }$ are orthonormal bases of V.
+对每个 $\nu \in V ,$ 成立，其中 $s _ { 1 } , \ldots , s _ { n }$ 是 $T$ 的奇异值，且 $e _ { 1 } , \ldots , e _ { n }$ 与 $f _ { 1 } , \ldots , f _ { n }$ 是 V 的标准正交基。
 
-(a) Prove that if $\nu \in V ,$ then
+(a) 证明若 $\nu \in V ,$，则
 
 $$
 T ^ {*} v = s _ {1} \langle v, f _ {1} \rangle e _ {1} + \dots + s _ {n} \langle v, f _ {n} \rangle e _ {n}.
 $$
 
-(b) Prove that if $\nu \in V ,$ then
+(b) 证明若 $\nu \in V ,$，则
 
 $$
 T ^ {*} T v = s _ {1} ^ {2} \langle v, e _ {1} \rangle e _ {1} + \dots + s _ {n} ^ {2} \langle v, e _ {n} \rangle e _ {n}.
 $$
 
-(c) Prove that if $\nu \in V ,$ then
+(c) 证明若 $\nu \in V ,$，则
 
 $$
 \sqrt {T ^ {*} T} v = s _ {1} \langle v, e _ {1} \rangle e _ {1} + \dots + s _ {n} \langle v, e _ {n} \rangle e _ {n}.
 $$
 
-(d) Suppose T is invertible. Prove that if $\nu \in V ,$ then
+(d) 设 T 可逆。证明若 $\nu \in V ,$，则
 
 $$
 T ^ {- 1} v = \frac {\langle v , f _ {1} \rangle e _ {1}}{s _ {1}} + \dots + \frac {\langle v , f _ {n} \rangle e _ {n}}{s _ {n}}
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Let sO denote the smallest singular value of $T ,$ and let s denote the largest singular value of T.
+设 $T \in { \mathcal { L } } ( V )$。令 sO 表示 $T ,$ 的最小奇异值，并令 s 表示 T 的最大奇异值。
 
-(a) Prove that ${ \hat { s } } \| \nu \| \leq \| T \nu \| \leq s \| \nu \|$ for every $\nu \in V .$
+(a) 证明对每个 $\nu \in V .$ 有 ${ \hat { s } } \| \nu \| \leq \| T \nu \| \leq s \| \nu \|$
 
-(b) Suppose - is an eigenvalue of T. Prove that $\hat { s } \le | \lambda | \le s$
+(b) 设 - 是 T 的特征值。证明 $\hat { s } \le | \lambda | \le s$
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Show that T is uniformly continuous with respect to the metric d on V defined by $d ( u , \nu ) = \lVert u - \nu \rVert$
+设 $T \in { \mathcal { L } } ( V )$。证明 T 关于 V 上由 $d ( u , \nu ) = \lVert u - \nu \rVert$ 定义的度量 d 是一致连续的。
 
-Suppose S; $T \in { \mathcal { L } } ( V )$ . Let s denote the largest singular value of S, let t denote the largest singular value of T, and let r denote the largest singular value of $S + T .$ . Prove that $r \leq s + t$
+设 S; $T \in { \mathcal { L } } ( V )$。令 s 表示 S 的最大奇异值，令 t 表示 T 的最大奇异值，并令 r 表示 $S + T .$ 的最大奇异值。证明 $r \leq s + t$
 
 ![](/images/038f211258cab6267f40878189e8a6ca8b85d86f43aaaff8bc2b38680ad4b702.jpg)
 
 ![](/images/97ea41bfb178b76953740db680caca55cef5d816029cccb5c3efac9481a43783.jpg)  
-Hypatia, the 5<sup>th</sup> century Egyptian mathematician and philosopher, as envisioned around 1900 by Alfred Seifert.
+希帕提娅，5<sup>th</sup> 世纪埃及数学家与哲学家，约 1900 年由阿尔弗雷德·塞弗特所想象的形象。

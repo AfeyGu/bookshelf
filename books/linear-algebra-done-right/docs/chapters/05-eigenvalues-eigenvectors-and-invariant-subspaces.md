@@ -1,154 +1,152 @@
-# Eigenvalues, Eigenvectors, and Invariant Subspaces
+# 第 5 章 特征值、特征向量与不变子空间
 
-Linear maps from one vector space to another vector space were the objects of study in Chapter 3. Now we begin our investigation of linear maps from a finite-dimensional vector space to itself. Their study constitutes the most important part of linear algebra.
+从向量空间到另一个向量空间的线性映射是第 3 章的研究对象。现在，我们开始研究从有限维向量空间到自身的线性映射。对它们的研究构成了线性代数中最重要的部分。
 
-Our standing assumptions are as follows:
+我们的基本假设如下：
 
-5.1 Notation F, V
+5.1 记号 F，V
 
-F denotes R or C.
+F 表示 R 或 C。
 
-V denotes a vector space over F.
+V 表示 F 上的向量空间。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-invariant subspaces
+不变子空间
 
-eigenvalues, eigenvectors, and eigenspaces
+特征值、特征向量与特征空间
 
-each operator on a finite-dimensional complex vector space has an eigenvalue and an upper-triangular matrix with respect to some basis
+有限维复向量空间上的每个算子都有特征值，并且关于某个基有上三角矩阵
 
-© Springer International Publishing 2015 S. Axler, Linear Algebra Done Right, Undergraduate Texts in Mathematics, DOI 10.1007/978-3-319-11080-6\_\_5
+## 5.A 不变子空间
 
-## 5.A Invariant Subspaces
+在本章中，我们将发展有助于理解算子结构的工具。回忆一下，算子是从向量空间到自身的线性映射。还要回忆一下，我们用 ${ \mathcal { L } } ( V )$ 表示 V 上算子的集合；换句话说，$\mathcal { L } ( V ) = \mathcal { L } ( V , V )$
 
-In this chapter we develop the tools that will help us understand the structure of operators. Recall that an operator is a linear map from a vector space to itself. Recall also that we denote the set of operators on V by ${ \mathcal { L } } ( V )$ ; in other words, $\mathcal { L } ( V ) = \mathcal { L } ( V , V )$
-
-Let’s see how we might better understand what an operator looks like. Suppose $T \in { \mathcal { L } } ( V )$ . If we have a direct sum decomposition
+让我们看看如何更好地理解算子的样子。假设 $T \in { \mathcal { L } } ( V )$ 。如果我们有直和分解
 
 $$
 V = U _ {1} \oplus \dots \oplus U _ {m},
 $$
 
-where each $U _ { j }$ is a proper subspace of V, then to understand the behavior of T, we need only understand the behavior of each $T | _ { U _ { j } }$ ; here $T | _ { U _ { j } }$ denotes the restriction of T to the smaller domain $U _ { j }$ . Dealing with $T | _ { U _ { j } }$ should be easier than dealing with T because $U _ { j }$ is a smaller vector space than V.
+其中每个 $U _ { j }$ 都是 V 的真子空间，那么要理解 T 的行为，我们只需理解每个 $T | _ { U _ { j } }$ 的行为；这里 $T | _ { U _ { j } }$ 表示 T 到较小定义域 $U _ { j }$ 的限制。处理 $T | _ { U _ { j } }$ 应该比处理 T 更容易，因为 $U _ { j }$ 是比 V 更小的向量空间。
 
-However, if we intend to apply tools useful in the study of operators (such as taking powers), then we have a problem: $T | _ { U _ { j } }$ may not map $U _ { j }$ into itself; in other words, $T | _ { U _ { j } }$ may not be an operator on $U _ { j }$ . Thus we are led to consider only decompositions of V of the form above where $T$ maps each $U _ { j }$ into itself.
+然而，如果我们打算应用研究算子时有用的工具（例如取幂），那么就会遇到一个问题：$T | _ { U _ { j } }$ 可能不会把 $U _ { j }$ 映射到自身；换句话说，$T | _ { U _ { j } }$ 可能不是 $U _ { j }$ 上的算子。因此，我们只能考虑 V 的上述形式的分解，其中 $T$ 把每个 $U _ { j }$ 映射到自身。
 
-The notion of a subspace that gets mapped into itself is sufficiently important to deserve a name.
+被映射到自身的子空间这一概念足够重要，值得给它一个名称。
 
-## 5.2 Definition invariant subspace
+## 5.2 定义 不变子空间
 
-Suppose $T \in { \mathcal { L } } ( V )$ . A subspace U of V is called invariant under T if $u \in U$ implies $T u \in U .$
+设 $T \in { \mathcal { L } } ( V )$。V 的子空间 U 称为在 T 下不变的，如果 $u \in U$ 蕴含 $T u \in U .$。
 
-In other words, U is invariant under T if $T | _ { U }$ is an operator on U.
+换句话说，U 在 T 下不变，如果 $T | _ { U }$ 是 U 上的算子。
 
-5.3 Example Suppose $T ~ \in ~ { \mathcal { L } } ( V )$ . Show that each of the following subspaces of V is invariant under T:
+5.3 例 设 $T ~ \in ~ { \mathcal { L } } ( V )$。证明 V 的下列每个子空间在 T 下都是不变的：
 
-(a) f0g;
+(a) f0g；
 
-(b) V ;
+(b) V；
 
-(c) null T ;
+(c) null T；
 
-(d) range T.
+(d) range T。
 
-The mostfamous unsolved problem infunctional analysis is called the invariant subspace problem. It deals with invariant subspaces of operators on infinite-dimensional vector spaces.
+泛函分析中最著名的未解决问题称为不变子空间问题。它研究的是无限维向量空间上算子的不变子空间。
 
-Solution
+解
 
-(a) If $u \in \{ 0 \}$ , then $u = 0$ and hence $T u = 0 \in \{ 0 \}$ . Thus f0g is invariant under T.
+(a) 如果 $u \in \{ 0 \}$，那么 $u = 0$，从而 $T u = 0 \in \{ 0 \}$。因此 f0g 在 T 下不变。
 
-(b) If $u \in V ,$ then $T u \in V .$ Thus V is invariant under $T .$
+(b) 如果 $u \in V ,$，那么 $T u \in V .$。因此 V 在 $T .$ 下不变。
 
-(c) If $u \in \mathrm { { n u l l } } T ,$ then $T u = 0$ , and hence $T u \in \mathrm { n u l l } T .$ Thus null $T$ is invariant under $T .$
+(c) 如果 $u \in \mathrm { { n u l l } } T ,$，那么 $T u = 0$，从而 $T u \in \mathrm { n u l l } T .$。因此 null $T$ 在 $T .$ 下不变。
 
-(d) If $u \in { \mathrm { r a n g e } } T ,$ then $T u \in { \mathrm { r a n g e } } T .$ Thus range $T$ is invariant under T.
+(d) 如果 $u \in { \mathrm { r a n g e } } T ,$，那么 $T u \in { \mathrm { r a n g e } } T .$。因此 range $T$ 在 T 下不变。
 
-Must an operator $T \in { \mathcal { L } } ( V )$ have any invariant subspaces other than f0g and V? Later we will see that this question has an affirmative answer if V is finite-dimensional and dim $V > 1 ( \mathrm { f o r } \mathbf { F } = \mathbf { C } )$ or dim $V > 2 \left( \mathrm { f o r } \mathbf { F } = \mathbf { R } \right)$ ; see 5.21 and 9.8.
+算子 $T \in { \mathcal { L } } ( V )$ 是否必须有除 f0g 和 V 之外的不变子空间？稍后我们将看到，如果 V 是有限维的且 dim $V > 1 ( \mathrm { f o r } \mathbf { F } = \mathbf { C } )$ 或 dim $V > 2 \left( \mathrm { f o r } \mathbf { F } = \mathbf { R } \right)$ ，那么这个问题有肯定答案；见 5.21 和 9.8。
 
-Although null T and range $T$ are invariant under $T ,$ they do not necessarily provide easy answers to the question about the existence of invariant subspaces other than f0g and $V _ { ; }$ , because null $T$ may equal f0g and range $T$ may equal V (this happens when $T$ is invertible).
+尽管零空间 null T 和值域 $T$ 在 $T ,$ 下不变，但它们不一定能轻易回答关于是否存在除 f0g 和 $V _ { ; }$ 之外的不变子空间的问题，因为 null $T$ 可能等于 f0g，而值域 $T$ 可能等于 V（当 $T$ 可逆时就会发生这种情况）。
 
-5.4 Example Suppose that $T \ \in \ { \mathcal { L } } { \big ( } { \mathcal { P } } ( \mathbf { R } ) { \big ) }$ is defined by $T p \ = \ p ^ { \prime } .$ Then ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ , which is a subspace of $\mathcal { P } ( \mathbf { R } )$ , is invariant under T because if $p \in { \mathcal { P } } ( \mathbf { R } )$ has degree at most 4, then $p ^ { \prime }$ also has degree at most 4.
+5.4 例 假设 $T \ \in \ { \mathcal { L } } { \big ( } { \mathcal { P } } ( \mathbf { R } ) { \big ) }$ 由 $T p \ = \ p ^ { \prime } .$ 定义。那么 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ 是 $\mathcal { P } ( \mathbf { R } )$ 的子空间，它在 T 下不变，因为如果 $p \in { \mathcal { P } } ( \mathbf { R } )$ 的次数至多为 4，那么 $p ^ { \prime }$ 的次数也至多为 4。
 
-## Eigenvalues and Eigenvectors
+## 特征值与特征向量
 
-We will return later to a deeper study of invariant subspaces. Now we turn to an investigation of the simplest possible nontrivial invariant subspaces—invariant subspaces with dimension 1.
+稍后我们将回到对不变子空间的更深入研究。现在我们来考察最简单的非平凡不变子空间——维数为 1 的不变子空间。
 
-Take any $\nu \in V$ with $\nu \neq 0$ and let U equal the set of all scalar multiples of v:
+取任意满足 $\nu \neq 0$ 的 $\nu \in V$ ，并令 U 等于 v 的所有标量倍构成的集合：
 
 $$
 U = \{\lambda v: \lambda \in \mathbf {F} \} = \operatorname{span} (v).
 $$
 
-Then $U$ is a 1-dimensional subspace of V (and every 1-dimensional subspace of $V$ is of this form for an appropriate choice of v). If U is invariant under an operator $T \in { \mathcal { L } } ( V )$ , then $T \nu \in U ,$ , and hence there is a scalar $\lambda \in \mathbf { F }$ such that
+那么 $U$ 是 V 的 1 维子空间（并且 $V$ 的每个 1 维子空间都可通过适当选取 v 而具有这种形式）。如果 U 在算子 $T \in { \mathcal { L } } ( V )$ 下不变，那么 $T \nu \in U ,$ ，因此存在标量 $\lambda \in \mathbf { F }$ 使得
 
 $$
 T v = \lambda v.
 $$
 
-Conversely, if $T \nu = \lambda \nu$ for some $\lambda \in \mathbf { F }$ , then span.v/ is a 1-dimensional subspace of V invariant under T.
+反过来，如果对某个 $T \nu = \lambda \nu$ 有 $\lambda \in \mathbf { F }$，那么 span.v/ 是 V 的一个在 T 下不变的 1 维子空间。
 
-The equation
+方程
 
 $$
 T v = \lambda v,
 $$
 
-which we have just seen is intimately connected with 1-dimensional invariant subspaces, is important enough that the vectors v and scalars - satisfying it are given special names.
+我们刚才看到它与 1 维不变子空间密切相关，它足够重要，以至于满足它的向量 v 和标量 - 被赋予了专门的名称。
 
-## 5.5 Definition eigenvalue
+## 5.5 定义 特征值
 
-Suppose $T \in { \mathcal { L } } ( V )$ . A number $\lambda \in \mathbf { F }$ is called an eigenvalue of T if there exists $\nu \in V$ such that $\nu \neq 0$ and $T \nu = \lambda \nu$
+假设 $T \in { \mathcal { L } } ( V )$。数 $\lambda \in \mathbf { F }$ 称为 T 的特征值，如果存在 $\nu \in V$ 使得 $\nu \neq 0$ 且 $T \nu = \lambda \nu$
 
-The word eigenvalue is half-German, half-English. The German adjective eigen means “own” in the sense ofcharacterizing an intrinsic property. Some mathematicians use the term characteristic value instead ofeigenvalue.
+eigenvalue 一词一半是德语，一半是英语。德语形容词 eigen 的意思是「自己的」，即刻画某种内在性质。一些数学家使用术语 characteristic value 而不是 eigenvalue。
 
-The comments above show that T has a 1-dimensional invariant subspace if and only if T has an eigenvalue.
+上面的评论表明，T 有 1 维不变子空间当且仅当 T 有特征值。
 
-In the definition above, we require that $\nu \neq 0$ because every scalar $\lambda \in \mathbf { F }$ satisfies $T 0 = \lambda 0$
+在上面的定义中，我们要求 $\nu \neq 0$，因为每个标量 $\lambda \in \mathbf { F }$ 都满足 $T 0 = \lambda 0$
 
-## 5.6 Equivalent conditions to be an eigenvalue
+## 5.6 成为特征值的等价条件
 
-Suppose V is finite-dimensional, $T ~ \in ~ { \mathcal { L } } ( V )$ , and $\lambda ~ \in ~ F$ Then the following are equivalent:
+假设 V 是有限维的，$T ~ \in ~ { \mathcal { L } } ( V )$，且 $\lambda ~ \in ~ F$。那么以下条件等价：
 
-(a) - is an eigenvalue of T;
+(a) - 是 T 的特征值；
 
-(b) $T - \lambda I$ is not injective;
+(b) $T - \lambda I$ 不是单射的；
 
-(c) $T - \lambda I$ is not surjective;
+(c) $T - \lambda I$ 不是满射的；
 
-Recall that $I \in { \mathcal { L } } ( V )$ is the identity operator defined by $I \nu = \nu f o r$ all v 2 V.
+回忆一下，$I \in { \mathcal { L } } ( V )$ 是由 $I \nu = \nu f o r$ 对所有 v 2 V 定义的恒等算子。
 
-(d) $T - \lambda I$ is not invertible.
+(d) $T - \lambda I$ 不是可逆的。
 
-Proof Conditions (a) and (b) are equivalent because the equation $T \nu = \lambda \nu$ is equivalent to the equation $( T - \lambda I ) \nu = 0$ . Conditions (b), (c), and (d) are equivalent by 3.69.
+证明 条件 (a) 和 (b) 等价，因为方程 $T \nu = \lambda \nu$ 等价于方程 $( T - \lambda I ) \nu = 0$。条件 (b)、(c) 和 (d) 由 3.69 等价。
 
-## 5.7 Definition eigenvector
+## 5.7 定义 特征向量
 
-Suppose $T \in { \mathcal { L } } ( V )$ and $\lambda \in \mathbf { F }$ is an eigenvalue of T. A vector $\nu \in V$ is called an eigenvector of T corresponding to - if $\nu \neq 0$ and $T \nu = \lambda \nu$
+假设 $T \in { \mathcal { L } } ( V )$ 且 $\lambda \in \mathbf { F }$ 是 T 的一个特征值。向量 $\nu \in V$ 称为 T 的对应于 - 的特征向量，如果 $\nu \neq 0$ 且 $T \nu = \lambda \nu$
 
-Because $T \nu = \lambda \nu$ if and only if $( T - \lambda I ) \nu = 0 .$ , a vector $\nu \in V$ with $\nu \neq 0$ is an eigenvector of $T$ corresponding to - if and only if $\nu \in \mathrm { n u l l } ( T - \lambda I )$
+因为 $T \nu = \lambda \nu$ 当且仅当 $( T - \lambda I ) \nu = 0 .$，所以满足 $\nu \neq 0$ 的向量 $\nu \in V$ 是 $T$ 的对应于 - 的特征向量，当且仅当 $\nu \in \mathrm { n u l l } ( T - \lambda I )$
 
-5.8 Example Suppose $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ is defined by
+5.8 例 假设 $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ 由下式定义
 
 $$
 T (w, z) = (- z, w).
 $$
 
-(a) Find the eigenvalues and eigenvectors of $T \operatorname { i f } \mathbf { F } = \mathbf { R }$
+(a) 求 $T \operatorname { i f } \mathbf { F } = \mathbf { R }$ 的特征值与特征向量
 
-(b) Find the eigenvalues and eigenvectors of $T \ { \mathrm { i f } } \ \mathbf { F } = \mathbf { C } .$
+(b) 求 $T \ { \mathrm { i f } } \ \mathbf { F } = \mathbf { C } .$ 的特征值与特征向量
 
-Solution
+解
 
-(a) If $\textbf { F } = \textbf { R }$ , then $T$ is a counterclockwise rotation by $9 0 ^ { \circ }$ about the origin in ${ \bf R } ^ { 2 }$ . An operator has an eigenvalue if and only if there exists a nonzero vector in its domain that gets sent by the operator to a scalar multiple of itself. A $9 0 ^ { \circ }$ counterclockwise rotation of a nonzero vector in ${ \bf R } ^ { 2 }$ obviously never equals a scalar multiple of itself. Conclusion: if $\mathbf { F } = \mathbf { R }$ , then $T$ has no eigenvalues (and thus has no eigenvectors).
+(a) 若 $\textbf { F } = \textbf { R }$，则 $T$ 是 ${ \bf R } ^ { 2 }$ 中绕原点逆时针旋转 $9 0 ^ { \circ }$ 的旋转。一个算子有特征值，当且仅当其定义域中存在一个非零向量，该向量被该算子映为自身的标量倍。${ \bf R } ^ { 2 }$ 中非零向量的 $9 0 ^ { \circ }$ 逆时针旋转显然绝不等于自身的标量倍。结论：若 $\mathbf { F } = \mathbf { R }$，则 $T$ 没有特征值（因而没有特征向量）。
 
-(b) To find eigenvalues of $T ,$ we must find the scalars - such that
+(b) 为求 $T ,$ 的特征值，我们必须找出标量 -，使得
 
 $$
 T (w, z) = \lambda (w, z)
 $$
 
-has some solution other than $w = z = 0$ . The equation above is equivalent to the simultaneous equations
+有除 $w = z = 0$ 以外的某个解。上述方程等价于联立方程组
 
 5.9
 
@@ -156,27 +154,27 @@ $$
 - z = \lambda w, \quad w = \lambda z.
 $$
 
-Substituting the value for w given by the second equation into the first equation gives
+将第二个方程给出的 w 的值代入第一个方程，得到
 
 $$
 - z = \lambda^ {2} z.
 $$
 
-Now $z$ cannot equal 0 [otherwise 5.9 implies that $w = 0$ ; we are looking for solutions to 5.9 where $( w , z )$ is not the 0 vector], so the equation above leads to the equation
+现在 $z$ 不能等于 0［否则 5.9 将推出 $w = 0$；我们要找的是 5.9 中 $( w , z )$ 不是 0 向量的解］，因此上面的方程导出方程
 
 $$
 - 1 = \lambda^ {2}.
 $$
 
-The solutions to this equation are $\lambda = i$ and $\lambda = - i$ . You should be able to verify easily that i and i are eigenvalues of T. Indeed, the eigenvectors corresponding to the eigenvalue i are the vectors of the form $( w , - w i )$ , with $w \in \mathbf { C }$ and $w \ne 0$ , and the eigenvectors corresponding to the eigenvalue i are the vectors of the form $( w , w i )$ with $w \in \mathbf { C }$ and w $\neq 0$
+该方程的解为 $\lambda = i$ 和 $\lambda = - i$。你应该很容易验证 i 和 i 是 T 的特征值。事实上，对应于特征值 i 的特征向量是形如 $( w , - w i )$ 的向量，其中 $w \in \mathbf { C }$ 且 $w \ne 0$；对应于特征值 i 的特征向量是形如 $( w , w i )$ 的向量，其中 $w \in \mathbf { C }$ 且 w $\neq 0$
 
-Now we show that eigenvectors corresponding to distinct eigenvalues are linearly independent.
+现在我们证明对应于不同特征值的特征向量是线性无关的。
 
-## 5.10 Linearly independent eigenvectors
+## 5.10 线性无关的特征向量
 
-Let $T \in { \mathcal { L } } ( V )$ . Suppose $\lambda _ { 1 } , \ldots , \lambda _ { m }$ are distinct eigenvalues of $T$ and $\nu _ { 1 } , \ldots , \nu _ { m }$ are corresponding eigenvectors. Then $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent.
+设 $T \in { \mathcal { L } } ( V )$。假设 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 是 $T$ 的互不相同的特征值，且 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是对应的特征向量。那么 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是线性无关的。
 
-Proof Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly dependent. Let k be the smallest positive integer such that
+证明 假设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 线性相关。设 k 是使得
 
 ## 5.11
 
@@ -184,7 +182,7 @@ $$
 v _ {k} \in \mathrm{span} (v _ {1}, \ldots , v _ {k - 1});
 $$
 
-the existence of $k$ with this property follows from the Linear Dependence Lemma (2.21). Thus there exist $a _ { 1 } , \dotsc , a _ { k - 1 } \in \mathbf { F }$ such that
+成立的最小正整数；具有此性质的 $k$ 的存在性由线性相关引理（2.21）推出。因此存在 $a _ { 1 } , \dotsc , a _ { k - 1 } \in \mathbf { F }$ 使得
 
 ## 5.12
 
@@ -192,45 +190,45 @@ $$
 v _ {k} = a _ {1} v _ {1} + \dots + a _ {k - 1} v _ {k - 1}.
 $$
 
-Apply T to both sides of this equation, getting
+将 T 作用于该方程两边，得到
 
 $$
 \lambda_ {k} v _ {k} = a _ {1} \lambda_ {1} v _ {1} + \dots + a _ {k - 1} \lambda_ {k - 1} v _ {k - 1}.
 $$
 
-Multiply both sides of 5.12 by $\lambda _ { k }$ and then subtract the equation above, getting
+将 5.12 两边乘以 $\lambda _ { k }$，然后减去上面的方程，得到
 
 $$
 0 = a _ {1} (\lambda_ {k} - \lambda_ {1}) v _ {1} + \dots + a _ {k - 1} (\lambda_ {k} - \lambda_ {k - 1}) v _ {k - 1}.
 $$
 
-Because we chose $k$ to be the smallest positive integer satisfying 5.11, $\nu _ { 1 } , \ldots , \nu _ { k - 1 }$ is linearly independent. Thus the equation above implies that all the $a \mathrm { { ' s } }$ are 0 (recall that $\lambda _ { k }$ is not equal to any of $\lambda _ { 1 } , \ldots , \lambda _ { k - 1 } )$ . However, this means that $\nu _ { k }$ equals 0 (see 5.12), contradicting our hypothesis that $\nu _ { k }$ is an eigenvector. Therefore our assumption that $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly dependent was false. ■
+因为我们选取 $k$ 为满足 5.11 的最小正整数，所以 $\nu _ { 1 } , \ldots , \nu _ { k - 1 }$ 线性无关。因此上述等式蕴含所有 $a \mathrm { { ' s } }$ 均为 0（回忆 $\lambda _ { k }$ 不等于任何 $\lambda _ { 1 } , \ldots , \lambda _ { k - 1 } )$）。然而，这意味着 $\nu _ { k }$ 等于 0（见 5.12），与我们关于 $\nu _ { k }$ 是特征向量的假设矛盾。因此我们关于 $\nu _ { 1 } , \ldots , \nu _ { m }$ 线性相关的假设是错误的。■
 
-The corollary below states that an operator cannot have more distinct eigenvalues than the dimension of the vector space on which it acts.
+下面的推论指出，一个算子的不同特征值的个数不能超过它所作用的向量空间的维数。
 
-## 5.13 Number of eigenvalues
+## 5.13 特征值的个数
 
-Suppose V is finite-dimensional. Then each operator on V has at most dim V distinct eigenvalues.
+假设 V 是有限维的。那么 V 上的每个算子至多有 dim V 个不同的特征值。
 
-Proof Let $T \in { \mathcal { L } } ( V )$ . Suppose $\lambda _ { 1 } , \ldots , \lambda _ { m }$ are distinct eigenvalues of $T .$ Let $\nu _ { 1 } , \ldots , \nu _ { m }$ be corresponding eigenvectors. Then 5.10 implies that the list $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent. Thus $m \leq \dim V$ (see 2.23), as desired.
+证明 设 $T \in { \mathcal { L } } ( V )$。假设 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 是 $T .$ 的不同特征值。设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 为相应的特征向量。那么 5.10 蕴含列表 $\nu _ { 1 } , \ldots , \nu _ { m }$ 线性无关。因此 $m \leq \dim V$（见 2.23），正如所愿。
 
-## Restriction and Quotient Operators
+## 限制算子与商算子
 
-If $T \in { \mathcal { L } } ( V )$ and U is a subspace of V invariant under $T ,$ then $U$ determines two other operators $T | _ { U } \in { \mathcal { L } } ( U )$ and $T / U \in { \mathcal { L } } ( V / U )$ in a natural way, as defined below.
+如果 $T \in { \mathcal { L } } ( V )$ 且 U 是 V 的在 $T ,$ 下不变的一个子空间，那么 $U$ 以自然的方式确定另外两个算子 $T | _ { U } \in { \mathcal { L } } ( U )$ 和 $T / U \in { \mathcal { L } } ( V / U )$，如下所定义。
 
-## 5.14 Definition $T | _ { U }$ and $T / U$
+## 5.14 定义 $T | _ { U }$ 和 $T / U$
 
-Suppose $T \in { \mathcal { L } } ( V )$ and U is a subspace of V invariant under $T .$
+假设 $T \in { \mathcal { L } } ( V )$ 且 U 是 V 的在 $T .$ 下不变的一个子空间
 
-<sub>-</sub> The restriction operator $T | _ { U } \in { \mathcal { L } } ( U )$ is defined by
+- 限制算子 $T | _ { U } \in { \mathcal { L } } ( U )$ 定义为
 
 $$
 T | _ {U} (u) = T u
 $$
 
-for $u \in U .$
+对于 $u \in U .$
 
-<sub>-</sub> The quotient operator $T / U \in { \mathcal { L } } ( V / U )$ is defined by
+- 商算子 $T / U \in { \mathcal { L } } ( V / U )$ 定义为
 
 $$
 (T / U) (v + U) = T v + U
@@ -240,399 +238,399 @@ $$
 \mathrm{for} v \in V.
 $$
 
-For both the operators defined above, it is worthwhile to pay attention to their domains and to spend a moment thinking about why they are well defined as operators on their domains. First consider the restriction operator $T | _ { U } \in { \mathcal { L } } ( U )$ , which is $T$ with its domain restricted to $U ,$ thought of as mapping into $U$ instead of into $V .$ The condition that $U$ is invariant under $T$ is what allows us to think of $T | _ { U }$ as an operator on $U ,$ meaning a linear map into the same space as the domain, rather than as simply a linear map from one vector space to another vector space.
+对于上面定义的两个算子，值得注意它们的定义域，并花点时间思考为什么它们作为各自定义域上的算子是良定义的。首先考虑限制算子 $T | _ { U } \in { \mathcal { L } } ( U )$，它是将 $T$ 的定义域限制到 $U ,$，并视为映射到 $U$ 而不是 $V .$。$U$ 在 $T$ 下不变这一条件，正是使我们能够把 $T | _ { U }$ 视为 $U ,$ 上的算子（即映射到与定义域相同空间的线性映射），而不仅仅是从一个向量空间到另一个向量空间的线性映射的原因。
 
-To show that the definition above of the quotient operator makes sense, we need to verify that if $\nu + U = w + U ,$ , then $T \nu + U = T w + U .$ . Hence suppose $\nu + U = w + U .$ . Thus $\nu - w \in U$ (see 3.85). Because $U$ is invariant under $T ,$ we also have $T ( \nu - w ) \in U ,$ , which implies that $T \nu - T w \in U ,$ which implies that $T \nu + U = T w + U ,$ as desired.
+为了说明上面商算子的定义是有意义的，我们需要验证：若 $\nu + U = w + U ,$，则 $T \nu + U = T w + U .$。因此假设 $\nu + U = w + U .$。于是 $\nu - w \in U$（见 3.85）。因为 $U$ 在 $T ,$ 下不变，我们也有 $T ( \nu - w ) \in U ,$，这意味着 $T \nu - T w \in U ,$，进而意味着 $T \nu + U = T w + U ,$，正如所愿。
 
-Suppose T is an operator on a finite-dimensional vector space V and $U$ is a subspace of $V$ invariant under $T ,$ with $U \neq \{ 0 \}$ and $U \neq V .$ In some sense, we can learn about $T$ by studying the operators $T | _ { U }$ and $T / U ,$ , each of which is an operator on a vector space with smaller dimension than $V .$ For example, proof 2 of 5.27 makes nice use of $T / U .$
+假设 T 是有限维向量空间 V 上的算子，且 $U$ 是 $V$ 的子空间，在 $T ,$ 下不变，其中 $U \neq \{ 0 \}$ 且 $U \neq V .$。在某种意义上，我们可以通过研究算子 $T | _ { U }$ 和 $T / U ,$ 来了解 $T$，它们各自都是维数小于 $V .$ 的向量空间上的算子。例如，5.27 的证明 2 很好地利用了 $T / U .$。
 
-However, sometimes $T | _ { U }$ and $T / U$ do not provide enough information about $T .$ In the next example, both $T | _ { U }$ and $T / U$ are $_ 0$ even though $T$ is not the 0 operator.
+然而，有时 $T | _ { U }$ 和 $T / U$ 并不能提供关于 $T .$ 的足够信息。在下一个例子中，$T | _ { U }$ 和 $T / U$ 都是 $_ 0$，尽管 $T$ 不是 0 算子。
 
-5.15 Example Define an operator $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ / by $T ( x , y ) = ( y , 0 )$ . Let $U = \{ ( x , 0 ) : x \in \mathbf { F } \}$ . Show that
+5.15 例 定义算子 $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ / 为 $T ( x , y ) = ( y , 0 )$ 。令 $U = \{ ( x , 0 ) : x \in \mathbf { F } \}$ 。证明：
 
-(a) U is invariant under T and $T | _ { U }$ is the 0 operator on $U$ ;
+(a) U 在 T 下不变，且 $T | _ { U }$ 是 $U$ 上的 0 算子；
 
-(b) there does not exist a subspace W of $\mathbf { F } ^ { 2 }$ that is invariant under T and such that $\mathbf { F } ^ { 2 } = U \oplus W$ ;
+(b) 不存在 $\mathbf { F } ^ { 2 }$ 的子空间 W，使得 W 在 T 下不变且满足 $\mathbf { F } ^ { 2 } = U \oplus W$ ；
 
-(c) $T / U$ is the 0 operator on $\mathbf { F } ^ { 2 } / U .$
+(c) $T / U$ 是 $\mathbf { F } ^ { 2 } / U .$ 上的 0 算子
 
-Solution
+解
 
-(a) For $( x , 0 ) \in U ,$ we have $T ( x , 0 ) = ( 0 , 0 ) \in U$ . Thus U is invariant under T and $T | _ { U }$ is the 0 operator on U.
+(a) 对 $( x , 0 ) \in U ,$ ，我们有 $T ( x , 0 ) = ( 0 , 0 ) \in U$ 。因此 U 在 T 下不变，且 $T | _ { U }$ 是 U 上的 0 算子。
 
-(b) Suppose W is a subspace of V such that $\mathbf { F } ^ { 2 } = { \boldsymbol { U } } \oplus { \boldsymbol { W } } .$ . Because dim $\mathbf { F } ^ { 2 } = 2$ and dim $U = 1$ , we have dim W 1. If W were invariant under T, then each nonzero vector in W would be an eigenvector of T. However, it is easy to see that 0 is the only eigenvalue of T and that all eigenvectors of T are in U. Thus W is not invariant under T.
+(b) 假设 W 是 V 的子空间，使得 $\mathbf { F } ^ { 2 } = { \boldsymbol { U } } \oplus { \boldsymbol { W } } .$ 。因为 dim $\mathbf { F } ^ { 2 } = 2$ 且 dim $U = 1$ ，我们有 dim W 1。如果 W 在 T 下不变，那么 W 中的每个非零向量都将是 T 的特征向量。然而，容易看出 0 是 T 的唯一特征值，且 T 的所有特征向量都在 U 中。因此 W 不在 T 下不变。
 
-(c) For $( x , y ) \in \mathbf { F } ^ { 2 }$ , we have
+(c) 对 $( x , y ) \in \mathbf { F } ^ { 2 }$ ，我们有
 
 $$
 \begin{array}{c} (T / U) \bigl ((x, y) + U \bigr) = T (x, y) + U \\ = (y, 0) + U \\ = 0 + U, \end{array}
 $$
 
-where the last equality holds because $( y , 0 ) \in U .$ The equation above shows that $T / U$ is the 0 operator.
+其中最后一个等式成立是因为 $( y , 0 ) \in U .$ 上述等式表明 $T / U$ 是 0 算子。
 
-## EXERCISES 5.A
+## 习题 5.A
 
-1 Suppose $T \in { \mathcal { L } } ( V )$ and U is a subspace of V.
+1 假设 $T \in { \mathcal { L } } ( V )$ 且 U 是 V 的子空间。
 
-(a) Prove that if $U \subset$ null T, then U is invariant under T.
+(a) 证明：如果 $U \subset$ null T，那么 U 在 T 下不变。
 
-(b) Prove that if range $T \subset U ,$ then U is invariant under T.
+(b) 证明：如果 range $T \subset U ,$ 那么 U 在 T 下不变。
 
-2 Suppose S; $T \in { \mathcal { L } } ( V )$ are such that $S T = T S$ . Prove that null S is invariant under T.
+2 假设 S; $T \in { \mathcal { L } } ( V )$ 满足 $S T = T S$ 。证明 null S 在 T 下不变。
 
-3 Suppose S; $T \in { \mathcal { L } } ( V )$ are such that $S T = T S$ . Prove that range S is invariant under T.
+3 假设 S; $T \in { \mathcal { L } } ( V )$ 满足 $S T = T S$ 。证明 range S 在 T 下不变。
 
-4 Suppose that $T \in { \mathcal { L } } ( V )$ and $U _ { 1 } , \dots , U _ { m }$ are subspaces of V invariant under T. Prove that $U _ { 1 } + \cdots + U _ { m }$ is invariant under T.
+4 设 $T \in { \mathcal { L } } ( V )$ 和 $U _ { 1 } , \dots , U _ { m }$ 是 V 的子空间，且在 T 下不变。证明 $U _ { 1 } + \cdots + U _ { m }$ 在 T 下不变。
 
-5 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that the intersection of every collection of subspaces of V invariant under T is invariant under T.
+5 设 $T \in { \mathcal { L } } ( V )$。证明 V 的任意一族在 T 下不变的子空间的交在 T 下不变。
 
-6 Prove or give a counterexample: if V is finite-dimensional and U is a subspace of V that is invariant under every operator on V, then $U = \{ 0 \}$ or $U = V .$
+6 证明或给出反例：若 V 是有限维的，且 U 是 V 的子空间，使得 U 在 V 上的每个算子下都不变，则 $U = \{ 0 \}$ 或 $U = V .$
 
-7 Suppose $T \in \mathcal { L } ( { \bf R } ^ { 2 } )$ is defined by $T ( x , y ) \ = \ ( - 3 y , x )$ . Find the eigenvalues of T.
+7 设 $T \in \mathcal { L } ( { \bf R } ^ { 2 } )$ 由 $T ( x , y ) \ = \ ( - 3 y , x )$ 定义。求 T 的特征值。
 
-8 Define $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ by
+8 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 2 } )$ 为
 
 $$
 T (w, z) = (z, w).
 $$
 
-Find all eigenvalues and eigenvectors of T.
+求 T 的所有特征值和特征向量。
 
-9 Define $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ by
+9 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 为
 
 $$
 T (z _ {1}, z _ {2}, z _ {3}) = (2 z _ {2}, 0, 5 z _ {3}).
 $$
 
-Find all eigenvalues and eigenvectors of T.
+求 T 的所有特征值和特征向量。
 
-10 Define $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ by
+10 定义 $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ 为
 
 $$
 T (x _ {1}, x _ {2}, x _ {3}, \dots , x _ {n}) = (x _ {1}, 2 x _ {2}, 3 x _ {3}, \dots , n x _ {n}).
 $$
 
-(a) Find all eigenvalues and eigenvectors of T.
+(a) 求 T 的所有特征值和特征向量。
 
-(b) Find all invariant subspaces of T.
+(b) 求 T 的所有不变子空间。
 
-Define $T \colon { \mathcal { P } } ( \mathbf { R } ) \  \ { \mathcal { P } } ( \mathbf { R } )$ by $T p \ = \ p ^ { \prime } .$ Find all eigenvalues and eigenvectors of T.
+定义 $T \colon { \mathcal { P } } ( \mathbf { R } ) \  \ { \mathcal { P } } ( \mathbf { R } )$ 为 $T p \ = \ p ^ { \prime } .$ 求 T 的所有特征值和特征向量。
 
-12 Define $T \in \mathcal { L } \big ( \mathcal { P } _ { 4 } ( { \bf R } ) \big )$ by
+12 定义 $T \in \mathcal { L } \big ( \mathcal { P } _ { 4 } ( { \bf R } ) \big )$ 为
 
 $$
 (T p) (x) = x p ^ {\prime} (x)
 $$
 
-for all $x \in \mathbf { R }$ . Find all eigenvalues and eigenvectors of T.
+对所有 $x \in \mathbf { R }$。求 T 的所有特征值和特征向量。
 
-13 Suppose V is finite-dimensional, $T \in { \mathcal { L } } ( V )$ , and $\lambda \in \mathbf { F }$ . Prove that there exists $\alpha \in \mathbf { F }$ such that $\begin{array} { r } { | \alpha - \lambda | < \frac { 1 } { 1 0 0 0 } } \end{array}$ and $T - \alpha I$ is invertible.
+13 设 V 是有限维的，$T \in { \mathcal { L } } ( V )$，且 $\lambda \in \mathbf { F }$。证明存在 $\alpha \in \mathbf { F }$，使得 $\begin{array} { r } { | \alpha - \lambda | < \frac { 1 } { 1 0 0 0 } } \end{array}$ 且 $T - \alpha I$ 可逆。
 
-Suppose $V = U \oplus W ,$ where U and W are nonzero subspaces of V. Define $P \in { \mathcal { L } } ( V )$ by $P ( u + w ) = u$ for $u \in U$ and $w \in W .$ Find all eigenvalues and eigenvectors of P .
+设 $V = U \oplus W ,$，其中 U 和 W 是 V 的非零子空间。定义 $P \in { \mathcal { L } } ( V )$ 为：对 $u \in U$，$P ( u + w ) = u$，且 $w \in W .$。求 P 的所有特征值和特征向量。
 
-15 Suppose $T \in { \mathcal { L } } ( V )$ . Suppose $S \in { \mathcal { L } } ( V )$ is invertible.
+15 设 $T \in { \mathcal { L } } ( V )$。设 $S \in { \mathcal { L } } ( V )$ 可逆。
 
-(a) Prove that T and $S ^ { - 1 } T S$ have the same eigenvalues.
+(a) 证明 T 与 $S ^ { - 1 } T S$ 有相同的特征值。
 
-(b) What is the relationship between the eigenvectors of T and the eigenvectors of $S ^ { - 1 } T S ?$
+(b) T 的特征向量与 $S ^ { - 1 } T S ?$ 的特征向量之间有什么关系？
 
-Suppose V is a complex vector space, $T \in { \mathcal { L } } ( V )$ , and the matrix of T with respect to some basis of V contains only real entries. Show that if - is an eigenvalue of T, then so is $\bar { \lambda }$ .
+设 V 是复向量空间，$T \in { \mathcal { L } } ( V )$，且 T 关于 V 的某个基的矩阵只含实元素。证明：若 - 是 T 的特征值，则 $\bar { \lambda }$ 也是。
 
-Give an example of an operator $T \in \mathcal { L } ( \mathbf { R } ^ { 4 } )$ such that T has no (real) eigenvalues.
+给出一个算子 $T \in \mathcal { L } ( \mathbf { R } ^ { 4 } )$ 的例子，使得 T 没有（实）特征值。
 
-18 Show that the operator $T \in { \mathcal { L } } ( \mathbf { C } ^ { \infty } )$ defined by
+18 证明由
 
 $$
 T (z _ {1}, z _ {2}, \ldots) = (0, z _ {1}, z _ {2}, \ldots)
 $$
 
-has no eigenvalues.
+定义的算子 $T \in { \mathcal { L } } ( \mathbf { C } ^ { \infty } )$ 没有特征值。
 
-Suppose n is a positive integer and $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ is defined by
+设 n 是正整数，$T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ 定义为
 
 $$
 T (x _ {1}, \dots , x _ {n}) = (x _ {1} + \dots + x _ {n}, \dots , x _ {1} + \dots + x _ {n});
 $$
 
-in other words, T is the operator whose matrix (with respect to the standard basis) consists of all $1 { \mathrm { : } } \mathrm { s }$ . Find all eigenvalues and eigenvectors of T.
+换言之，T 是这样一个算子，其（关于标准基的）矩阵由所有 $1 { \mathrm { : } } \mathrm { s }$ 组成。求 T 的所有特征值和特征向量。
 
-Find all eigenvalues and eigenvectors of the backward shift operator $T \in { \mathcal { L } } ( \mathbf { F } ^ { \infty } )$ defined by
+求后移算子 $T \in { \mathcal { L } } ( \mathbf { F } ^ { \infty } )$ 的所有特征值和特征向量，其定义为
 
 $$
 T (z _ {1}, z _ {2}, z _ {3}, \dots) = (z _ {2}, z _ {3}, \dots).
 $$
 
-Suppose $T \in { \mathcal { L } } ( V )$ is invertible.
+假设 $T \in { \mathcal { L } } ( V )$ 可逆。
 
-(a) Suppose $\lambda \in \mathbf { F }$ with $\lambda \neq 0$ . Prove that - is an eigenvalue of $T$ if and only if $\frac { 1 } { \lambda }$ is an eigenvalue of $T ^ { - 1 }$
+(a) 假设 $\lambda \in \mathbf { F }$ 且 $\lambda \neq 0$。证明：- 是 $T$ 的特征值当且仅当 $\frac { 1 } { \lambda }$ 是 $T ^ { - 1 }$ 的特征值。
 
-(b) Prove that $T$ and $T ^ { - 1 }$ have the same eigenvectors.
+(b) 证明 $T$ 和 $T ^ { - 1 }$ 有相同的特征向量。
 
-Suppose $T \in { \mathcal { L } } ( V )$ and there exist nonzero vectors v and w in V such that
+假设 $T \in { \mathcal { L } } ( V )$，且存在 V 中的非零向量 v 和 w 使得
 
 $$
 T v = 3 w \quad \text { and } \quad T w = 3 v.
 $$
 
-Prove that 3 or 3 is an eigenvalue of T.
+证明 3 或 3 是 T 的特征值。
 
-Suppose V is finite-dimensional and S; $T \in { \mathcal { L } } ( V )$ . Prove that $S T$ and $T S$ have the same eigenvalues.
+假设 V 是有限维的，且 S；$T \in { \mathcal { L } } ( V )$。证明 $S T$ 和 $T S$ 有相同的特征值。
 
-24 Suppose A is an $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ matrix with entries in F. Define $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ by $T x = A x$ , where elements of $\mathbf { F } ^ { n }$ are thought of as n-by-1 column vectors.
+24 假设 A 是一个元素在 F 中的 $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ 矩阵。定义 $T \in { \mathcal { L } } ( \mathbf { F } ^ { n } )$ 为 $T x = A x$，其中 $\mathbf { F } ^ { n }$ 中的元素被视为 n×1 列向量。
 
-(a) Suppose the sum of the entries in each row of A equals 1. Prove that 1 is an eigenvalue of T.
+(a) 假设 A 的每一行元素之和都等于 1。证明 1 是 T 的特征值。
 
-(b) Suppose the sum of the entries in each column of A equals 1. Prove that 1 is an eigenvalue of T.
+(b) 假设 A 的每一列元素之和都等于 1。证明 1 是 T 的特征值。
 
-Suppose $T \in { \mathcal { L } } ( V )$ and u; v are eigenvectors of T such that $u + \nu$ is also an eigenvector of T. Prove that u and v are eigenvectors of T corresponding to the same eigenvalue.
+假设 $T \in { \mathcal { L } } ( V )$，且 u；v 是 T 的特征向量，使得 $u + \nu$ 也是 T 的特征向量。证明 u 和 v 是 T 对应于同一特征值的特征向量。
 
-26 Suppose $T \in { \mathcal { L } } ( V )$ is such that every nonzero vector in V is an eigenvector of T. Prove that T is a scalar multiple of the identity operator.
+26 假设 $T \in { \mathcal { L } } ( V )$ 使得 V 中每个非零向量都是 T 的特征向量。证明 T 是恒等算子的标量倍。
 
-27 Suppose V is finite-dimensional and $T \in { \mathcal { L } } ( V )$ is such that every subspace of V with dimension dim $V - 1$ is invariant under T. Prove that $T$ is a scalar multiple of the identity operator.
+27 设 V 是有限维的，且 $T \in { \mathcal { L } } ( V )$ 满足 V 的每个维数为 dim $V - 1$ 的子空间在 T 下不变。证明 $T$ 是恒等算子的标量倍。
 
-28 Suppose V is finite-dimensional with dim $V \geq 3$ and $T \in { \mathcal { L } } ( V )$ is such that every 2-dimensional subspace of V is invariant under T. Prove that T is a scalar multiple of the identity operator.
+28 设 V 是有限维的，dim $V \geq 3$，且 $T \in { \mathcal { L } } ( V )$ 满足 V 的每个二维子空间在 T 下不变。证明 T 是恒等算子的标量倍。
 
-29 Suppose $T \in { \mathcal { L } } ( V )$ and dim range $T = k$ . Prove that T has at most $k + 1$ distinct eigenvalues.
+29 设 $T \in { \mathcal { L } } ( V )$ 且 dim range $T = k$。证明 T 至多有 $k + 1$ 个不同的特征值。
 
-30 Suppose $T \in \mathcal { L } ( { \mathbf { R } } ^ { 3 } )$ and 4, 5, and $\sqrt { 7 }$ are eigenvalues of T. Prove that there exists $\boldsymbol { x } \in \mathbf { R } ^ { 3 }$ such that $T x - 9 x = ( - 4 , 5 , \sqrt { 7 } )$
+30 设 $T \in \mathcal { L } ( { \mathbf { R } } ^ { 3 } )$，且 4、5 和 $\sqrt { 7 }$ 是 T 的特征值。证明存在 $\boldsymbol { x } \in \mathbf { R } ^ { 3 }$ 使得 $T x - 9 x = ( - 4 , 5 , \sqrt { 7 } )$
 
-31 Suppose V is finite-dimensional and $\nu _ { 1 } , \ldots , \nu _ { m }$ is a list of vectors in V. Prove that $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent if and only if there exists $T \in { \mathcal { L } } ( V )$ such that $\nu _ { 1 } , \ldots , \nu _ { m }$ are eigenvectors of T corresponding to distinct eigenvalues.
+31 设 V 是有限维的，且 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 V 中的一个向量列表。证明 $\nu _ { 1 } , \ldots , \nu _ { m }$ 线性无关当且仅当存在 $T \in { \mathcal { L } } ( V )$ 使得 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 T 对应于不同特征值的特征向量。
 
-Suppose $\lambda _ { 1 } , \ldots , \lambda _ { n }$ is a list of distinct real numbers. Prove that the list $e ^ { \lambda _ { 1 } x } , \ldots , e ^ { \lambda _ { n } x }$ is linearly independent in the vector space of real-valued functions on R.
+设 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 是一个由互不相同的实数组成的列表。证明列表 $e ^ { \lambda _ { 1 } x } , \ldots , e ^ { \lambda _ { n } x }$ 在 R 上的实值函数构成的向量空间中线性无关。
 
-Hint: Let $V = \operatorname { s p a n } ( e ^ { \lambda _ { 1 } x } , \dots , e ^ { \lambda _ { n } x } )$ , and define an operator $T \in { \mathcal { L } } ( V )$ by $T f = f ^ { \prime } .$ - Find eigenvalues and eigenvectors of T.
+提示：令 $V = \operatorname { s p a n } ( e ^ { \lambda _ { 1 } x } , \dots , e ^ { \lambda _ { n } x } )$，并定义算子 $T \in { \mathcal { L } } ( V )$ 为 $T f = f ^ { \prime } .$。求 T 的特征值和特征向量。
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Prove that $T / ( \mathrm { r a n g e } T ) = 0$
+设 $T \in { \mathcal { L } } ( V )$。证明 $T / ( \mathrm { r a n g e } T ) = 0$
 
-Suppose $T \in { \mathcal { L } } ( V )$ . Prove that $T / ( \mathrm { n u l l } T )$ is injective if and only if .null T/ \ .range T/ <sub>D</sub> f0g.
+假设 $T \in { \mathcal { L } } ( V )$。证明 $T / ( \mathrm { n u l l } T )$ 是单射的当且仅当 .null T/ \ .range T/ = f0g。
 
-35 Suppose V is finite-dimensional, $T \in { \mathcal { L } } ( V )$ , and U is invariant under T. Prove that each eigenvalue of $T / U$ is an eigenvalue of T.
+35 设 V 是有限维的，$T \in { \mathcal { L } } ( V )$，且 U 在 T 下不变。证明 $T / U$ 的每个特征值都是 T 的特征值。
 
-[The exercise below asks you to verify that the hypothesis that V is finite-dimensional is neededfor the exercise above.]
+[下面的习题要求你验证：上面的习题中 V 是有限维的这一假设是必要的。]
 
-36 Give an example of a vector space V, an operator $T ~ \in ~ { \mathcal { L } } ( V )$ , and a subspace U of V that is invariant under T such that $T / U$ has an eigenvalue that is not an eigenvalue of T.
+36 给出一个向量空间 V、一个算子 $T ~ \in ~ { \mathcal { L } } ( V )$ 以及 V 的在 T 下不变的子空间 U 的例子，使得 $T / U$ 有一个不是 T 的特征值的特征值。
 
-## 5.B Eigenvectors and Upper-Triangular Matrices
+## 5.B 特征向量与上三角矩阵
 
-## Polynomials Applied to Operators
+## 应用于算子的多项式
 
-The main reason that a richer theory exists for operators (which map a vector space into itself) than for more general linear maps is that operators can be raised to powers. We begin this section by defining that notion and the key concept of applying a polynomial to an operator.
+算子（把向量空间映到自身）之所以比更一般的线性映射有更丰富的理论，主要原因是算子可以取幂。我们以定义这一概念以及把多项式应用于算子的关键概念来开始本节。
 
-If $T \in { \mathcal { L } } ( V )$ , then $T T$ makes sense and is also in ${ \mathcal { L } } ( V )$ . We usually write $T ^ { 2 }$ instead of TT. More generally, we have the following definition.
+如果 $T \in { \mathcal { L } } ( V )$，那么 $T T$ 有意义并且也在 ${ \mathcal { L } } ( V )$ 中。我们通常把 TT 写成 $T ^ { 2 }$。更一般地，我们有下面的定义。
 
-## 5.16 Definition $T ^ { m }$
+## 5.16 定义 $T ^ { m }$
 
-Suppose $T \in { \mathcal { L } } ( V )$ and m is a positive integer.
+设 $T \in { \mathcal { L } } ( V )$ 且 m 是正整数。
 
-\- $T ^ { m }$ is defined by
+- $T ^ { m }$ 由下式定义
 
 $$
 T ^ {m} = \underbrace {T \cdots T} _ {m \text { times}}.
 $$
 
-\- $T ^ { 0 }$ is defined to be the identity operator I on $V .$
+- $T ^ { 0 }$ 定义为 $V .$ 上的恒等算子 I
 
-\- If T is invertible with inverse $T ^ { - 1 }$ , then $T ^ { - m }$ is defined by
+- 如果 T 可逆且其逆为 $T ^ { - 1 }$，那么 $T ^ { - m }$ 由下式定义
 
 $$
 T ^ {- m} = (T ^ {- 1}) ^ {m}.
 $$
 
-You should verify that if T is an operator, then
+你应该验证，如果 T 是算子，那么
 
 $$
 T ^ {m} T ^ {n} = T ^ {m + n} \quad \text { and } \quad (T ^ {m}) ^ {n} = T ^ {m n},
 $$
 
-where m and n are allowed to be arbitrary integers if T is invertible and nonnegative integers if T is not invertible.
+其中，如果 \( T \) 可逆，则 \( m \) 和 \( n \) 允许为任意整数；如果 \( T \) 不可逆，则 \( m \) 和 \( n \) 为非负整数。
 
-## 5.17 Definition $p ( T )$
+## 5.17 定义 $p ( T )$
 
-Suppose $T \in { \mathcal { L } } ( V )$ and $p \in { \mathcal { P } } ( \mathbf { F } )$ is a polynomial given by
+设 $T \in { \mathcal { L } } ( V )$ 且 $p \in { \mathcal { P } } ( \mathbf { F } )$ 是由下式给出的多项式
 
 $$
 p (z) = a _ {0} + a _ {1} z + a _ {2} z ^ {2} + \dots + a _ {m} z ^ {m}
 $$
 
-for $z \in \mathbf { F }$ . Then $p ( T )$ is the operator defined by
+其中 $z \in \mathbf { F }$。则 $p ( T )$ 是由下式定义的算子
 
 $$
 p (T) = a _ {0} I + a _ {1} T + a _ {2} T ^ {2} + \dots + a _ {m} T ^ {m}.
 $$
 
-This is a new use of the symbol $p$ because we are applying it to operators, not just elements of F.
+这是符号 $p$ 的一种新用法，因为我们将其应用于算子，而不仅仅是 F 中的元素。
 
-5.18 Example Suppose $D \in \mathcal { L } \big ( \mathcal { P } ( \mathbf { R } ) \big )$ is the differentiation operator defined by $D q = q ^ { \prime }$ and $p$ - is the polynomial defined by $p ( x ) = 7 - 3 x + 5 x ^ { 2 }$ Then $p ( D ) = 7 I - 3 D + 5 D ^ { 2 }$ ; thus
+5.18 例 设 $D \in \mathcal { L } \big ( \mathcal { P } ( \mathbf { R } ) \big )$ 是由 $D q = q ^ { \prime }$ 定义的微分算子，且 $p$ 是由 $p ( x ) = 7 - 3 x + 5 x ^ { 2 }$ 定义的多项式。则 $p ( D ) = 7 I - 3 D + 5 D ^ { 2 }$；因此
 
 $$
 (p (D)) q = 7 q - 3 q ^ {\prime} + 5 q ^ {\prime \prime}
 $$
 
-for every $q \in { \mathcal { P } } ( \mathbf { R } )$
+对每个 $q \in { \mathcal { P } } ( \mathbf { R } )$ 成立。
 
-If we fix an operator $T \in { \mathcal { L } } ( V )$ , then the function from ${ \mathcal { P } } ( \mathbf { F } )$ to ${ \mathcal { L } } ( V )$ given by $p \mapsto p ( T )$ is linear, as you should verify.
+如果我们固定一个算子 $T \in { \mathcal { L } } ( V )$，那么由 $p \mapsto p ( T )$ 给出的从 ${ \mathcal { P } } ( \mathbf { F } )$ 到 ${ \mathcal { L } } ( V )$ 的函数是线性的，这一点你应该验证。
 
-## 5.19 Definition product ofpolynomials
+## 5.19 定义 多项式的乘积
 
-If $p , q \in { \mathcal { P } } ( \mathbf { F } )$ , then $p q \in { \mathcal { P } } ( \mathbf { F } )$ is the polynomial defined by
+如果 $p , q \in { \mathcal { P } } ( \mathbf { F } )$，则 $p q \in { \mathcal { P } } ( \mathbf { F } )$ 是由下式定义的多项式
 
 $$
 (p q) (z) = p (z) q (z)
 $$
 
-for $z \in \mathbf { F }$ .
+其中 $z \in \mathbf { F }$。
 
-Any two polynomials of an operator commute, as shown below.
+一个算子的任意两个多项式都是可交换的，如下所示。
 
-## 5.20 Multiplicative properties
+## 5.20 乘法性质
 
-Suppose $p , q \in { \mathcal { P } } ( \mathbf { F } )$ and $T \in { \mathcal { L } } ( V )$ Then
+设 $p , q \in { \mathcal { P } } ( \mathbf { F } )$ 且 $T \in { \mathcal { L } } ( V )$。则
 
-(a) $( p q ) ( T ) = p ( T ) q ( T )$ ;
+(a) $( p q ) ( T ) = p ( T ) q ( T )$；
 
-Part (a) holds because when expanding a product ofpolynomials using the distributive property, it does not matter whether the sym-$b o l \ i s \ z \ o r \ T .$
+(a) 成立，因为在使用分配律展开多项式的乘积时，符号$b o l \ i s \ z \ o r \ T .$
 
 (b) $p ( T ) q ( T ) = q ( T ) p ( T ) .$
 
-Proof
+证明
 
-(a) Suppose $\textstyle p ( z ) = \sum _ { j = 0 } ^ { m } a _ { j } z ^ { j }$ and $\begin{array} { r } { q ( z ) = \sum _ { k = 0 } ^ { n } b _ { k } z ^ { k } } \end{array}$ for $z \in \textbf { F }$ Then
+(a) 假设$\textstyle p ( z ) = \sum _ { j = 0 } ^ { m } a _ { j } z ^ { j }$且$\begin{array} { r } { q ( z ) = \sum _ { k = 0 } ^ { n } b _ { k } z ^ { k } } \end{array}$对$z \in \textbf { F }$成立。则
 
 $$
 (p q) (z) = \sum_ {j = 0} ^ {m} \sum_ {k = 0} ^ {n} a _ {j} b _ {k} z ^ {j + k}.
 $$
 
-Thus
+因此
 
 $$
 \begin{array}{l} (p q) (T) = \sum_ {j = 0} ^ {m} \sum_ {k = 0} ^ {n} a _ {j} b _ {k} T ^ {j + k} \\ \qquad = \Big (\sum_ {j = 0} ^ {m} a _ {j} T ^ {j} \Big) \Big (\sum_ {k = 0} ^ {n} b _ {k} T ^ {k} \Big) \\ \qquad = p (T) q (T). \end{array}
 $$
 
-(b) Part (a) implies $p ( T ) q ( T ) = ( p q ) ( T ) = ( q p ) ( T ) = q ( T ) p ( T )$
+(b) (a) 部分蕴含$p ( T ) q ( T ) = ( p q ) ( T ) = ( q p ) ( T ) = q ( T ) p ( T )$
 
-## Existence of Eigenvalues
+## 特征值的存在性
 
-Now we come to one of the central results about operators on complex vector spaces.
+现在我们来看关于复向量空间上算子的一个核心结果。
 
-## 5.21 Operators on complex vector spaces have an eigenvalue
+## 5.21 复向量空间上的算子有特征值
 
-Every operator on a finite-dimensional, nonzero, complex vector space has an eigenvalue.
+有限维非零复向量空间上的每个算子都有特征值。
 
-Proof Suppose V is a complex vector space with dimension $n > 0$ and $T \in { \mathcal { L } } ( V )$ . Choose $\nu \in V$ with $\nu \neq 0$ . Then
+证明 假设 V 是维数为$n > 0$的复向量空间，且$T \in { \mathcal { L } } ( V )$。选取$\nu \in V$使得$\nu \neq 0$。则
 
 $$
 v, T v, T ^ {2} v, \ldots , T ^ {n} v
 $$
 
-is not linearly independent, because V has dimension n and we have $n + 1$ vectors. Thus there exist complex numbers $a _ { 0 } , \ldots , a _ { n }$ , not all 0, such that
+不是线性无关的，因为 V 的维数为 n，而我们有$n + 1$个向量。因此存在不全为 0 的复数$a _ { 0 } , \ldots , a _ { n }$，使得
 
 $$
 0 = a _ {0} v + a _ {1} T v + \dots + a _ {n} T ^ {n} v.
 $$
 
-Note that $a _ { 1 } , \ldots , a _ { n }$ cannot all be 0, because otherwise the equation above would become $0 = a _ { 0 } \nu _ { \cdot }$ , which would force $a _ { 0 }$ also to be 0.
+注意$a _ { 1 } , \ldots , a _ { n }$不可能全为 0，否则上述等式将变为$0 = a _ { 0 } \nu _ { \cdot }$，这会迫使$a _ { 0 }$也为 0。
 
-Make the $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ the coefficients of a polynomial, which by the Fundamental Theorem of Algebra (4.14) has a factorization
+令 $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ 为多项式的系数，根据代数基本定理（4.14），该多项式有分解
 
 $$
 a _ {0} + a _ {1} z + \dots + a _ {n} z ^ {n} = c (z - \lambda_ {1}) \dots (z - \lambda_ {m}),
 $$
 
-where c is a nonzero complex number, each $\lambda _ { j }$ is in C, and the equation holds for all $z \in \mathbf { C }$ (here m is not necessarily equal to n, because $a _ { n }$ may equal 0). We then have
+其中 c 是非零复数，每个 $\lambda _ { j }$ 都在 C 中，且该等式对所有 $z \in \mathbf { C }$ 成立（这里 m 不一定等于 n，因为 $a _ { n }$ 可能等于 0）。于是我们有
 
 $$
 \begin{array}{l} 0 = a _ {0} v + a _ {1} T v + \dots + a _ {n} T ^ {n} v \\ \qquad = (a _ {0} I + a _ {1} T + \dots + a _ {n} T ^ {n}) v \\ \qquad = c (T - \lambda_ {1} I) \dots (T - \lambda_ {m} I) v. \end{array}
 $$
 
-Thus $T - \lambda _ { j } I$ is not injective for at least one j . In other words, $T$ has an eigenvalue.
+因此至少有一个 j 使得 $T - \lambda _ { j } I$ 不是单射的。换言之，$T$ 有一个特征值。
 
-The proof above depends on the Fundamental Theorem of Algebra, which is typical of proofs of this result. See Exercises 16 and 17 for possible ways to rewrite the proof above using the idea of the proof in a slightly different form.
+上述证明依赖于代数基本定理，这是该结果证明的典型做法。关于用略有不同的形式改写上述证明的可能方法，见习题 16 和 17。
 
-## Upper-Triangular Matrices
+## 上三角矩阵
 
-In Chapter 3 we discussed the matrix of a linear map from one vector space to another vector space. That matrix depended on a choice of a basis of each of the two vector spaces. Now that we are studying operators, which map a vector space to itself, the emphasis is on using only one basis.
+在第 3 章中，我们讨论了一个向量空间到另一个向量空间的线性映射的矩阵。该矩阵依赖于两个向量空间各自的基的选择。现在我们研究的是将向量空间映射到自身的算子，重点在于只使用一个基。
 
-## 5.22 Definition matrix ofan operator, ${ \mathcal { M } } ( T )$
+## 5.22 定义 算子的矩阵，${ \mathcal { M } } ( T )$
 
-Suppose $T \in { \mathcal { L } } ( V )$ and $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V. The matrix of T with respect to this basis is the n-by-n matrix
+假设 $T \in { \mathcal { L } } ( V )$ 且 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的一个基。T 关于这个基的矩阵是 n 乘 n 矩阵
 
 $$
 \mathcal {M} (T) = \left( \begin{array}{c c c} A _ {1, 1} & \ldots & A _ {1, n} \\ \vdots & & \vdots \\ A _ {n, 1} & \ldots & A _ {n, n} \end{array} \right)
 $$
 
-whose entries $A _ { j , k }$ are defined by
+其元素 $A _ { j , k }$ 由下式定义
 
 $$
 T v _ {k} = A _ {1, k} v _ {1} + \dots + A _ {n, k} v _ {n}.
 $$
 
-If the basis is not clear from the context, then the notation $\mathcal { M } \big ( T , ( \nu _ { 1 } , \dots , \nu _ { n } ) \big )$ is used.
+如果从上下文中不能明确看出基，则使用记号 $\mathcal { M } \big ( T , ( \nu _ { 1 } , \dots , \nu _ { n } ) \big )$。
 
-Note that the matrices of operators are square arrays, rather than the more general rectangular arrays that we considered earlier for linear maps.
+注意，算子的矩阵是方阵，而不是我们之前为线性映射考虑的更为一般的矩形阵列。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-The $k^{th}$ column of the matrix $\mathcal{M}(T)$ is formed from the coefficients used to write $Tv_{k}$ as a linear combination of $v_{1},\ldots ,v_{n}$.
+矩阵 $\mathcal{M}(T)$ 的第 $k^{th}$ 列由将 $Tv_{k}$ 写成 $v_{1},\ldots ,v_{n}$ 的线性组合时所用的系数构成。
 </div>
 
-If T is an operator on $\mathbf { F } ^ { n }$ and no basis is specified, assume that the basis in question is the standard one (where the $j ^ { \mathrm { t h } }$ basis vector is 1 in the $j ^ { \mathrm { t h } }$ slot and 0 in all the other slots). You can
+如果 T 是 $\mathbf { F } ^ { n }$ 上的算子且未指定基，则假定所讨论的基是标准基（其中第 $j ^ { \mathrm { t h } }$ 个基向量在第 $j ^ { \mathrm { t h } }$ 个位置为 1，在所有其他位置为 0）。于是你可以
 
-then think of the $j ^ { \mathrm { t h } }$ column of ${ \mathcal { M } } ( T )$ as $T$ applied to the $j ^ { \mathrm { t h } }$ basis vector.
+把 ${ \mathcal { M } } ( T )$ 的第 $j ^ { \mathrm { t h } }$ 列看作将 $T$ 作用于第 $j ^ { \mathrm { t h } }$ 个基向量。
 
-5.23 Example Define $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ by $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ Then
+5.23 例 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 为 $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ 则
 
 $$
 \mathcal {M} (T) = \left( \begin{array}{c c c} 2 & 1 & 0 \\ 0 & 5 & 3 \\ 0 & 0 & 8 \end{array} \right).
 $$
 
-A central goal of linear algebra is to show that given an operator $T \in { \mathcal { L } } ( V )$ there exists a basis of $V$ with respect to which $T$ has a reasonably simple matrix. To make this vague formulation a bit more precise, we might try to choose a basis of V such that ${ \mathcal { M } } ( T )$ has many $0 ^ { \prime } s$
+线性代数的一个核心目标是证明：给定算子 $T \in { \mathcal { L } } ( V )$，存在 $V$ 的一个基，使得 $T$ 关于该基具有相当简单的矩阵。为了使这个模糊的表述稍微精确一些，我们可以尝试选择 V 的一个基，使得 ${ \mathcal { M } } ( T )$ 有许多 $0 ^ { \prime } s$
 
-If V is a finite-dimensional complex vector space, then we already know enough to show that there is a basis of V with respect to which the matrix of T has $0 \mathrm { { ^ , } s }$ everywhere in the first column, except possibly the first entry. In other words, there is a basis of V with respect to which the matrix of T looks like
+如果 V 是有限维复向量空间，那么我们已经知道足够多的内容来证明：存在 V 的一个基，使得 T 关于该基的矩阵在第一列中除第一个元素外处处为 $0 \mathrm { { ^ , } s }$。换言之，存在 V 的一个基，使得 T 关于该基的矩阵形如
 
 $$
 \left( \begin{array}{c c c c} \lambda & & \\ 0 & * & \\ \vdots & & \\ 0 & & \end{array} \right);
 $$
 
-here the denotes the entries in all the columns other than the first column. To prove this, let - be an eigenvalue of $T$ (one exists by 5.21) and let v be a corresponding eigenvector. Extend v to a basis of V. Then the matrix of $T$ with respect to this basis has the form above.
+这里 表示除第一列之外所有列中的元素。为证明这一点，设 - 是 $T$ 的一个特征值（由 5.21 可知其存在），并设 v 是相应的特征向量。将 v 扩充为 V 的一个基。那么 $T$ 关于该基的矩阵具有上述形式。
 
-Soon we will see that we can choose a basis of V with respect to which the matrix of T has even more $0 ^ { \circ } \mathrm { s }$
+很快我们就会看到，我们可以选择 V 的一个基，使得 T 关于该基的矩阵具有更多的 $0 ^ { \circ } \mathrm { s }$
 
-## 5.24 Definition diagonal ofa matrix
+## 5.24 定义 矩阵的对角线
 
-The diagonal of a square matrix consists of the entries along the line from the upper left corner to the bottom right corner.
+方阵的对角线由从左上角到右下角的直线上的元素组成。
 
-For example, the diagonal of the matrix in 5.23 consists of the entries 2; 5; 8.
+例如，5.23 中矩阵的对角线由元素 2、5、8 组成。
 
-## 5.25 Definition upper-triangular matrix
+## 5.25 定义 上三角矩阵
 
-A matrix is called upper triangular if all the entries below the diagonal equal 0.
+如果矩阵中对角线以下的所有元素都等于 0，则称该矩阵为上三角的。
 
-For example, the matrix in 5.23 is upper triangular.
+例如，5.23 中的矩阵是上三角的。
 
-Typically we represent an upper-triangular matrix in the form
+通常我们将上三角矩阵表示为如下形式
 
 $$
 \left( \begin{array}{c c c} \lambda_ {1} & & * \\ & \ddots & \\ 0 & & \lambda_ {n} \end{array} \right);
 $$
 
-the 0 in the matrix above indicates that all entries below the diagonal in this n-by-n matrix equal 0. Uppertriangular matrices can be considered reasonably simple—for n large, almost half its entries in an n-by-n uppertriangular matrix are 0.
+上述矩阵中的 0 表示这个 n 乘 n 矩阵中对角线以下的所有元素都等于 0。上三角矩阵可以认为是相当简单的——当 n 很大时，n 乘 n 上三角矩阵中几乎一半的元素都是 0。
 
-We often use to denote matrix entries that we do not know about or that are irrelevant to the questions being discussed.
+我们常用 来表示我们不知道的或与所讨论问题无关的矩阵元素。
 
-The following proposition demonstrates a useful connection between upper-triangular matrices and invariant subspaces.
+下面的命题展示了上三角矩阵与不变子空间之间的一个有用联系。
 
-## 5.26 Conditions for upper-triangular matrix
+## 5.26 上三角矩阵的条件
 
-Suppose $T \in { \mathcal { L } } ( V )$ and $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V. Then the following are equivalent:
+设 $T \in { \mathcal { L } } ( V )$ 且 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的一个基。则下列命题等价：
 
-(a) the matrix of T with respect to $\nu _ { 1 } , \ldots , \nu _ { n }$ is upper triangular;
+(a) T 关于 $\nu _ { 1 } , \ldots , \nu _ { n }$ 的矩阵是上三角的；
 
 (b) $T \nu _ { j } \in \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j } ) { \mathrm { ~ f o r ~ e a c h ~ } } j = 1 , \dots , n ;$
 
-(c) $\operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ is invariant under T for each $j = 1 , \dots , n$
+(c) 对每个 $j = 1 , \dots , n$ ，$\operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ 在 T 下不变。
 
-Proof The equivalence of (a) and (b) follows easily from the definitions and a moment’s thought. Obviously (c) implies (b). Hence to complete the proof, we need only prove that (b) implies (c).
+证明 (a) 与 (b) 的等价性由定义稍加思考即可得出。显然 (c) 蕴含 (b)。因此为完成证明，我们只需证明 (b) 蕴含 (c)。
 
-Thus suppose (b) holds. Fix $j \in \{ 1 , \dotsc , n \}$ . From (b), we know that
+于是假设 (b) 成立。固定 $j \in \{ 1 , \dotsc , n \}$ 。由 (b)，我们知道
 
 $$
 T v _ {1} \in \operatorname{span} (v _ {1}) \subset \operatorname{span} (v _ {1}, \dots , v _ {j});
@@ -646,41 +644,41 @@ $$
 T v _ {j} \in \operatorname{span} (v _ {1}, \dots , v _ {j}).
 $$
 
-Thus if v is a linear combination of $\nu _ { 1 } , \dots , \nu _ { j }$ , then
+因此若 v 是 $\nu _ { 1 } , \dots , \nu _ { j }$ 的一个线性组合，则
 
 $$
 T v \in \operatorname{span} (v _ {1}, \dots , v _ {j}).
 $$
 
-In other words, span $( \nu _ { 1 } , \ldots , \nu _ { j } )$ is invariant under T, completing the proof.
+换言之，span $( \nu _ { 1 } , \ldots , \nu _ { j } )$ 在 T 下不变，证明完成。
 
-The next result does not hold on real vector spaces, because thefirst vector in a basis with respect to which an operator has an uppertriangular matrix is an eigenvector of the operator. Thus if an operator on a real vector space has no eigenvalues [see 5.8(a) for an example], then there is no basis with respect to which the operator has an upper-triangular matrix.
+下一个结果在实向量空间上不成立，因为若一个算子关于某个基具有上三角矩阵，则该基中的第一个向量是该算子的特征向量。因此，如果一个实向量空间上的算子没有特征值［例子见 5.8(a)］，那么就不存在使该算子具有上三角矩阵的基。
 
-Now we can prove that for each operator on a finite-dimensional complex vector space, there is a basis of the vector space with respect to which the matrix of the operator has only 0’s below the diagonal. In Chapter 8 we will improve even this result.
+现在我们可以证明，对于有限维复向量空间上的每个算子，都存在该向量空间的一个基，使得该算子关于这个基的矩阵在对角线以下只有 0。在第 8 章中，我们还将进一步改进这一结果。
 
-Sometimes more insight comes from seeing more than one proof of a theorem. Thus two proofs are presented of the next result. Use whichever appeals more to you.
+有时，看到同一个定理的多个证明会带来更多的洞见。因此，下面给出下一个结果的两个证明。你可以选用更合你心意的那一个。
 
-## 5.27 Over C, every operator has an upper-triangular matrix
+## 5.27 在 C 上，每个算子都有上三角矩阵
 
-Suppose V is a finite-dimensional complex vector space and $T \in { \mathcal { L } } ( V )$ Then T has an upper-triangular matrix with respect to some basis of V.
+设 V 是有限维复向量空间，且 $T \in { \mathcal { L } } ( V )$ 则 T 关于 V 的某个基具有上三角矩阵。
 
-Proof 1 We will use induction on the dimension of V. Clearly the desired result holds if dim $V = 1$
+证明 1 我们将对 V 的维数使用归纳法。显然，若 dim $V = 1$ 则所需结果成立。
 
-Suppose now that dim $V > 1$ and the desired result holds for all complex vector spaces whose dimension is less than the dimension of V. Let - be any eigenvalue of T (5.21 guarantees that T has an eigenvalue). Let
+现在假设 dim $V > 1$ 且所需结果对所有维数小于 V 的维数的复向量空间成立。设 - 是 T 的任意特征值（5.21 保证 T 有特征值）。令
 
 $$
 U = \mathrm{range} (T - \lambda I).
 $$
 
-Because $T - \lambda I$ is not surjective (see 3.69), dim $U \ <$ dim V. Furthermore, U is invariant under T. To prove this, suppose $u \in U .$ . Then
+因为 $T - \lambda I$ 不是满射的（见 3.69），所以 dim $U \ <$ dim V。此外，U 在 T 下不变。为证明这一点，假设 $u \in U .$ 。则
 
 $$
 T u = (T - \lambda I) u + \lambda u.
 $$
 
-Obviously $( T - \lambda I ) u \in U$ (because U equals the range of $T - \lambda I )$ and $\lambda u \in U$ . Thus the equation above shows that $T u \in U .$ . Hence U is invariant under T, as claimed.
+显然 $( T - \lambda I ) u \in U$（因为 U 等于 $T - \lambda I )$ 的值域且 $\lambda u \in U$ 。因此上面的等式表明 $T u \in U .$ 。于是，如所断言，U 在 T 下不变。
 
-Thus $T | _ { U }$ is an operator on U. By our induction hypothesis, there is a basis $u _ { 1 } , \ldots , u _ { m }$ of U with respect to which $T | _ { U }$ has an upper-triangular matrix. Thus for each j we have (using 5.26)
+因此 $T | _ { U }$ 是 U 上的一个算子。由归纳假设，存在 U 的一个基 $u _ { 1 } , \ldots , u _ { m }$，使得 $T | _ { U }$ 关于该基具有上三角矩阵。于是对每个 j，我们有（利用 5.26）
 
 ## 5.28
 
@@ -688,13 +686,13 @@ $$
 T u _ {j} = (T | _ {U}) (u _ {j}) \in \operatorname{span} (u _ {1}, \dots , u _ {j}).
 $$
 
-Extend $u _ { 1 } , \ldots , u _ { m }$ to a basis $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ of V. For each $k$ , we have
+将 $u _ { 1 } , \ldots , u _ { m }$ 扩充为 V 的一个基 $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$。对每个 $k$，我们有
 
 $$
 T v _ {k} = (T - \lambda I) v _ {k} + \lambda v _ {k}.
 $$
 
-The definition of U shows that $( T - \lambda I ) \nu _ { k } \in U = \operatorname { s p a n } ( u _ { 1 } , \dots , u _ { m } )$ . Thus the equation above shows that
+U 的定义表明 $( T - \lambda I ) \nu _ { k } \in U = \operatorname { s p a n } ( u _ { 1 } , \dots , u _ { m } )$。因此上述等式表明
 
 ## 5.29
 
@@ -702,303 +700,303 @@ $$
 T v _ {k} \in \operatorname{span} (u _ {1}, \dots , u _ {m}, v _ {1}, \dots , v _ {k}).
 $$
 
-From 5.28 and 5.29, we conclude (using 5.26) that T has an uppertriangular matrix with respect to the basis $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ of $V ,$ as desired. ■
+由 5.28 和 5.29，我们得出结论（利用 5.26）：T 关于 $V ,$ 的基 $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ 具有上三角矩阵，正如所愿。■
 
-Proof 2 We will use induction on the dimension of V. Clearly the desired result holds if dim $V = 1$
+证明 2 我们将对 V 的维数使用归纳法。显然，若 dim $V = 1$，则所需结果成立。
 
-Suppose now that dim $V = n > 1$ and the desired result holds for all complex vector spaces whose dimension is $n - 1$ . Let $\nu _ { 1 }$ be any eigenvector of $T$ (5.21 guarantees that T has an eigenvector). Let $U = \operatorname { s p a n } ( \nu _ { 1 } )$ . Then U is an invariant subspace of T and dim $U = 1$
+现在假设 dim $V = n > 1$，且所需结果对所有维数为 $n - 1$ 的复向量空间成立。设 $\nu _ { 1 }$ 是 $T$ 的任一特征向量（5.21 保证 T 有特征向量）。令 $U = \operatorname { s p a n } ( \nu _ { 1 } )$。则 U 是 T 的不变子空间，且 dim $U = 1$
 
-Because dim $V / U = n - 1$ (see 3.89), we can apply our induction hypothesis to $T / U \in { \mathcal { L } } ( V / U )$ . Thus there is a basis $\nu _ { 2 } + U , \ldots , \nu _ { n } + U$ of $V / U$ such that $T / U$ has an upper-triangular matrix with respect to this basis. Hence by 5.26,
+因为 dim $V / U = n - 1$（见 3.89），我们可以对 $T / U \in { \mathcal { L } } ( V / U )$ 应用归纳假设。因此存在 $V / U$ 的一个基 $\nu _ { 2 } + U , \ldots , \nu _ { n } + U$，使得 $T / U$ 关于该基具有上三角矩阵。于是由 5.26，
 
 $$
 (T / U) (v _ {j} + U) \in \operatorname{span} (v _ {2} + U, \dots , v _ {j} + U)
 $$
 
-for each $j = 2 , \ldots , n$ . Unraveling the meaning of the inclusion above, we see that
+对每个 $j = 2 , \ldots , n$。展开上述包含关系的含义，我们看到
 
 $$
 T v _ {j} \in \operatorname{span} (v _ {1}, \dots , v _ {j})
 $$
 
-for each $j = 1 , \dotsc , n$ . Thus by 5.26, $T$ has an upper-triangular matrix with respect to the basis $\nu _ { 1 } , \ldots , \nu _ { n }$ of $V ,$ as desired (it is easy to verify that $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V; see Exercise 13 in Section 3.E for a more general result).
+对每个 $j = 1 , \dotsc , n$。因此由 5.26，$T$ 关于 $V ,$ 的基 $\nu _ { 1 } , \ldots , \nu _ { n }$ 具有上三角矩阵，正如所愿（容易验证 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的基；更一般的结果见 3.E 节习题 13）。
 
-How does one determine from looking at the matrix of an operator whether the operator is invertible? If we are fortunate enough to have a basis with respect to which the matrix of the operator is upper triangular, then this problem becomes easy, as the following proposition shows.
+如何通过观察算子的矩阵来判断该算子是否可逆？如果我们有幸拥有一个基，使得算子关于该基的矩阵是上三角的，那么这个问题就变得容易了，如下命题所示。
 
-## 5.30 Determination of invertibility from upper-triangular matrix
+## 5.30 由上三角矩阵判定可逆性
 
-Suppose $T \in { \mathcal { L } } ( V )$ has an upper-triangular matrix with respect to some basis of V. Then T is invertible if and only if all the entries on the diagonal of that upper-triangular matrix are nonzero.
+假设 $T \in { \mathcal { L } } ( V )$ 关于 V 的某个基具有上三角矩阵。则 T 可逆当且仅当该上三角矩阵对角线上的所有元素都非零。
 
-Proof Suppose $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V with respect to which T has an upper-triangular matrix
+证明 假设 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的基，T 关于该基具有上三角矩阵
 
 $$
 \mathcal {M} (T) = \left( \begin{array}{c c c c} \lambda_ {1} & & & * \\ & \lambda_ {2} & & \\ & & \ddots & \\ 0 & & & \lambda_ {n} \end{array} \right).\tag{5.31}
 $$
 
-We need to prove that T is invertible if and only if all the $\lambda _ { j } \mathrm { ^ { \circ } s }$ are nonzero.
+我们需要证明 T 可逆当且仅当所有 $\lambda _ { j } \mathrm { ^ { \circ } s }$ 都非零。
 
-First suppose the diagonal entries $\lambda _ { 1 } , \ldots , \lambda _ { n }$ are all nonzero. The uppertriangular matrix in 5.31 implies that $T \nu _ { 1 } = \lambda _ { 1 } \nu _ { 1 }$ . Because $\lambda _ { 1 } \neq 0$ , we have $T ( \nu _ { 1 } / \lambda _ { 1 } ) = \nu _ { 1 }$ ; thus $\nu _ { 1 } ~ \in$ range T.
+首先假设对角元 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 全都非零。5.31 中的上三角矩阵蕴含 $T \nu _ { 1 } = \lambda _ { 1 } \nu _ { 1 }$。由于 $\lambda _ { 1 } \neq 0$，我们有 $T ( \nu _ { 1 } / \lambda _ { 1 } ) = \nu _ { 1 }$；因此 $\nu _ { 1 } ~ \in$ 属于 range T。
 
-Now
+现在
 
 $$
 T (v _ {2} / \lambda_ {2}) = a v _ {1} + v _ {2}
 $$
 
-for some $a \in \mathbf { F }$ . The left side of the equation above and $a \nu _ { 1 }$ are both in range $T$ ; thus $\nu _ { 2 } \in$ range $T .$
+对某个 $a \in \mathbf { F }$ 成立。上述方程的左边和 $a \nu _ { 1 }$ 都在 range $T$ 中；因此 $\nu _ { 2 } \in$ 属于 range $T .$
 
-Similarly, we see that
+类似地，我们看到
 
 $$
 T (v _ {3} / \lambda_ {3}) = b v _ {1} + c v _ {2} + v _ {3}
 $$
 
-for some $b , c \in \mathbf { F }$ . The left side of the equation above and $b \nu _ { 1 } , c \nu _ { 2 }$ are all in range $T$ ; thus $\nu _ { 3 } \in$ range T.
+对某个 $b , c \in \mathbf { F }$ 成立。上述方程的左边和 $b \nu _ { 1 } , c \nu _ { 2 }$ 都在 range $T$ 中；因此 $\nu _ { 3 } \in$ 属于 range T。
 
-Continuing in this fashion, we conclude that $\nu _ { 1 } , . . . , \nu _ { n } \in \mathrm { r a n g e } T .$ Because $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V ,$ this implies that range $T = V .$ In other words, $T$ is surjective. Hence $T$ is invertible (by 3.69), as desired.
+依此类推，我们得出结论 $\nu _ { 1 } , . . . , \nu _ { n } \in \mathrm { r a n g e } T .$。因为 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V ,$ 的基，这意味着 range $T = V .$。换言之，$T$ 是满射的。因此 $T$ 是可逆的（由 3.69），正如所愿。
 
-To prove the other direction, now suppose that T is invertible. This implies that $\lambda _ { 1 } \neq 0$ , because otherwise we would have $T \nu _ { 1 } = 0$
+为证明另一方向，现在假设 T 是可逆的。这意味着 $\lambda _ { 1 } \neq 0$，否则我们将有 $T \nu _ { 1 } = 0$
 
-Let $1 < j \le n$ , and suppose $\lambda _ { j } = 0$ . Then 5.31 implies that T maps $\operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ into span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ . Because
+令 $1 < j \le n$，并假设 $\lambda _ { j } = 0$。那么 5.31 蕴含 T 将 $\operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ 映射到 span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ 中。因为
 
-dim span.v1; : : : ; v<sub>j</sub> / <sub>D</sub> j and dim span $( \nu _ { 1 } , . . . , \nu _ { j - 1 } ) = j - 1$
+dim span.v1; : : : ; v<sub>j</sub> / = j 且 dim span $( \nu _ { 1 } , . . . , \nu _ { j - 1 } ) = j - 1$
 
-this implies that T restricted to dim span $( \nu _ { 1 } , \ldots , \nu _ { j } )$ is not injective (by 3.23). Thus there exists $\nu \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ such that $\nu \neq 0$ and $T \nu = 0$ . Thus $T$ is not injective, which contradicts our hypothesis (for this direction) that $T$ is invertible. This contradiction means that our assumption that $\lambda _ { j } = 0$ must be false. Hence $\lambda _ { j } \neq 0$ , as desired. ■
+这意味着 $( \nu _ { 1 } , \ldots , \nu _ { j } )$ 限制在 dim span 上不是单射的（由 3.23）。因此存在 $\nu \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { j } )$ 使得 $\nu \neq 0$ 且 $T \nu = 0$。于是 $T$ 不是单射的，这与我们（对这一方向）的假设 $T$ 可逆相矛盾。这一矛盾意味着我们关于 $\lambda _ { j } = 0$ 的假设必定为假。因此 $\lambda _ { j } \neq 0$，正如所愿。■
 
-As an example of the result above, we see that the operator in Example 5.23 is invertible.
+作为上述结果的一个例子，我们看到例 5.23 中的算子是可逆的。
 
-Unfortunately no method exists for exactly computing the eigenvalues of an operator from its matrix. However, if we are fortunate enough to find a basis with respect to which the matrix of the operator is upper triangular, then the problem of computing the eigenvalues becomes trivial, as the following proposition shows.
+遗憾的是，不存在从算子的矩阵精确计算其特征值的方法。然而，如果我们有幸找到一个基，使得算子关于该基的矩阵是上三角的，那么计算特征值的问题就变得微不足道，如下命题所示。
 
 ```txt
-Powerful numeric techniques exist for finding good approximations to the eigenvalues of an operator from its matrix.
+存在强大的数值技术，可以从算子的矩阵求出其特征值的良好近似。
 ```
 
-## 5.32 Determination of eigenvalues from upper-triangular matrix
+## 5.32 由上三角矩阵确定特征值
 
-Suppose $T \in { \mathcal { L } } ( V )$ has an upper-triangular matrix with respect to some basis of V. Then the eigenvalues of $T$ are precisely the entries on the diagonal of that upper-triangular matrix.
+假设 $T \in { \mathcal { L } } ( V )$ 关于 V 的某个基有上三角矩阵。那么 $T$ 的特征值恰好是该上三角矩阵对角线上的元素。
 
-Proof Suppose $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V with respect to which $T$ has an upper-triangular matrix
+证明 假设 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的一个基，$T$ 关于该基有上三角矩阵
 
 $$
 \mathcal {M} (T) = \left( \begin{array}{c c c c} \lambda_ {1} & & & * \\ & \lambda_ {2} & & \\ & & \ddots & \\ 0 & & & \lambda_ {n} \end{array} \right).
 $$
 
-Let $\lambda \in \mathbf { F }$ . Then
+令 $\lambda \in \mathbf { F }$。那么
 
 $$
 \mathcal {M} (T - \lambda I) = \left( \begin{array}{c c c c} \lambda_ {1} - \lambda & & & * \\ & \lambda_ {2} - \lambda & & \\ & & \ddots & \\ 0 & & & \lambda_ {n} - \lambda \end{array} \right).
 $$
 
-Hence $T - \lambda I$ is not invertible if and only if - equals one of the numbers $\lambda _ { 1 } , \ldots , \lambda _ { n }$ (by 5.30). Thus - is an eigenvalue of T if and only if - equals one of the numbers $\lambda _ { 1 } , \ldots , \lambda _ { n }$ ■
+因此，$T - \lambda I$ 不可逆当且仅当 - 等于数 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 之一（由 5.30）。于是，- 是 T 的特征值当且仅当 - 等于数 $\lambda _ { 1 } , \ldots , \lambda _ { n }$ 之一。■
 
-5.33 Example Define $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ by $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ What are the eigenvalues of $T ?$
+5.33 例 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 为 $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ $T ?$ 的特征值是什么？
 
-Solution The matrix of T with respect to the standard basis is
+解 T 关于标准基的矩阵是
 
 $$
 \mathcal {M} (T) = \left( \begin{array}{c c c} 2 & 1 & 0 \\ 0 & 5 & 3 \\ 0 & 0 & 8 \end{array} \right).
 $$
 
-Thus ${ \mathcal { M } } ( T )$ is an upper-triangular matrix. Now 5.32 implies that the eigenvalues of T are 2, 5, and 8.
+因此 ${ \mathcal { M } } ( T )$ 是上三角矩阵。现在 5.32 表明 T 的特征值是 2、5 和 8。
 
-Once the eigenvalues of an operator on $\mathbf { F } ^ { n }$ are known, the eigenvectors can be found easily using Gaussian elimination.
+一旦知道了 $\mathbf { F } ^ { n }$ 上算子的特征值，就可以用高斯消元法容易地求出特征向量。
 
-1 Suppose $T \in { \mathcal { L } } ( V )$ and there exists a positive integer n such that $T ^ { n } = 0$
+1 设 $T \in { \mathcal { L } } ( V )$ 且存在正整数 n 使得 $T ^ { n } = 0$
 
-(a) Prove that $I - T$ is invertible and that
+(a) 证明 $I - T$ 可逆且
 
 $$
 (I - T) ^ {- 1} = I + T + \dots + T ^ {n - 1}.
 $$
 
-(b) Explain how you would guess the formula above.
+(b) 说明你会如何猜出上面的公式。
 
-2 Suppose $T \in { \mathcal { L } } ( V )$ and $( T - 2 I ) ( T - 3 I ) ( T - 4 I ) = 0$ . Suppose - is an eigenvalue of T. Prove that $\lambda = 2 \operatorname { o r } \lambda = 3 \operatorname { o r } \lambda = 4$
+2 设 $T \in { \mathcal { L } } ( V )$ 且 $( T - 2 I ) ( T - 3 I ) ( T - 4 I ) = 0$。设 - 是 T 的特征值。证明 $\lambda = 2 \operatorname { o r } \lambda = 3 \operatorname { o r } \lambda = 4$
 
-3 Suppose $T \in { \mathcal { L } } ( V )$ and $T ^ { 2 } = I$ and 1 is not an eigenvalue of T. Prove that $T = I .$
+3 设 $T \in { \mathcal { L } } ( V )$ 且 $T ^ { 2 } = I$ 且 1 不是 T 的特征值。证明 $T = I .$
 
-4 Suppose $P \in { \mathcal { L } } ( V )$ and $P ^ { 2 } = P$ . Prove that $V = { \mathrm { n u l l } } P \oplus$ range P .
+4 设 $P \in { \mathcal { L } } ( V )$ 且 $P ^ { 2 } = P$。证明 $V = { \mathrm { n u l l } } P \oplus$ range P。
 
-5 Suppose $S , T \in { \mathcal { L } } ( V )$ and S is invertible. Suppose $p \in { \mathcal { P } } ( \mathbf { F } )$ is a polynomial. Prove that
+5 设 $S , T \in { \mathcal { L } } ( V )$ 且 S 可逆。设 $p \in { \mathcal { P } } ( \mathbf { F } )$ 是多项式。证明
 
 $$
 p (S T S ^ {- 1}) = S p (T) S ^ {- 1}.
 $$
 
-6 Suppose $T \in { \mathcal { L } } ( V )$ and U is a subspace of V invariant under T. Prove that U is invariant under $p ( T )$ for every polynomial $p \in { \mathcal { P } } ( \mathbf { F } )$
+6 设 $T \in { \mathcal { L } } ( V )$ 且 U 是 V 在 T 下不变子空间。证明对每个多项式 $p \in { \mathcal { P } } ( \mathbf { F } )$，U 在 $p ( T )$ 下不变。
 
-7 Suppose $T \in { \mathcal { L } } ( V )$ . Prove that 9 is an eigenvalue of $T ^ { 2 }$ if and only if 3 or 3 is an eigenvalue of T.
+7 设 $T \in { \mathcal { L } } ( V )$。证明 9 是 $T ^ { 2 }$ 的特征值当且仅当 3 或 3 是 T 的特征值。
 
-8 Give an example of $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$ such that $T ^ { 4 } = - 1$
+8 给出一个 $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$ 的例子，使得 $T ^ { 4 } = - 1$
 
-9 Suppose V is finite-dimensional, $T \in { \mathcal { L } } ( V )$ , and $\nu \in V$ with $\nu \neq 0$ Let p be a nonzero polynomial of smallest degree such that $p ( T ) \nu = 0$ Prove that every zero of p is an eigenvalue of T.
+9 设 V 是有限维的，$T \in { \mathcal { L } } ( V )$，且 $\nu \in V$ 满足 $\nu \neq 0$。设 p 是使 $p ( T ) \nu = 0$ 成立的最小次数的非零多项式。证明 p 的每个零点都是 T 的特征值。
 
-10 Suppose $T \in { \mathcal { L } } ( V )$ and v is an eigenvector of T with eigenvalue -. Suppose $p \in { \mathcal { P } } ( \mathbf { F } )$ . Prove that $p ( T ) \nu = p ( \lambda ) \nu$
+10 设 $T \in { \mathcal { L } } ( V )$ 且 v 是 T 的对应于特征值 - 的特征向量。设 $p \in { \mathcal { P } } ( \mathbf { F } )$。证明 $p ( T ) \nu = p ( \lambda ) \nu$
 
-11 Suppose $\mathbf { F } = \mathbf { C } , T \in \mathcal { L } ( V ) , p \in \mathcal { P } ( \mathbf { C } )$ is a polynomial, and $\alpha \in \mathbf { C }$ Prove that ˛ is an eigenvalue of $p ( T )$ if and only if $\alpha = p ( \lambda )$ for some eigenvalue - of T.
+11 设 $\mathbf { F } = \mathbf { C } , T \in \mathcal { L } ( V ) , p \in \mathcal { P } ( \mathbf { C } )$ 是多项式，且 $\alpha \in \mathbf { C }$。证明 α 是 $p ( T )$ 的特征值当且仅当对 T 的某个特征值 - 有 $\alpha = p ( \lambda )$。
 
-12 Show that the result in the previous exercise does not hold if C is replaced with R.
+12 证明若将 C 替换为 R，则上一习题中的结果不成立。
 
-Suppose W is a complex vector space and $T \in { \mathcal { L } } ( W )$ has no eigenvalues. Prove that every subspace of W invariant under T is either f0g or infinitedimensional.
+设 W 是复向量空间且 $T \in { \mathcal { L } } ( W )$ 没有特征值。证明 W 在 T 下不变的每个子空间要么是 f0g，要么是无限维的。
 
-14 Give an example of an operator whose matrix with respect to some basis contains only 0’s on the diagonal, but the operator is invertible.
+14 给出一个算子的例子，其关于某个基的矩阵对角线上只有 0，但该算子可逆。
 
-[The exercise above and the exercise below show that 5.30fails without the hypothesis that an upper-triangular matrix is under consideration.]
+[上面和下面的习题表明，如果没有假设所考虑的是上三角矩阵，5.30 就不成立。]
 
-15 Give an example of an operator whose matrix with respect to some basis contains only nonzero numbers on the diagonal, but the operator is not invertible.
+15 给出一个算子的例子，它关于某个基的矩阵对角线上只有非零数，但该算子不可逆。
 
-16 Rewrite the proof of 5.21 using the linear map that sends $p \in \mathcal { P } _ { n } ( \mathbf { C } )$ to $\big ( p ( T ) \big ) \nu \in V$ (and use 3.23).
+16 使用将 $p \in \mathcal { P } _ { n } ( \mathbf { C } )$ 映到 $\big ( p ( T ) \big ) \nu \in V$ 的线性映射重写 5.21 的证明（并使用 3.23）。
 
-17 Rewrite the proof of 5.21 using the linear map that sends $p \in \mathcal { P } _ { n ^ { 2 } } ( \mathbf { C } )$ to $p ( T ) \in \mathcal { L } ( V )$ (and use 3.23).
+17 使用将 $p \in \mathcal { P } _ { n ^ { 2 } } ( \mathbf { C } )$ 映到 $p ( T ) \in \mathcal { L } ( V )$ 的线性映射重写 5.21 的证明（并使用 3.23）。
 
-18 Suppose V is a finite-dimensional complex vector space and $T \in { \mathcal { L } } ( V )$ Define a function $f \colon \mathbf { C }  \mathbf { R } \quad$ by
+18 设 V 是有限维复向量空间，且 $T \in { \mathcal { L } } ( V )$ 定义函数 $f \colon \mathbf { C }  \mathbf { R } \quad$ 为
 
 $$
 f (\lambda) = \dim \operatorname{range} (T - \lambda I).
 $$
 
-Prove that f is not a continuous function.
+证明 f 不是连续函数。
 
-Suppose V is finite-dimensional with dim V > 1 and $T \in { \mathcal { L } } ( V )$ . Prove that
+设 V 是有限维的，dim V > 1，且 $T \in { \mathcal { L } } ( V )$ 。证明
 
 $$
 \{p (T): p \in \mathcal {P} (\mathbf {F}) \} \neq \mathcal {L} (V).
 $$
 
-Suppose V is a finite-dimensional complex vector space and $T \in { \mathcal { L } } ( V )$ Prove that T has an invariant subspace of dimension k for each $k =$ 1; : : : ; dim V.
+设 V 是有限维复向量空间，且 $T \in { \mathcal { L } } ( V )$ 证明对每个 $k =$ 1; : : : ; dim V，T 都有一个维数为 k 的不变子空间。
 
-## 5.C Eigenspaces and Diagonal Matrices
+## 5.C 特征空间与对角矩阵
 
-## 5.34 Definition diagonal matrix
+## 5.34 定义 对角矩阵
 
-A diagonal matrix is a square matrix that is 0 everywhere except possibly along the diagonal.
+对角矩阵是除对角线外处处为 0 的方阵。
 
-## 5.35 Example
+## 5.35 例
 
 $$
 \left( \begin{array}{c c c} 8 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 5 \end{array} \right)
 $$
 
-is a diagonal matrix.
+是对角矩阵。
 
-Obviously every diagonal matrix is upper triangular. In general, a diagonal matrix has many more $0 ^ { \circ } \mathrm { s }$ than an upper-triangular matrix.
+显然每个对角矩阵都是上三角的。一般来说，对角矩阵比上三角矩阵有更多的 $0 ^ { \circ } \mathrm { s }$。
 
-If an operator has a diagonal matrix with respect to some basis, then the entries along the diagonal are precisely the eigenvalues of the operator; this follows from 5.32 (or find an easier proof for diagonal matrices).
+如果一个算子关于某个基具有对角矩阵，那么对角线上的元素恰好是该算子的特征值；这可由 5.32 推出（或者对对角矩阵给出一个更简单的证明）。
 
-## 5.36 Definition eigenspace, $E ( \lambda , T )$
+## 5.36 定义 特征空间，$E ( \lambda , T )$
 
-Suppose $T \in { \mathcal { L } } ( V )$ and $\lambda \in \mathbf { F }$ . The eigenspace of $T$ corresponding to -, denoted $E ( \lambda , T )$ , is defined by
+设 $T \in { \mathcal { L } } ( V )$ 且 $\lambda \in \mathbf { F }$。$T$ 对应于 - 的特征空间记作 $E ( \lambda , T )$，定义为
 
 $$
 E (\lambda , T) = \operatorname{null} (T - \lambda I).
 $$
 
-In other words, $E ( \lambda , T )$ is the set of all eigenvectors of T corresponding to -, along with the 0 vector.
+换言之，$E ( \lambda , T )$ 是 T 对应于 - 的所有特征向量连同 0 向量组成的集合。
 
-For $T \in { \mathcal { L } } ( V )$ and $\lambda \in \mathbf { F }$ , the eigenspace $E ( \lambda , T )$ is a subspace of V (because the null space of each linear map on V is a subspace of V). The definitions imply that $\lambda$ is an eigenvalue of $T$ if and only if $E ( \lambda , T ) \neq \{ 0 \}$
+对 $T \in { \mathcal { L } } ( V )$ 和 $\lambda \in \mathbf { F }$，特征空间 $E ( \lambda , T )$ 是 V 的子空间（因为 V 上每个线性映射的零空间都是 V 的子空间）。由定义可知，$\lambda$ 是 $T$ 的特征值当且仅当 $E ( \lambda , T ) \neq \{ 0 \}$
 
-5.37 Example Suppose the matrix of an operator $T \in { \mathcal { L } } ( V )$ with respect to a basis $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 }$ of V is the matrix in Example 5.35 above. Then
+5.37 例 设算子 $T \in { \mathcal { L } } ( V )$ 关于 V 的基 $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 }$ 的矩阵是上面例 5.35 中的矩阵。则
 
 $$
 E (8, T) = \operatorname{span} (v _ {1}), \quad E (5, T) = \operatorname{span} (v _ {2}, v _ {3}).
 $$
 
-If - is an eigenvalue of an operator $T ~ \in ~ { \mathcal { L } } ( V )$ , then $T$ restricted to $E ( \lambda , T )$ is just the operator of multiplication by -.
+如果 - 是算子 $T ~ \in ~ { \mathcal { L } } ( V )$ 的特征值，那么 $T$ 限制在 $E ( \lambda , T )$ 上就是乘以 - 的算子。
 
-## 5.38 Sum of eigenspaces is a direct sum
+## 5.38 特征空间之和是直和
 
-Suppose V is finite-dimensional and $T ~ \in ~ { \mathcal { L } } ( V )$ . Suppose also that $\lambda _ { 1 } , \ldots , \lambda _ { m }$ are distinct eigenvalues of T. Then
+设 V 是有限维的且 $T ~ \in ~ { \mathcal { L } } ( V )$。又设 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 是 T 的互不相同的特征值。则
 
 $$
 E (\lambda_ {1}, T) + \dots + E (\lambda_ {m}, T)
 $$
 
-is a direct sum. Furthermore,
+是直和。此外，
 
 $$
 \dim E \left(\lambda_ {1}, T\right) + \dots + \dim E \left(\lambda_ {m}, T\right) \leq \dim V.
 $$
 
-Proof To show that $E ( \lambda _ { 1 } , T ) + \cdots + E ( \lambda _ { m } , T )$ is a direct sum, suppose
+证明 为说明 $E ( \lambda _ { 1 } , T ) + \cdots + E ( \lambda _ { m } , T )$ 是直和，假设
 
 $$
 u _ {1} + \dots + u _ {m} = 0,
 $$
 
-where each $u _ { j }$ is in $E ( \lambda , T )$ . Because eigenvectors corresponding to distinct eigenvalues are linearly independent (see 5.10), this implies that each $u _ { j }$ equals 0. This implies (using 1.44) that $E ( \lambda _ { 1 } , T ) + \cdot \cdot \cdot + E ( \lambda _ { m } , T )$ is a direct sum, as desired.
+其中每个 $u _ { j }$ 都属于 $E ( \lambda , T )$。由于对应于不同特征值的特征向量线性无关（见 5.10），这意味着每个 $u _ { j }$ 都等于 0。由此（利用 1.44）可知 $E ( \lambda _ { 1 } , T ) + \cdot \cdot \cdot + E ( \lambda _ { m } , T )$ 是直和，正如所愿。
 
-Now
+现在
 
 $$
 \begin{array}{c} \dim E (\lambda_ {1}, T) + \dots + \dim E (\lambda_ {m}, T) = \dim \bigl (E (\lambda_ {1}, T) \oplus \dots \oplus E (\lambda_ {m}, T) \bigr) \\ \leq \dim V, \end{array}
 $$
 
-where the equality above follows from Exercise 16 in Section 2.C.
+其中上面的等式由 2.C 节的习题 16 得出。
 
-## 5.39 Definition diagonalizable
+## 5.39 定义 可对角化的
 
-An operator $T ~ \in ~ { \mathcal { L } } ( V )$ is called diagonalizable if the operator has a diagonal matrix with respect to some basis of V.
+若算子 $T ~ \in ~ { \mathcal { L } } ( V )$ 关于 V 的某个基具有对角矩阵，则称该算子是可对角化的。
 
-5.40 Example Define $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$ by
+5.40 例 定义 $T \in \mathcal { L } ( { \mathbf { R } } ^ { 2 } )$ 为
 
 $$
 T (x, y) = (4 1 x + 7 y, - 2 0 x + 7 4 y).
 $$
 
-The matrix of T with respect to the standard basis of ${ \bf R } ^ { 2 }$ is
+T 关于 ${ \bf R } ^ { 2 }$ 的标准基的矩阵是
 
 $$
 \left( \begin{array}{c c} 4 1 & 7 \\ - 2 0 & 7 4 \end{array} \right),
 $$
 
-which is not a diagonal matrix. However, T is diagonalizable, because the matrix of T with respect to the basis $( 1 , 4 ) , ( 7 , 5 )$ is
+它不是对角矩阵。然而，T 是可对角化的，因为 T 关于基 $( 1 , 4 ) , ( 7 , 5 )$ 的矩阵是
 
 $$
 \left( \begin{array}{c c} 6 9 & 0 \\ 0 & 4 6 \end{array} \right),
 $$
 
-as you should verify.
+这一点你应该验证。
 
-## 5.41 Conditions equivalent to diagonalizability
+## 5.41 可对角化的等价条件
 
-Suppose $V$ is finite-dimensional and $T \in { \mathcal { L } } ( V )$ . Let $\lambda _ { 1 } , \ldots , \lambda _ { m }$ denote the distinct eigenvalues of T. Then the following are equivalent:
+假设 $V$ 是有限维的且 $T \in { \mathcal { L } } ( V )$。令 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 表示 T 的互不相同的特征值。则以下条件等价：
 
-(a) T is diagonalizable;
+(a) T 是可对角化的；
 
-(b) V has a basis consisting of eigenvectors of $T$ ;
+(b) V 有一个由 $T$ 的特征向量组成的基；
 
-(c) there exist 1-dimensional subspaces $U _ { 1 } , \dots , U _ { n }$ of $V ,$ each invariant under $T ,$ such that
+(c) 存在 $V ,$ 的 1 维子空间 $U _ { 1 } , \dots , U _ { n }$，每个都在 $T ,$ 下不变，使得
 
 $$
 V = U _ {1} \oplus \dots \oplus U _ {n};
 $$
 
-(d) $V = E ( \lambda _ { 1 } , T ) \oplus \cdots \oplus E ( \lambda _ { m } , T )$ ;
+(d) $V = E ( \lambda _ { 1 } , T ) \oplus \cdots \oplus E ( \lambda _ { m } , T )$ ；
 
 (e) dim $V = \dim E ( \lambda _ { 1 } , T ) + \cdots + \dim E ( \lambda _ { m } , T )$
 
-Proof An operator $T \in { \mathcal { L } } ( V )$ has a diagonal matrix
+证明 算子 $T \in { \mathcal { L } } ( V )$ 关于 V 的某个基 $\nu _ { 1 } , \ldots , \nu _ { n }$ 有对角矩阵
 
 $$
 \left( \begin{array}{c c c} \lambda_ {1} & & 0 \\ & \ddots & \\ 0 & & \lambda_ {n} \end{array} \right)
 $$
 
-with respect to a basis $\nu _ { 1 } , \ldots , \nu _ { n }$ of V if and only if $T \nu _ { j } = \lambda _ { j } \nu _ { j }$ for each $j$ . Thus (a) and (b) are equivalent.
+当且仅当对每个 $j$ 都有 $T \nu _ { j } = \lambda _ { j } \nu _ { j }$。因此 (a) 与 (b) 等价。
 
-Suppose (b) holds; thus V has a basis $\nu _ { 1 } , \ldots , \nu _ { n }$ consisting of eigenvectors of T. For each $j$ , let $U _ { j } = \operatorname { s p a n } ( \nu _ { j } )$ . Obviously each $U _ { j }$ is a 1-dimensional subspace of V that is invariant under $T .$ . Because $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V ,$ each vector in V can be written uniquely as a linear combination of $\nu _ { 1 } , \ldots , \nu _ { n }$ In other words, each vector in V can be written uniquely as a sum $u _ { 1 } + \cdots + u _ { n }$ where each $u _ { j }$ is in $U _ { j }$ . Thus $V = U _ { 1 } \oplus \cdots \oplus U _ { n }$ . Hence (b) implies (c).
+假设 (b) 成立；于是 V 有一个由 T 的特征向量组成的基 $\nu _ { 1 } , \ldots , \nu _ { n }$。对每个 $j$，令 $U _ { j } = \operatorname { s p a n } ( \nu _ { j } )$。显然每个 $U _ { j }$ 都是 V 的 1 维子空间，且在 $T .$ 下不变。因为 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V ,$ 的基，所以 V 中的每个向量都可以唯一地写成 $\nu _ { 1 } , \ldots , \nu _ { n }$ 的线性组合。换言之，V 中的每个向量都可以唯一地写成和 $u _ { 1 } + \cdots + u _ { n }$，其中每个 $u _ { j }$ 都在 $U _ { j }$ 中。因此 $V = U _ { 1 } \oplus \cdots \oplus U _ { n }$。故 (b) 蕴含 (c)。
 
-Suppose now that (c) holds; thus there are 1-dimensional subspaces $U _ { 1 } , \dots , U _ { n }$ of $V ,$ each invariant under T, such that $V = U _ { 1 } \oplus \cdots \oplus U _ { n }$ For each $j$ , let $\nu _ { j }$ be a nonzero vector in $U _ { j }$ . Then each $\nu _ { j }$ is an eigenvector of $T .$ Because each vector in $V$ can be written uniquely as a sum $u _ { 1 } + \cdots + u _ { n }$ where each $u _ { j }$ is in $U _ { j }$ (so each $u _ { j }$ is a scalar multiple of $\nu _ { j } )$ , we see that $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V. Thus (c) implies (b).
+现在假设 (c) 成立；于是存在 $V ,$ 的 1 维子空间 $U _ { 1 } , \dots , U _ { n }$，它们在 T 下各自不变，使得 $V = U _ { 1 } \oplus \cdots \oplus U _ { n }$ 对每个 $j$，令 $\nu _ { j }$ 为 $U _ { j }$ 中的非零向量。那么每个 $\nu _ { j }$ 都是 $T .$ 的特征向量。因为 $V$ 中的每个向量都可以唯一地写成和 $u _ { 1 } + \cdots + u _ { n }$，其中每个 $u _ { j }$ 属于 $U _ { j }$（因此每个 $u _ { j }$ 都是 $\nu _ { j } )$ 的标量倍），我们看到 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的一个基。因此 (c) 蕴含 (b)。
 
-At this stage of the proof we know that (a), (b), and (c) are all equivalent. We will finish the proof by showing that (b) implies (d), that (d) implies (e), and that (e) implies (b).
+在证明的这一阶段，我们知道 (a)、(b) 和 (c) 全都等价。我们将通过证明 (b) 蕴含 (d)、(d) 蕴含 (e) 以及 (e) 蕴含 (b) 来完成证明。
 
-Suppose (b) holds; thus V has a basis consisting of eigenvectors of T. Hence every vector in V is a linear combination of eigenvectors of T, which implies that
+假设 (b) 成立；于是 V 有一个由 T 的特征向量组成的基。因此 V 中的每个向量都是 T 的特征向量的线性组合，这意味着
 
 $$
 V = E \left(\lambda_ {1}, T\right) + \dots + E \left(\lambda_ {m}, T\right).
 $$
 
-Now 5.38 shows that (d) holds.
+现在 5.38 表明 (d) 成立。
 
-That (d) implies (e) follows immediately from Exercise 16 in Section 2.C. Finally, suppose (e) holds; thus
+(d) 蕴含 (e) 可由 2.C 节中的习题 16 立即推出。最后，假设 (e) 成立；于是
 
 ## 5.42
 
@@ -1006,138 +1004,138 @@ $$
 \dim V = \dim E (\lambda_ {1}, T) + \dots + \dim E (\lambda_ {m}, T).
 $$
 
-Choose a basis of each $E ( \lambda _ { j } , T )$ ; put all these bases together to form a list $\nu _ { 1 } , \ldots , \nu _ { n }$ of eigenvectors of T, where n dim V (by 5.42). To show that this list is linearly independent, suppose
+选取每个 $E ( \lambda _ { j } , T )$ 的一个基；将所有这些基放在一起，构成 T 的特征向量的一个列表 $\nu _ { 1 } , \ldots , \nu _ { n }$，其中 n = dim V（由 5.42）。为证明这个列表线性无关，假设
 
 $$
 a _ {1} v _ {1} + \dots + a _ {n} v _ {n} = 0,
 $$
 
-where $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$ . For each $j = 1 , \dots , m$ , let $u _ { j }$ denote the sum of all the terms $a _ { k } \nu _ { k }$ such that $\nu _ { k } \in E ( \lambda _ { j } , T )$ . Thus each $u _ { j }$ is in $E ( \lambda _ { j } , T )$ , and
+其中 $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$。对每个 $j = 1 , \dots , m$，令 $u _ { j }$ 表示所有满足 $\nu _ { k } \in E ( \lambda _ { j } , T )$ 的项 $a _ { k } \nu _ { k }$ 之和。因此每个 $u _ { j }$ 都属于 $E ( \lambda _ { j } , T )$，并且
 
 $$
 u _ {1} + \dots + u _ {m} = 0.
 $$
 
-Because eigenvectors corresponding to distinct eigenvalues are linearly independent (see 5.10), this implies that each $u _ { j }$ equals 0. Because each $u _ { j }$ is a sum of terms $a _ { k } \nu _ { k }$ , where the $\nu _ { k } { } ^ { \prime } { \mathfrak { s } }$ s were chosen to be a basis of $E ( \lambda _ { j } , T )$ , this implies that all the $\boldsymbol { a } _ { k } \boldsymbol { ^ { \mathbf { \acute { s } } } }$ equal 0. Thus $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent and hence is a basis of V (by 2.39). Thus (e) implies (b), completing the proof.
+由于对应于不同特征值的特征向量线性无关（见 5.10），这意味着每个 $u _ { j }$ 都等于 0。由于每个 $u _ { j }$ 都是项 $a _ { k } \nu _ { k }$ 之和，其中 $\nu _ { k } { } ^ { \prime } { \mathfrak { s } }$ 被选为 $E ( \lambda _ { j } , T )$ 的一组基，这意味着所有 $\boldsymbol { a } _ { k } \boldsymbol { ^ { \mathbf { \acute { s } } } }$ 都等于 0。因此 $\nu _ { 1 } , \ldots , \nu _ { n }$ 线性无关，从而由 2.39 知它是 V 的一组基。于是 (e) 蕴含 (b)，证明完成。
 
-Unfortunately not every operator is diagonalizable. This sad state of affairs can arise even on complex vector spaces, as shown by the next example.
+遗憾的是，并非每个算子都是可对角化的。如下一个例子所示，即使在复向量空间上，这种令人遗憾的情形也可能出现。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-5.43 Example Show that the operator $T \in \mathcal{L}(\mathbf{C}^2)$ defined by $T(w, z) = (z, 0)$ is not diagonalizable. Solution As you should verify, 0 is the only eigenvalue of $T$ and furthermore $E(0, T) = \{(w, 0) \in \mathbf{C}^2 : w \in \mathbf{C}\}$. Thus conditions (b), (c), (d), and (e) of 5.41 are easily seen to fail (of course, because these conditions are equivalent, it is only necessary to check that one of them fails). Thus condition (a) of 5.41 also fails, and hence $T$ is not diagonalizable.
+5.43 例 证明由 $T(w, z) = (z, 0)$ 定义的算子 $T \in \mathcal{L}(\mathbf{C}^2)$ 不是可对角化的。解 正如你应当验证的，0 是 $T$ 的唯一特征值，并且还有 $E(0, T) = \{(w, 0) \in \mathbf{C}^2 : w \in \mathbf{C}\}$。因此容易看出 5.41 的条件 (b)、(c)、(d) 和 (e) 都不成立（当然，由于这些条件等价，只需检查其中一个不成立即可）。于是 5.41 的条件 (a) 也不成立，从而 $T$ 不是可对角化的。
 </div>
 
-The next result shows that if an operator has as many distinct eigenvalues as the dimension of its domain, then the operator is diagonalizable.
+下一个结果表明，如果一个算子具有与其定义域维数同样多的不同特征值，那么该算子是可对角化的。
 
-## 5.44 Enough eigenvalues implies diagonalizability
+## 5.44 足够多的特征值蕴含可对角化
 
-If $T \in { \mathcal { L } } ( V )$ has dim V distinct eigenvalues, then T is diagonalizable.
+如果 $T \in { \mathcal { L } } ( V )$ 有 dim V 个不同的特征值，那么 T 是可对角化的。
 
-Proof Suppose $T \in { \mathcal { L } } ( V )$ has dim V distinct eigenvalues $\lambda _ { 1 } , \dots , \lambda _ { \dim V }$ For each $j$ , let $\nu _ { j } \in V$ be an eigenvector corresponding to the eigenvalue $\lambda _ { j }$ Because eigenvectors corresponding to distinct eigenvalues are linearly independent (see $5 . 1 0 ) , \nu _ { 1 } , \dots , \nu _ { \dim V }$ is linearly independent. A linearly independent list of dim V vectors in V is a basis of $V$ (see 2.39); thus $\nu _ { 1 } , \dots , \nu _ { \dim V }$ is a basis of V. With respect to this basis consisting of eigenvectors, $T$ has a diagonal matrix. ■
+证明 假设 $T \in { \mathcal { L } } ( V )$ 有 dim V 个不同的特征值 $\lambda _ { 1 } , \dots , \lambda _ { \dim V }$ 对每个 $j$，令 $\nu _ { j } \in V$ 为对应于特征值 $\lambda _ { j }$ 的特征向量。由于对应于不同特征值的特征向量线性无关（见 $5 . 1 0 ) , \nu _ { 1 } , \dots , \nu _ { \dim V }$ 线性无关。V 中 dim V 个线性无关向量构成的列表是 $V$ 的一组基（见 2.39）；因此 $\nu _ { 1 } , \dots , \nu _ { \dim V }$ 是 V 的一组基。关于这组由特征向量构成的基，$T$ 具有对角矩阵。■
 
-5.45 Example Define $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ by $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ Find a basis of $\mathbf { F } ^ { 3 }$ with respect to which T has a diagonal matrix.
+5.45 例 定义 $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 为 $T ( x , y , z ) = ( 2 x + y , 5 y + 3 z , 8 z )$ 求 $\mathbf { F } ^ { 3 }$ 的一组基，使得 T 关于这组基具有对角矩阵。
 
-Solution With respect to the standard basis, the matrix of T is
+解 关于标准基，T 的矩阵为
 
 $$
 \left( \begin{array}{c c c} 2 & 1 & 0 \\ 0 & 5 & 3 \\ 0 & 0 & 8 \end{array} \right).
 $$
 
-The matrix above is upper triangular. Thus by 5.32, the eigenvalues of T are 2, 5, and 8. Because T is an operator on a vector space with dimension 3 and T has three distinct eigenvalues, 5.44 assures us that there exists a basis of $\mathbf { F } ^ { 3 }$ with respect to which T has a diagonal matrix.
+上面的矩阵是上三角的。因此由 5.32，T 的特征值为 2、5 和 8。因为 T 是维数为 3 的向量空间上的算子，且 T 有三个不同的特征值，5.44 保证存在 $\mathbf { F } ^ { 3 }$ 的一组基，使得 T 关于这组基具有对角矩阵。
 
-To find this basis, we only have to find an eigenvector for each eigenvalue. In other words, we have to find a nonzero solution to the equation
+为求出这组基，我们只需为每个特征值求出一个特征向量。换句话说，我们需要求出方程
 
 $$
 T (x, y, z) = \lambda (x, y, z)
 $$
 
-for $\lambda = 2$ , then for $\lambda = 5$ , and then for $\lambda = 8$ . These simple equations are easy to solve: for $\lambda = 2$ we have the eigenvector $( 1 , 0 , 0 )$ ; for $\lambda = 5$ we have the eigenvector .1; 3; 0/; for $\lambda = 8$ we have the eigenvector .1; 6; 6/.
+对于 $\lambda = 2$，然后对于 $\lambda = 5$，再对于 $\lambda = 8$。这些简单的方程很容易求解：对于 $\lambda = 2$，我们有特征向量 $( 1 , 0 , 0 )$；对于 $\lambda = 5$，我们有特征向量 .1; 3; 0/；对于 $\lambda = 8$，我们有特征向量 .1; 6; 6/。
 
-Thus $( 1 , 0 , 0 ) , ( 1 , 3 , 0 ) , ( 1 , 6 , 6 )$ is a basis of $\mathbf { F } ^ { 3 }$ , and with respect to this basis the matrix of $T$ is
+因此 $( 1 , 0 , 0 ) , ( 1 , 3 , 0 ) , ( 1 , 6 , 6 )$ 是 $\mathbf { F } ^ { 3 }$ 的一个基，并且关于这个基，$T$ 的矩阵是
 
 $$
 \left( \begin{array}{c c c} 2 & 0 & 0 \\ 0 & 5 & 0 \\ 0 & 0 & 8 \end{array} \right).
 $$
 
-The converse of 5.44 is not true. For example, the operator T defined on the three-dimensional space $\mathbf { F } ^ { 3 }$ by
+5.44 的逆命题不成立。例如，定义在三维空间 $\mathbf { F } ^ { 3 }$ 上的算子 T 由
 
 $$
 T (z _ {1}, z _ {2}, z _ {3}) = (4 z _ {1}, 4 z _ {2}, 5 z _ {3})
 $$
 
-has only two eigenvalues (4 and 5), but this operator has a diagonal matrix with respect to the standard basis.
+给出，它只有两个特征值（4 和 5），但该算子关于标准基具有对角矩阵。
 
-In later chapters we will find additional conditions that imply that certain operators are diagonalizable.
+在后面的章节中，我们将找到一些附加条件，它们蕴含某些算子是 可对角化的。
 
-## EXERCISES 5.C
+## 习题 5.C
 
-1 Suppose $T \in { \mathcal { L } } ( V )$ is diagonalizable. Prove that $V = { \mathrm { n u l l } } T \oplus$ range T.
+1 假设 $T \in { \mathcal { L } } ( V )$ 是可对角化的。证明 $V = { \mathrm { n u l l } } T \oplus$ 值域 T。
 
-2 Prove the converse of the statement in the exercise above or give a counterexample to the converse.
+2 证明上述习题中命题的逆命题，或者给出逆命题的反例。
 
-3 Suppose V is finite-dimensional and $T \in { \mathcal { L } } ( V )$ . Prove that the following are equivalent:
+3 假设 V 是有限维的且 $T \in { \mathcal { L } } ( V )$。证明下列命题等价：
 
-(a) V <sub>D</sub> null T ˚ range T.
+(a) V = 零空间 T ⊕ 值域 T。
 
-(b) V <sub>D</sub> null T C range T.
+(b) V = 零空间 T C 值域 T。
 
-(c) null T \ range T f0g.
+(c) 零空间 T \ 值域 T f0g。
 
-4 Give an example to show that the exercise above is false without the hypothesis that V is finite-dimensional.
+4 给出一个例子，说明上述习题在去掉 V 是有限维的这一假设后不成立。
 
-5 Suppose V is a finite-dimensional complex vector space and $T \in { \mathcal { L } } ( V )$ Prove that T is diagonalizable if and only if
+5 假设 V 是有限维复向量空间且 $T \in { \mathcal { L } } ( V )$。证明 T 是可对角化的当且仅当
 
 $$
 V = \operatorname{null} (T - \lambda I) \oplus \operatorname{range} (T - \lambda I)
 $$
 
-for every $\lambda \in \mathbf { C }$
+对每个 $\lambda \in \mathbf { C }$
 
-6 Suppose V is finite-dimensional, $T \in { \mathcal { L } } ( V )$ has dim V distinct eigenvalues, and $S \in { \mathcal { L } } ( V )$ has the same eigenvectors as $T$ (not necessarily with the same eigenvalues). Prove that $S T = T S$
+6 设 V 是有限维的，$T \in { \mathcal { L } } ( V )$ 有 dim V 个互不相同的特征值，且 $S \in { \mathcal { L } } ( V )$ 与 $T$ 有相同的特征向量（不一定有相同的特征值）。证明 $S T = T S$
 
-7 Suppose $T \in { \mathcal { L } } ( V )$ has a diagonal matrix A with respect to some basis of V and that $\lambda \in \mathbf { F }$ . Prove that - appears on the diagonal of A precisely dim $E ( \lambda , T )$ times.
+7 设 $T \in { \mathcal { L } } ( V )$ 关于 V 的某个基有对角矩阵 A，且 $\lambda \in \mathbf { F }$。证明 - 在 A 的对角线上恰好出现 dim $E ( \lambda , T )$ 次。
 
-8 Suppose $T \in \mathcal { L } ( \mathbf { F } ^ { 5 } )$ and dim $E ( 8 , T ) = 4$ . Prove that $T - 2 I$ or $T - 6 I$ is invertible.
-9 Suppose $T \in { \mathcal { L } } ( V )$ is invertible. Prove that $E ( \lambda , T ) = E ( \frac { 1 } { \lambda } , T ^ { - 1 } )$ for every $\lambda \in \mathbf { F }$ with $\lambda \neq 0$
+8 设 $T \in \mathcal { L } ( \mathbf { F } ^ { 5 } )$ 且 dim $E ( 8 , T ) = 4$。证明 $T - 2 I$ 或 $T - 6 I$ 是可逆的。
+9 设 $T \in { \mathcal { L } } ( V )$ 是可逆的。证明对每个满足 $\lambda \neq 0$ 的 $\lambda \in \mathbf { F }$，都有 $E ( \lambda , T ) = E ( \frac { 1 } { \lambda } , T ^ { - 1 } )$
 
-10 Suppose that V is finite-dimensional and $T \in { \mathcal { L } } ( V )$ . Let $\lambda _ { 1 } , \ldots , \lambda _ { m }$ denote the distinct nonzero eigenvalues of T. Prove that
+10 设 V 是有限维的，且 $T \in { \mathcal { L } } ( V )$。令 $\lambda _ { 1 } , \ldots , \lambda _ { m }$ 表示 T 的互不相同的非零特征值。证明
 
 $$
 \dim E (\lambda_ {1}, T) + \dots + \dim E (\lambda_ {m}, T) \leq \dim \text { range } T.
 $$
 
-11 Verify the assertion in Example 5.40.
+11 验证例 5.40 中的断言。
 
-12 Suppose R; $T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ each have 2, 6, 7 as eigenvalues. Prove that there exists an invertible operator $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ such that $R = S ^ { - 1 } T S$
+12 设 R、$T \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 都以 2、6、7 为特征值。证明存在可逆算子 $S \in \mathcal { L } ( \mathbf { F } ^ { 3 } )$ 使得 $R = S ^ { - 1 } T S$
 
-13 Find R; $T \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ such that R and T each have 2, 6, 7 as eigenvalues, R and T have no other eigenvalues, and there does not exist an invertible operator $S \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ such that $R = S ^ { - 1 } T S$
+13 求 R、$T \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$，使得 R 和 T 都以 2、6、7 为特征值，R 和 T 没有其他特征值，且不存在可逆算子 $S \in \mathcal { L } ( \mathbf { F } ^ { 4 } )$ 使得 $R = S ^ { - 1 } T S$
 
-14 Find $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ such that 6 and 7 are eigenvalues of T and such that T does not have a diagonal matrix with respect to any basis of ${ \bf C } ^ { 3 }$
+14 求 $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$，使得 6 和 7 是 T 的特征值，并且 T 关于 ${ \bf C } ^ { 3 }$ 的任何基都没有对角矩阵
 
-15 Suppose $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ is such that 6 and 7 are eigenvalues of T. Furthermore, suppose T does not have a diagonal matrix with respect to any basis of ${ \bf C } ^ { 3 }$ . Prove that there exists $( x , y , z ) \in \mathbf { F } ^ { 3 }$ such that $T ( x , y , z ) = ( 1 7 + 8 x , { \sqrt { 5 } } + 8 y , 2 \pi + 8 z )$
+15 假设 $T \in \mathcal { L } ( \mathbf { C } ^ { 3 } )$ 使得 6 和 7 是 T 的特征值。此外，假设 T 关于 ${ \bf C } ^ { 3 }$ 的任何基都没有对角矩阵。证明存在 $( x , y , z ) \in \mathbf { F } ^ { 3 }$ 使得 $T ( x , y , z ) = ( 1 7 + 8 x , { \sqrt { 5 } } + 8 y , 2 \pi + 8 z )$
 
-16 The Fibonacci sequence $F _ { 1 } , F _ { 2 } , \ldots$ is defined by
+16 斐波那契数列 $F _ { 1 } , F _ { 2 } , \ldots$ 定义为
 
 $$
 F _ {1} = 1, F _ {2} = 1, \quad \text { and } \quad F _ {n} = F _ {n - 2} + F _ {n - 1} \text {   for   } n \geq 3.
 $$
 
-Define $T \in \mathcal { L } ( \mathbf { R } ^ { 2 } )$ by $T ( x , y ) = ( y , x + y )$
+定义 $T \in \mathcal { L } ( \mathbf { R } ^ { 2 } )$ 为 $T ( x , y ) = ( y , x + y )$
 
-(a) Show that $T ^ { n } ( 0 , 1 ) = \left( F _ { n } , F _ { n + 1 } \right)$ for each positive integer n.
+(a) 证明对每个正整数 n，$T ^ { n } ( 0 , 1 ) = \left( F _ { n } , F _ { n + 1 } \right)$。
 
-(b) Find the eigenvalues of T.
+(b) 求 T 的特征值。
 
-(c) Find a basis of ${ \bf R } ^ { 2 }$ consisting of eigenvectors of T.
+(c) 求 ${ \bf R } ^ { 2 }$ 的一个由 T 的特征向量组成的基。
 
-(d) Use the solution to part (c) to compute $T ^ { n } ( 0 , 1 )$ . Conclude that
+(d) 利用 (c) 的解计算 $T ^ { n } ( 0 , 1 )$。由此得出
 
 $$
 F _ {n} = \frac {1}{\sqrt {5}} \left[ \left(\frac {1 + \sqrt {5}}{2}\right) ^ {n} - \left(\frac {1 - \sqrt {5}}{2}\right) ^ {n} \right]
 $$
 
-for each positive integer n.
+对每个正整数 n 成立。
 
-(e) Use part (d) to conclude that for each positive integer n, the Fibonacci number $F _ { n }$ is the integer that is closest to
+(e) 利用 (d) 得出：对每个正整数 n，斐波那契数 $F _ { n }$ 是最接近
 
 $$
 \frac {1}{\sqrt {5}} \left(\frac {1 + \sqrt {5}}{2}\right) ^ {n}.
@@ -1145,7 +1143,7 @@ $$
 
 ![](/images/b6f397c341d681cfe0fe282e518e3978bfc984e6f677b5b1268b2561ce0e3d56.jpg)
 
-CHAPTER
+第
 
 ![](/images/d9b82c464828b7ff3d422d45a0c6f52715c7ec8bb9f54278a161e76766f147d5.jpg)  
-Woman teaching geometry,from a fourteenth-century edition ofEuclid’s geometry book.
+一位妇女在讲授几何学，出自十四世纪欧几里得几何书的一个版本。

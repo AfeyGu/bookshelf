@@ -1,343 +1,343 @@
-## Inner Product Spaces
+# 第 6 章 内积空间
 
-In making the definition of a vector space, we generalized the linear structure (addition and scalar multiplication) of R<sup>2</sup> and R<sup>3</sup>. We ignored other important features, such as the notions of length and angle. These ideas are embedded in the concept we now investigate, inner products.
+在定义向量空间时，我们推广了 R<sup>2</sup> 和 R<sup>3</sup> 的线性结构（加法与标量乘法）。我们忽略了其他一些重要特征，例如长度和角度的概念。这些思想蕴含在我们现在要研究的概念——内积——之中。
 
-Our standing assumptions are as follows:
+我们的基本假设如下：
 
-6.1 Notation F, V
+6.1 记号 F, V
 
-F denotes R or C.
+F 表示 R 或 C。
 
-\- V denotes a vector space over F.
+- V 表示 F 上的向量空间。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-Cauchy–Schwarz Inequality
+柯西-施瓦茨不等式
 
-Gram–Schmidt Procedure
+格拉姆-施密特过程
 
-linear functionals on inner product spaces
+内积空间上的线性泛函
 
-calculating minimum distance to a subspace
+计算到子空间的最小距离
 
-## 6.A Inner Products and Norms
+## 6.A 内积与范数
 
-## Inner Products
+## 内积
 
 ![](/images/9dcdf24c2544bba741009f17364e5d933122943bb016a070b460e8fa49d81e84.jpg)  
-The length ofthis vector x is ${ \sqrt { { x _ { 1 } } ^ { 2 } + { x _ { 2 } } ^ { 2 } } } .$
+这个向量 x 的长度是 ${ \sqrt { { x _ { 1 } } ^ { 2 } + { x _ { 2 } } ^ { 2 } } } .$
 
-To motivate the concept of inner product, think of vectors in ${ \bf R } ^ { 2 }$ and ${ \mathbf { R } } ^ { 3 }$ as arrows with initial point at the origin. The length of a vector x in ${ \bf R } ^ { 2 }$ or $\mathbf { R } ^ { 3 }$ is called the norm of x, denoted $\| x \|$ Thus for $x = ( x _ { 1 } , x _ { 2 } ) \in \mathbf { R } ^ { 2 }$ , we have $\| x \| = { \sqrt { { x _ { 1 } } ^ { 2 } + { x _ { 2 } } ^ { 2 } } }$
+为了引出内积的概念，把 ${ \bf R } ^ { 2 }$ 和 ${ \mathbf { R } } ^ { 3 }$ 中的向量想象成起点在原点的箭头。${ \bf R } ^ { 2 }$ 或 $\mathbf { R } ^ { 3 }$ 中向量 x 的长度称为 x 的范数，记作 $\| x \|$。因此对于 $x = ( x _ { 1 } , x _ { 2 } ) \in \mathbf { R } ^ { 2 }$，我们有 $\| x \| = { \sqrt { { x _ { 1 } } ^ { 2 } + { x _ { 2 } } ^ { 2 } } }$
 
-p<sub>Similarly, if</sub> $x = ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { R } ^ { 3 }$ then $\| x \| = { \sqrt { x _ { 1 } { } ^ { 2 } + x _ { 2 } { } ^ { 2 } + x _ { 3 } { } ^ { 2 } } } .$
+类似地，如果 $x = ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { R } ^ { 3 }$，那么 $\| x \| = { \sqrt { x _ { 1 } { } ^ { 2 } + x _ { 2 } { } ^ { 2 } + x _ { 3 } { } ^ { 2 } } } .$
 
-p<sub>Even though we cannot draw pictures in higher dimensions, the gener-</sub> alization to $\mathbf { R } ^ { n }$ is obvious: we define the norm of $x = ( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { R } ^ { n }$ by
+尽管我们无法在更高维中作图，但推广到 $\mathbf { R } ^ { n }$ 是显然的：我们定义 $x = ( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { R } ^ { n }$ 的范数为
 
 $$
 \| x \| = \sqrt {x _ {1} ^ {2} + \cdots + x _ {n} ^ {2}}.
 $$
 
-The norm is not linear on $\mathbf { R } ^ { n }$ . To inject linearity into the discussion, we introduce the dot product.
+范数在 $\mathbf { R } ^ { n }$ 上不是线性的。为了在讨论中引入线性，我们引入点积。
 
-## 6.2 Definition dot product
+## 6.2 定义 点积
 
-For $x , y \in \mathbf { R } ^ { n }$ , the dot product of x and y, denoted $x \cdot y$ , is defined by
+对于 $x , y \in \mathbf { R } ^ { n }$ ，x 与 y 的点积记作 $x \cdot y$ ，定义为
 
 $$
 x \cdot y = x _ {1} y _ {1} + \dots + x _ {n} y _ {n},
 $$
 
-where $x = ( x _ { 1 } , \ldots , x _ { n } ) { \mathrm { a n d ~ } } y = ( y _ { 1 } , \ldots , y _ { n } )$ .
+其中 $x = ( x _ { 1 } , \ldots , x _ { n } ) { \mathrm { a n d ~ } } y = ( y _ { 1 } , \ldots , y _ { n } )$ 。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-If we think of vectors as points instead of arrows, then  $\|x\|$  should be interpreted as the distance from the origin to the point x.
+如果把向量看作点而不是箭头，那么 $\|x\|$ 应解释为从原点到点 x 的距离。
 </div>
 
-Note that the dot product of two vectors in $\mathbf { R } ^ { n }$ is a number, not a vector. Obviously $x \cdot x = \| x \| ^ { 2 }$ for all $x \in \mathbf { R } ^ { n }$ The dot product on $\mathbf { R } ^ { n }$ has the following properties:
+注意，$\mathbf { R } ^ { n }$ 中两个向量的点积是一个数，而不是向量。显然，对所有 $x \in \mathbf { R } ^ { n }$ 都有 $x \cdot x = \| x \| ^ { 2 }$ 。$\mathbf { R } ^ { n }$ 上的点积具有以下性质：
 
-$x \cdot x \geq 0$ for all $x \in \mathbf { R } ^ { n }$
+对所有 $x \in \mathbf { R } ^ { n }$ ，$x \cdot x \geq 0$
 
-$x \cdot x = 0$ if and only if $x = 0$ ;
+$x \cdot x = 0$ 当且仅当 $x = 0$ ；
 
-\- for $y \in \mathbf { R } ^ { n }$ fixed, the map from $\mathbf { R } ^ { n }$ to R that sends $x \in \mathbf { R } ^ { n }$ to $x \cdot y$ is linear;
+- 对固定的 $y \in \mathbf { R } ^ { n }$ ，从 $\mathbf { R } ^ { n }$ 到 R 的映射将 $x \in \mathbf { R } ^ { n }$ 映为 $x \cdot y$ ，该映射是线性的；
 
-$x \cdot y = y \cdot x$ for all $x , y \in \mathbf { R } ^ { n }$
+对所有 $x , y \in \mathbf { R } ^ { n }$ ，$x \cdot y = y \cdot x$
 
-An inner product is a generalization of the dot product. At this point you may be tempted to guess that an inner product is defined by abstracting the properties of the dot product discussed in the last paragraph. For real vector spaces, that guess is correct. However, so that we can make a definition that will be useful for both real and complex vector spaces, we need to examine the complex case before making the definition.
+内积是点积的推广。此时你可能会猜测，内积是通过抽象上一段所讨论的点积性质来定义的。对于实向量空间，这个猜测是正确的。然而，为了使所下的定义对实向量空间和复向量空间都有用，我们需要在给出定义之前先考察复情形。
 
-Recall that if $\lambda = a + b i$ , where $a , b \in \mathbf { R }$ , then
+回忆一下，如果 $\lambda = a + b i$ ，其中 $a , b \in \mathbf { R }$ ，那么
 
-\- the absolute value of -, denoted $| \lambda |$ , is defined by $| \lambda | = \sqrt { a ^ { 2 } + b ^ { 2 } }$ ;
+- - 的绝对值，记作 $| \lambda |$ ，定义为 $| \lambda | = \sqrt { a ^ { 2 } + b ^ { 2 } }$ ；
 
-\- the complex conjugate of -, denoted $\bar { \lambda }$ , is defined by $\bar { \lambda } = a - b i$
+- - 的复共轭，记作 $\bar { \lambda }$ ，定义为 $\bar { \lambda } = a - b i$
 
 $| \lambda | ^ { 2 } = \lambda \bar { \lambda }$
 
-See Chapter 4 for the definitions and the basic properties of the absolute value and complex conjugate.
+关于绝对值与复共轭的定义及基本性质，见第 4 章。
 
-For $z = ( z _ { 1 } , \dots , z _ { n } ) \in \mathbf { C } ^ { n }$ , we define the norm of z by
+对于 $z = ( z _ { 1 } , \dots , z _ { n } ) \in \mathbf { C } ^ { n }$ ，我们定义 z 的范数为
 
 $$
 \| z \| = \sqrt {| z _ {1} | ^ {2} + \cdots + | z _ {n} | ^ {2}}.
 $$
 
-The absolute values are needed because we want $\| z \|$ to be a nonnegative number. Note that
+之所以需要取绝对值，是因为我们希望 $\| z \|$ 是一个非负数。注意
 
 $$
 \left\| z \right\| ^ {2} = z _ {1} \overline {{z _ {1}}} + \dots + z _ {n} \overline {{z _ {n}}}.
 $$
 
-We want to think of $\| z \| ^ { 2 }$ as the inner product of z with itself, as we did in $\mathbf { R } ^ { n }$ . The equation above thus suggests that the inner product of $w = ( w _ { 1 } , \dots , w _ { n } ) \in \mathbf { C } ^ { n }$ with z should equal
+我们希望把 $\| z \| ^ { 2 }$ 看作 z 与自身的内积，正如我们在 $\mathbf { R } ^ { n }$ 中所做的那样。因此，上面的等式表明 $w = ( w _ { 1 } , \dots , w _ { n } ) \in \mathbf { C } ^ { n }$ 与 z 的内积应当等于
 
 $$
 w _ {1} \overline {{z _ {1}}} + \dots + w _ {n} \overline {{z _ {n}}}.
 $$
 
-If the roles of the w and z were interchanged, the expression above would be replaced with its complex conjugate. In other words, we should expect that the inner product of w with z equals the complex conjugate of the inner product of z with w. With that motivation, we are now ready to define an inner product on V, which may be a real or a complex vector space.
+如果交换 w 与 z 的角色，上面的表达式就会被替换为它的复共轭。换言之，我们应当期望 w 与 z 的内积等于 z 与 w 的内积的复共轭。有了这一动机，我们现在就可以在 V 上定义内积了，其中 V 可以是实向量空间，也可以是复向量空间。
 
-Two comments about the notation used in the next definition:
+关于下一个定义中所用记号的两点说明：
 
-\- If - is a complex number, then the notation $\lambda \geq 0$ means that - is real and nonnegative.
+- 如果 - 是复数，那么记号 $\lambda \geq 0$ 表示 - 是实数且非负。
 
-\- We use the common notation $\langle u , \nu \rangle$ , with angle brackets denoting an inner product. Some people use parentheses instead, but then $( u , \nu )$ becomes ambiguous because it could denote either an ordered pair or an inner product.
+- 我们使用常见记号 $\langle u , \nu \rangle$，其中尖括号表示内积。有些人改用圆括号，但这样 $( u , \nu )$ 就会产生歧义，因为它既可以表示有序对，也可以表示内积。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-6.3 Definition inner product
-An inner product on V is a function that takes each ordered pair  $(u, v)$  of elements of V to a number  $\langle u, v \rangle \in F$  and has the following properties:
-positivity
- $\langle v, v \rangle \geq 0$  for all  $v \in V$ ;
-definiteness
- $\langle v, v \rangle = 0$  if and only if v = 0;
-additivity in first slot
- $\langle u + v, w \rangle = \langle u, w \rangle + \langle v, w \rangle$  for all  $u, v, w \in V$ ;
-homogeneity in first slot
- $\langle \lambda u, v \rangle = \lambda \langle u, v \rangle$  for all  $\lambda \in F$  and all  $u, v \in V$ ;
-conjugate symmetry
- $\langle u, v \rangle = \overline{\langle v, u \rangle}$  for all  $u, v \in V$ .
+6.3 定义 内积
+V 上的内积是一个函数，它将 V 中元素组成的每个有序对 $(u, v)$ 映为一个数 $\langle u, v \rangle \in F$，并具有以下性质：
+正性
+ $\langle v, v \rangle \geq 0$ 对所有 $v \in V$；
+确定性
+ $\langle v, v \rangle = 0$ 当且仅当 v = 0；
+第一个位置的可加性
+ $\langle u + v, w \rangle = \langle u, w \rangle + \langle v, w \rangle$ 对所有 $u, v, w \in V$；
+第一个位置的齐性
+ $\langle \lambda u, v \rangle = \lambda \langle u, v \rangle$ 对所有 $\lambda \in F$ 和所有 $u, v \in V$；
+共轭对称性
+ $\langle u, v \rangle = \overline{\langle v, u \rangle}$ 对所有 $u, v \in V$。
 </div>
 
 ```txt
-Although most mathematicians define an inner product as above, many physicists use a definition that requires homogeneity in the second slot instead of the first slot.
+尽管大多数数学家按上述方式定义内积，但许多物理学家使用的定义要求第二个位置具有齐性，而不是第一个位置。
 ```
 
-Every real number equals its complex conjugate. Thus if we are dealing with a real vector space, then in the last condition above we can dispense with the complex conjugate and simply state that $\langle u , \nu \rangle = \langle \nu , u \rangle$ for all $\nu , w \in V .$
+每个实数都等于它的复共轭。因此，如果我们处理的是实向量空间，那么在上述最后一个条件中就可以省去复共轭，只需陈述 $\langle u , \nu \rangle = \langle \nu , u \rangle$ 对所有 $\nu , w \in V .$。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-6.4 Example inner products
-(a) The Euclidean inner product on  $F^{n}$  is defined by
+6.4 例 内积
+(a) $F^{n}$ 上的欧几里得内积定义为
  $\langle(w_{1},\ldots,w_{n}),(z_{1},\ldots,z_{n})\rangle=w_{1}\overline{z_{1}}+\cdots+w_{n}\overline{z_{n}}.$ 
-(b) If  $c_{1},\ldots,c_{n}$  are positive numbers, then an inner product can be defined on  $F^{n}$  by
+(b) 若 $c_{1},\ldots,c_{n}$ 是正数，则可在 $F^{n}$ 上定义内积
  $\langle(w_{1},\ldots,w_{n}),(z_{1},\ldots,z_{n})\rangle=c_{1}w_{1}\overline{z_{1}}+\cdots+c_{n}w_{n}\overline{z_{n}}.$ 
-(c) An inner product can be defined on the vector space of continuous real-valued functions on the interval  $[-1,1]$  by
+(c) 可在区间 $[-1,1]$ 上的连续实值函数构成的向量空间上定义内积
  $\langle f,g\rangle=\int_{-1}^{1}f(x)g(x)dx.$ 
-(d) An inner product can be defined on  $\mathcal{P}(\mathbf{R})$  by
+(d) 可在 $\mathcal{P}(\mathbf{R})$ 上定义内积
  $\langle p,q\rangle=\int_{0}^{\infty}p(x)q(x)e^{-x}dx.$
 </div>
 
-## 6.5 Definition inner product space
+## 6.5 定义 内积空间
 
-An inner product space is a vector space V along with an inner product on V.
+内积空间是一个向量空间 V 连同 V 上的一个内积。
 
-The most important example of an inner product space is F<sup>n</sup> with the Euclidean inner product given by part (a) of the last example. When $\mathbf { F } ^ { n }$ is referred to as an inner product space, you should assume that the inner product is the Euclidean inner product unless explicitly told otherwise.
+内积空间最重要的例子是 F<sup>n</sup> 连同上一例的 (a) 部分给出的欧几里得内积。当 $\mathbf { F } ^ { n }$ 被称为内积空间时，除非另有明确说明，否则你应假定内积是欧几里得内积。
 
-So that we do not have to keep repeating the hypothesis that V is an inner product space, for the rest of this chapter we make the following assumption:
+为了不必反复重复 V 是内积空间这一假设，在本章余下部分我们作如下假设：
 
-## 6.6 Notation V
+## 6.6 记号 V
 
-For the rest of this chapter, V denotes an inner product space over F.
+在本章余下部分，V 表示 F 上的内积空间。
 
-Note the slight abuse of language here. An inner product space is a vector space along with an inner product on that vector space. When we say that a vector space V is an inner product space, we are also thinking that an inner product on V is lurking nearby or is obvious from the context (or is the Euclidean inner product if the vector space is F<sup>n</sup>).
+注意这里语言上的轻微滥用。内积空间是一个向量空间以及该向量空间上的一个内积。当我们说向量空间 V 是内积空间时，我们同时也默认 V 上的某个内积就在附近，或者从上下文中显而易见（或者如果该向量空间是 F<sup>n</sup>，则就是欧几里得内积）。
 
-6.7 Basic properties of an inner product
+6.7 内积的基本性质
 
-(a) For each fixed $u \in V ,$ , the function that takes v to $\langle \nu , u \rangle$ is a linear map from V to F.
+(a) 对每个固定的 $u \in V ,$，将 v 映为 $\langle \nu , u \rangle$ 的函数是从 V 到 F 的线性映射。
 
-(b) h0; ui <sub>D</sub> 0 for every u 2 V.
+(b) 对每个 u ∈ V，⟨0, u⟩ = 0。
 
-(c) hu; 0i <sub>D</sub> 0 for every u 2 V.
+(c) 对每个 u ∈ V，⟨u, 0⟩ = 0。
 
 (d) $\langle u , \nu + w \rangle = \langle u , \nu \rangle + \langle u , w \rangle { \mathrm { ~ f o r ~ a l l ~ } } u , \nu , w \in V .$
 
-(e) $\langle u , \lambda \nu \rangle = { \bar { \lambda } } \langle u , \nu \rangle$ for all $\lambda \in \mathbf { F }$ and u; $\nu \in V .$
+(e) 对所有 $\lambda \in \mathbf { F }$ 和 u，$\langle u , \lambda \nu \rangle = { \bar { \lambda } } \langle u , \nu \rangle$，$\nu \in V .$
 
-Proof
+证明
 
-(a) Part (a) follows from the conditions of additivity in the first slot and homogeneity in the first slot in the definition of an inner product.
+(a) 部分 (a) 由内积定义中第一个位置的可加性条件和第一个位置的齐性条件推出。
 
-(b) Part (b) follows from part (a) and the result that every linear map takes 0 to 0.
+(b) 部分 (b) 由部分 (a) 以及每个线性映射将 0 映为 0 这一结果推出。
 
-(c) Part (c) follows from part (a) and the conjugate symmetry property in the definition of an inner product.
+(c) 部分 (c) 由部分 (a) 以及内积定义中的共轭对称性质推出。
 
-(d) Suppose u; v; $w \in V .$ . Then
+(d) 假设 u, v, $w \in V .$。则
 
 $$
 \begin{array}{r l} \langle u, v + w \rangle & = \overline {{\langle v + w , u \rangle}} \\ & = \overline {{\langle v , u \rangle + \langle w , u \rangle}} \\ & = \overline {{\langle v , u \rangle}} + \overline {{\langle w , u \rangle}} \\ & = \langle u, v \rangle + \langle u, w \rangle . \end{array}
 $$
 
-(e) Suppose $\lambda \in \mathbf { F }$ and $u , \nu \in V .$ Then
+(e) 假设 $\lambda \in \mathbf { F }$ 且 $u , \nu \in V .$。则
 
 $$
 \begin{array}{r l} \langle u, \lambda v \rangle & = \overline {{\langle \lambda v , u \rangle}} \\ & = \overline {{\lambda \langle v , u \rangle}} \\ & = \overline {{\lambda \langle v , u \rangle}} \\ & = \overline {{\lambda \langle u , v \rangle}}, \end{array}
 $$
 
-as desired.
+正如所愿。
 
-## Norms
+## 范数
 
-Our motivation for defining inner products came initially from the norms of vectors on ${ \bf R } ^ { 2 }$ and $\mathbf { R } ^ { 3 }$ . Now we see that each inner product determines a norm.
+我们定义内积的动机最初来自 ${ \bf R } ^ { 2 }$ 和 $\mathbf { R } ^ { 3 }$ 上向量的范数。现在我们看到，每个内积都确定一个范数。
 
-6.8 Definition norm, $\| \nu \|$
+6.8 定义 范数，$\| \nu \|$
 
-For $\nu \in V ,$ , the norm of v, denoted $\| \nu \|$ , is defined by
+对于 $\nu \in V ,$，v 的范数记作 $\| \nu \|$，定义为
 
 $$
 \| v \| = \sqrt {\langle v , v \rangle}.
 $$
 
-## 6.9 Example norms
+## 6.9 例 范数
 
-(a) If $( z _ { 1 } , \ldots , z _ { n } ) \in \mathbf { F } ^ { n }$ (with the Euclidean inner product), then
+(a) 如果 $( z _ { 1 } , \ldots , z _ { n } ) \in \mathbf { F } ^ { n }$（带有欧几里得内积），那么
 
 $$
 \| (z _ {1}, \ldots , z _ {n}) \| = \sqrt {| z _ {1} | ^ {2} + \cdots + | z _ {n} | ^ {2}}.
 $$
 
-(b) In the vector space of continuous real-valued functions on $[ - 1 , 1 ]$ [with inner product given as in part (c) of 6.4], we have
+(b) 在 $[ - 1 , 1 ]$ 上的连续实值函数构成的向量空间中［内积由 6.4 的 (c) 部分给出］，我们有
 
 $$
 \| f \| = \sqrt {\int_ {- 1} ^ {1} (f (x)) ^ {2} d x}.
 $$
 
-## 6.10 Basic properties of the norm
+## 6.10 范数的基本性质
 
-Suppose $\nu \in V .$
+假设 $\nu \in V .$
 
-(a) $\| \nu \| = 0$ if and only if v <sub>D</sub> 0.
+(a) $\| \nu \| = 0$ 当且仅当 v = 0。
 
-(b) $\| \lambda \nu \| = | \lambda | \| \nu \|$ for all $\lambda \in \mathbf { F }$
+(b) 对所有 $\lambda \in \mathbf { F }$，有 $\| \lambda \nu \| = | \lambda | \| \nu \|$
 
-Proof
+证明
 
-(a) The desired result holds because $\langle \nu , \nu \rangle = 0$ if and only if $\nu = 0$
+(a) 所要求的结果成立，因为 $\langle \nu , \nu \rangle = 0$ 当且仅当 $\nu = 0$
 
-(b) Suppose $\lambda \in \mathbf { F }$ . Then
+(b) 假设 $\lambda \in \mathbf { F }$。那么
 
 $$
 \begin{array}{r l} & {\| \lambda v \| ^ {2} = \langle \lambda v, \lambda v \rangle} \\ & {\qquad = \lambda \langle v, \lambda v \rangle} \\ & {\qquad = \lambda \bar {\lambda} \langle v, v \rangle} \\ & {\qquad = | \lambda | ^ {2} \| v \| ^ {2}.} \end{array}
 $$
 
-Taking square roots now gives the desired equality.
+现在取平方根即得所要求的等式。
 
-The proof above of part (b) illustrates a general principle: working with norms squared is usually easier than working directly with norms.
+上面关于 (b) 部分的证明说明了一个一般原则：用范数的平方来处理通常比直接处理范数更容易。
 
-Now we come to a crucial definition.
+现在我们来看一个关键的定义。
 
-## 6.11 Definition orthogonal
+## 6.11 定义 正交
 
-Two vectors $u , \nu \in V$ are called orthogonal if $\langle u , \nu \rangle = 0 .$
+两个向量 $u , \nu \in V$ 称为正交的，如果 $\langle u , \nu \rangle = 0 .$
 
-In the definition above, the order of the vectors does not matter, because $\langle u , \nu \rangle = 0$ if and only if $\langle \nu , u \rangle = 0$ . Instead of saying that u and v are orthogonal, sometimes we say that u is orthogonal to v.
+在上述定义中，向量的次序无关紧要，因为 $\langle u , \nu \rangle = 0$ 当且仅当 $\langle \nu , u \rangle = 0$。有时我们不直接说 u 和 v 正交，而是说 u 正交于 v。
 
-Exercise 13 asks you to prove that if u; v are nonzero vectors in $\mathbf { R } ^ { 2 }$ , then
+习题 13 要求你证明：如果 u、v 是 $\mathbf { R } ^ { 2 }$ 中的非零向量，那么
 
 $$
 \langle u, v \rangle = \| u \| \| v \| \cos \theta ,
 $$
 
-where  is the angle between u and v (thinking of u and v as arrows with initial point at the origin). Thus two vectors in ${ \bf R } ^ { 2 }$ are orthogonal (with respect to the usual Euclidean inner product) if and only if the cosine of the angle between them is 0, which happens if and only if the vectors are perpendicular in the usual sense of plane geometry. Thus you can think of the word orthogonal as a fancy word meaning perpendicular.
+其中 θ 是 u 与 v 之间的夹角（把 u 和 v 看作起点在原点的箭头）。因此，${ \bf R } ^ { 2 }$ 中的两个向量（关于通常的欧几里得内积）正交，当且仅当它们之间夹角的余弦为 0，而这又当且仅当这两个向量在通常的平面几何意义下垂直。因此，你可以把「正交」这个词看作「垂直」的一个花哨说法。
 
-We begin our study of orthogonality with an easy result.
+我们从正交性的一个简单结果开始研究。
 
-6.12 Orthogonality and 0
+6.12 正交性与 0
 
-(a) 0 is orthogonal to every vector in V.
+(a) 0 与 V 中的每个向量都正交。
 
-(b) 0 is the only vector in V that is orthogonal to itself.
+(b) 0 是 V 中唯一与自身正交的向量。
 
-Proof
+证明
 
-(a) Part (b) of 6.7 states that $\langle 0 , u \rangle = 0$ for every $u \in V .$
+(a) 6.7 的 (b) 部分指出，对每个 $u \in V .$ 都有 $\langle 0 , u \rangle = 0$。
 
-(b) If $\nu \in V$ and $\langle \nu , \nu \rangle = 0$ , then $\nu = 0$ (by definition of inner product).
+(b) 如果 $\nu \in V$ 且 $\langle \nu , \nu \rangle = 0$，那么 $\nu = 0$（由内积的定义）。
 
 ```txt
-The word orthogonal comes from the Greek word orthogonios, which means right-angled.
+「正交」一词来自希腊语 orthogonios，意为直角。
 ```
 
-For the special case $V = \mathbf { R } ^ { 2 }$ , the next theorem is over 2,500 years old. Of course, the proof below is not the original proof.
+对于 $V = \mathbf { R } ^ { 2 }$ 这一特殊情形，下面的定理已有超过 2500 年的历史。当然，下面的证明并非最初的证明。
 
-## 6.13 Pythagorean Theorem
+## 6.13 勾股定理
 
-Suppose u and v are orthogonal vectors in V. Then
+假设 u 和 v 是 V 中的正交向量。那么
 
 $$
 \left\| u + v \right\| ^ {2} = \left\| u \right\| ^ {2} + \left\| v \right\| ^ {2}.
 $$
 
-Proof We have
+证明 我们有
 
 $$
 \begin{array}{r l} & {\| u + v \| ^ {2} = \langle u + v, u + v \rangle} \\ & {\qquad = \langle u, u \rangle + \langle u, v \rangle + \langle v, u \rangle + \langle v, v \rangle} \\ & {\qquad = \| u \| ^ {2} + \| v \| ^ {2},} \end{array}
 $$
 
-as desired.
+正如所要求的那样。
 
-The proof given above of the Pythagorean Theorem shows that the conclusion holds if and only $i f \ \left. u , \nu \right. + \ \left. \nu , u \right.$ , which equals $2 \operatorname { R e } \langle u , \nu \rangle$ , is 0. Thus the converse ofthe Pythagorean Theorem holds in real inner product spaces.
+上面给出的勾股定理的证明表明，结论成立当且仅当 $i f \ \left. u , \nu \right. + \ \left. \nu , u \right.$ ，它等于 $2 \operatorname { R e } \langle u , \nu \rangle$ ，为 0。因此，勾股定理的逆定理在实内积空间中成立。
 
-Suppose u; $\nu \in V ,$ , with $\nu \neq 0$ . We would like to write u as a scalar multiple of v plus a vector w orthogonal to v, as suggested in the next picture.
+假设 u；$\nu \in V ,$ ，其中 $\nu \neq 0$ 。我们希望把 u 写成 v 的标量倍加上一个与 v 正交的向量 w，如下一幅图所示。
 
 ![](/images/31d6d66aad13bf3bccb4dc7e9e79e8090118eed63cc86703ad5891f0393b368c.jpg)  
-An orthogonal decomposition.
+一个正交分解。
 
-To discover how to write u as a scalar multiple of v plus a vector orthogonal to v, let $c \in \mathbf { F }$ denote a scalar. Then
+为了发现如何把 u 写成 v 的标量倍加上一个与 v 正交的向量，令 $c \in \mathbf { F }$ 表示一个标量。那么
 
 $$
 u = c v + (u - c v).
 $$
 
-Thus we need to choose c so that v is orthogonal to $( u - c \nu )$ . In other words, we want
+因此我们需要选择 c，使得 v 与 $( u - c \nu )$ 正交。换句话说，我们希望
 
 $$
 0 = \langle u - c v, v \rangle = \langle u, v \rangle - c \| v \| ^ {2}.
 $$
 
-The equation above shows that we should choose c to be $\langle u , \nu \rangle / \| \nu \| ^ { 2 }$ . Making this choice of c, we can write
+上面的方程表明，我们应该选择 c 为 $\langle u , \nu \rangle / \| \nu \| ^ { 2 }$ 。作出这个 c 的选择后，我们可以写出
 
 $$
 u = \frac {\langle u , v \rangle}{\| v \| ^ {2}} v + \left(u - \frac {\langle u , v \rangle}{\| v \| ^ {2}} v\right).
 $$
 
-As you should verify, the equation above writes u as a scalar multiple of v plus a vector orthogonal to v. In other words, we have proved the following result.
+正如你应该验证的那样，上面的方程把 u 写成 v 的标量倍加上一个与 v 正交的向量。换句话说，我们已经证明了下面的结果。
 
-## 6.14 An orthogonal decomposition
+## 6.14 正交分解
 
-Suppose u; $\nu \in V ,$ with $\nu \neq 0$ . Set $c = \frac { \langle u , \nu \rangle } { \| \nu \| ^ { 2 } }$ and $w = u - { \frac { \langle u , \nu \rangle } { \| \nu \| ^ { 2 } } } \nu$ Then
+设 u; $\nu \in V ,$ 且 $\nu \neq 0$。令 $c = \frac { \langle u , \nu \rangle } { \| \nu \| ^ { 2 } }$ 和 $w = u - { \frac { \langle u , \nu \rangle } { \| \nu \| ^ { 2 } } } \nu$。则
 
 $$
 \langle w, v \rangle = 0 \quad \text { and } \quad u = c v + w.
 $$
 
-The orthogonal decomposition 6.14 will be used in the proof of the Cauchy– Schwarz Inequality, which is our next result and is one of the most important inequalities in mathematics.
+正交分解 6.14 将用于柯西-施瓦茨不等式的证明，该不等式是我们的下一个结果，也是数学中最重要的不等式之一。
 
-French mathematician Augustin-Louis Cauchy (1789–1857) proved 6.17(a) in 1821. German mathematician Hermann Schwarz (1843– 1921) proved 6.17(b) in 1886.
+法国数学家 Augustin-Louis Cauchy（1789–1857）于 1821 年证明了 6.17(a)。德国数学家 Hermann Schwarz（1843–1921）于 1886 年证明了 6.17(b)。
 
-## 6.15 Cauchy–Schwarz Inequality
+## 6.15 柯西-施瓦茨不等式
 
-Suppose u; $\nu \in V .$ Then
+设 u; $\nu \in V .$。则
 
 $$
 | \langle u, v \rangle | \leq \| u \| \| v \|.
 $$
 
-This inequality is an equality if and only if one of u; v is a scalar multiple of the other.
+该不等式取等号当且仅当 u; v 之一是另一个的标量倍。
 
-Proof If $\nu = 0$ , then both sides of the desired inequality equal 0. Thus we can assume that $\nu \neq 0$ . Consider the orthogonal decomposition
+证明 若 $\nu = 0$，则所证不等式两边都等于 0。因此我们可以假设 $\nu \neq 0$。考虑由 6.14 给出的正交分解
 
 $$
 u = \frac {\langle u , v \rangle}{\| v \| ^ {2}} v + w
 $$
 
-given by 6.14, where w is orthogonal to v. By the Pythagorean Theorem,
+其中 w 与 v 正交。由勾股定理，
 
 ## 6.16
 
@@ -345,41 +345,41 @@ $$
 \begin{array}{r l} & {\| u \| ^ {2} = \left\| \frac {\langle u , v \rangle}{\| v \| ^ {2}} v \right\| ^ {2} + \| w \| ^ {2}} \\ & {\qquad = \frac {| \langle u , v \rangle | ^ {2}}{\| v \| ^ {2}} + \| w \| ^ {2}} \\ & {\qquad \geq \frac {| \langle u , v \rangle | ^ {2}}{\| v \| ^ {2}}.} \end{array}
 $$
 
-Multiplying both sides of this inequality by $\| \nu \| ^ { 2 }$ and then taking square roots gives the desired inequality.
+将该不等式两边乘以 $\| \nu \| ^ { 2 }$，然后取平方根，即得所证不等式。
 
-Looking at the proof in the paragraph above, note that the Cauchy–Schwarz Inequality is an equality if and only if 6.16 is an equality. Obviously this happens if and only if $w = 0$ . But $w = 0$ if and only if u is a multiple of v (see 6.14). Thus the Cauchy–Schwarz Inequality is an equality if and only if u is a scalar multiple of v or v is a scalar multiple of u (or both; the phrasing has been chosen to cover cases in which either u or v equals 0). ■
+观察上面段落中的证明，注意柯西-施瓦茨不等式取等号当且仅当 6.16 取等号。显然这发生当且仅当 $w = 0$ 。但 $w = 0$ 当且仅当 u 是 v 的倍数（见 6.14）。因此柯西-施瓦茨不等式取等号当且仅当 u 是 v 的标量倍数或 v 是 u 的标量倍数（或两者兼有；这样措辞是为了涵盖 u 或 v 等于 0 的情形）。■
 
-## 6.17 Example examples ofthe Cauchy–Schwarz Inequality
+## 6.17 例 柯西-施瓦茨不等式的例子
 
-(a) If $x _ { 1 } , \dotsc , x _ { n } , y _ { 1 } , \dotsc , y _ { n } \in \mathbf { R }$ , then
+(a) 若 $x _ { 1 } , \dotsc , x _ { n } , y _ { 1 } , \dotsc , y _ { n } \in \mathbf { R }$ ，则
 
 $$
 \left| x _ {1} y _ {1} + \dots + x _ {n} y _ {n} \right| ^ {2} \leq \left(x _ {1} ^ {2} + \dots + x _ {n} ^ {2}\right) \left(y _ {1} ^ {2} + \dots + y _ {n} ^ {2}\right).
 $$
 
-(b) If $f , g$ are continuous real-valued functions on $[ - 1 , 1 ]$ , then
+(b) 若 $f , g$ 是 $[ - 1 , 1 ]$ 上的连续实值函数，则
 
 $$
 \left| \int_ {- 1} ^ {1} f (x) g (x) d x \right| ^ {2} \leq \left(\int_ {- 1} ^ {1} (f (x)) ^ {2} d x\right) \left(\int_ {- 1} ^ {1} (g (x)) ^ {2} d x\right).
 $$
 
-The next result, called the Triangle Inequality, has the geometric interpretation that the length of each side of a triangle is less than the sum of the lengths of the other two sides.
+下一个结果称为三角不等式，其几何解释是三角形每条边的长度小于另外两条边的长度之和。
 
-Note that the Triangle Inequality implies that the shortest path between two points is a line segment.
+注意三角不等式意味着两点之间的最短路径是线段。
 
 ![](/images/31327ea64c31bd8b892659cf8a8907eb314691bccd39c03c45d874aad2e34146.jpg)
 
-## 6.18 Triangle Inequality
+## 6.18 三角不等式
 
-Suppose u; $\nu \in V .$ Then
+设 u; $\nu \in V .$ 则
 
 $$
 \| u + v \| \leq \| u \| + \| v \|.
 $$
 
-This inequality is an equality if and only if one of u; v is a nonnegative multiple of the other.
+该不等式取等号当且仅当 u; v 之一是另一个的非负倍数。
 
-Proof We have
+证明 我们有
 
 6.19
 
@@ -389,9 +389,9 @@ $$
 \begin{array}{r l} \| u + v \| ^ {2} & = \langle u + v, u + v \rangle \\ & = \langle u, u \rangle + \langle v, v \rangle + \langle u, v \rangle + \langle v, u \rangle \\ & = \langle u, u \rangle + \langle v, v \rangle + \langle u, v \rangle + \overline {{\langle u , v \rangle}} \\ & = \| u \| ^ {2} + \| v \| ^ {2} + 2 \operatorname{Re} \langle u, v \rangle \\ & \leq \| u \| ^ {2} + \| v \| ^ {2} + 2 | \langle u, v \rangle | \\ & \leq \| u \| ^ {2} + \| v \| ^ {2} + 2 \| u \| \| v \| \\ & = (\| u \| + \| v \|) ^ {2}, \end{array}
 $$
 
-where 6.20 follows from the Cauchy–Schwarz Inequality (6.15). Taking square roots of both sides of the inequality above gives the desired inequality.
+其中 6.20 由柯西-施瓦茨不等式（6.15）推出。对上述不等式两边开平方即得所需不等式。
 
-The proof above shows that the Triangle Inequality is an equality if and only if we have equality in 6.19 and 6.20. Thus we have equality in the Triangle Inequality if and only if
+上述证明表明，三角不等式取等号当且仅当 6.19 和 6.20 中取等号。因此，三角不等式取等号当且仅当
 
 ## 6.21
 
@@ -399,252 +399,252 @@ $$
 \langle u, v \rangle = \| u \| \| v \|.
 $$
 
-If one of u; v is a nonnegative multiple of the other, then 6.21 holds, as you should verify. Conversely, suppose 6.21 holds. Then the condition for equality in the Cauchy–Schwarz Inequality (6.15) implies that one of u; v is a scalar multiple of the other. Clearly 6.21 forces the scalar in question to be nonnegative, as desired. ■
+若 u、v 中一个是另一个的非负倍数，则 6.21 成立，这一点读者应当验证。反之，假设 6.21 成立。那么柯西-施瓦茨不等式（6.15）取等号的条件蕴含 u、v 中一个是另一个的标量倍数。显然 6.21 迫使该标量为非负，正如所愿。■
 
-The next result is called the parallelogram equality because of its geometric interpretation: in every parallelogram, the sum of the squares of the lengths of the diagonals equals the sum of the squares of the lengths of the four sides.
+下一个结果称为平行四边形等式，这源于它的几何解释：在每个平行四边形中，两条对角线长度的平方和等于四条边长度的平方和。
 
 ![](/images/a615bf4b247a00fa982da2bc8c16b7be32756cc51fcfb39a08270a472b84eace.jpg)  
-The parallelogram equality.
+平行四边形等式。
 
-## 6.22 Parallelogram Equality
+## 6.22 平行四边形等式
 
-Suppose u; $\nu \in V .$ Then
+假设 u、$\nu \in V .$ 则
 
 $$
 \left\| u + v \right\| ^ {2} + \left\| u - v \right\| ^ {2} = 2 (\left\| u \right\| ^ {2} + \left\| v \right\| ^ {2}).
 $$
 
-Proof We have
+证明 我们有
 
 $$
 \begin{array}{r l} & {\| u + v \| ^ {2} + \| u - v \| ^ {2} = \langle u + v, u + v \rangle + \langle u - v, u - v \rangle} \\ & {\qquad = \| u \| ^ {2} + \| v \| ^ {2} + \langle u, v \rangle + \langle v, u \rangle} \\ & {\qquad + \| u \| ^ {2} + \| v \| ^ {2} - \langle u, v \rangle - \langle v, u \rangle} \\ & {\qquad = 2 (\| u \| ^ {2} + \| v \| ^ {2}),} \end{array}
 $$
 
-as desired.
+正如所愿。
 
-Law professor Richard Friedman presenting a case before the U.S. Supreme Court in 2010:
+法学教授 Richard Friedman 于 2010 年在美国最高法院陈述案件：
 
-Mr. Friedman: I think that issue is entirely orthogonal to the issue here because the Commonwealth is acknowledging—
+Friedman 先生：我认为那个问题与这里的问题完全正交，因为联邦正在承认——
 
-ChiefJustice Roberts: I’m sorry. Entirely what?
+Roberts 首席大法官：抱歉。完全什么？
 
-Mr. Friedman: Orthogonal. Right angle. Unrelated. Irrelevant.
+Friedman 先生：正交。直角。不相关。无关紧要。
 
-ChiefJustice Roberts: Oh.
+Roberts 首席大法官：哦。
 
-Justice Scalia: What was that adjective? I liked that.
+Scalia 大法官：那个形容词是什么？我喜欢那个。
 
-Mr. Friedman: Orthogonal.
+Friedman 先生：正交。
 
-ChiefJustice Roberts: Orthogonal.
+Roberts 首席大法官：正交。
 
-Mr. Friedman: Right, right.
+Friedman 先生：对，对。
 
-Justice Scalia: Orthogonal, ooh. (Laughter.)
+Scalia 大法官：正交，哦。（笑声。）
 
-Justice Kennedy: I knew this case presented us a problem. (Laughter.)
+Kennedy 大法官：我就知道这个案子会给我们带来麻烦。（笑声。）
 
-1 Show that the function that takes ${ \big ( } ( x _ { 1 } , x _ { 2 } ) , ( y _ { 1 } , y _ { 2 } ) { \big ) } \in \mathbf { R } ^ { 2 } \times \mathbf { R } ^ { 2 }$ to $\vert x _ { 1 } y _ { 1 } \vert + \vert x _ { 2 } y _ { 2 } \vert$ -is not an inner product on ${ \bf R } ^ { 2 }$
+1 证明将 ${ \big ( } ( x _ { 1 } , x _ { 2 } ) , ( y _ { 1 } , y _ { 2 } ) { \big ) } \in \mathbf { R } ^ { 2 } \times \mathbf { R } ^ { 2 }$ 映到 $\vert x _ { 1 } y _ { 1 } \vert + \vert x _ { 2 } y _ { 2 } \vert$ 的函数不是 ${ \bf R } ^ { 2 }$ 上的内积
 
-2 Show that the function that takes ${ \big ( } ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) , ( y _ { 1 } , y _ { 2 } , y _ { 3 } ) { \big ) } \in \mathbf { R } ^ { 3 } \times \mathbf { R } ^ { 3 }$ to $x _ { 1 } y _ { 1 } + x _ { 3 } y _ { 3 }$ -is not an inner product on $\mathbf { R } ^ { 3 }$
+2 证明将 ${ \big ( } ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) , ( y _ { 1 } , y _ { 2 } , y _ { 3 } ) { \big ) } \in \mathbf { R } ^ { 3 } \times \mathbf { R } ^ { 3 }$ 映到 $x _ { 1 } y _ { 1 } + x _ { 3 } y _ { 3 }$ 的函数不是 $\mathbf { R } ^ { 3 }$ 上的内积
 
-3 Suppose $\mathbf { F } = \mathbf { R }$ and $V \neq \{ 0 \}$ . Replace the positivity condition (which states that $\langle \nu , \nu \rangle \geq 0$ for all $\nu \in V )$ in the definition of an inner product (6.3) with the condition that $\langle \nu , \nu \rangle > 0$ for some $\nu \in V .$ Show that this change in the definition does not change the set of functions from $V \times V$ to R that are inner products on V.
+3 设 $\mathbf { F } = \mathbf { R }$ 且 $V \neq \{ 0 \}$。将内积定义（6.3）中的正性条件（即对任意 $\nu \in V )$ 有 $\langle \nu , \nu \rangle \geq 0$）替换为条件：存在某个 $\nu \in V .$ 使得 $\langle \nu , \nu \rangle > 0$。证明定义中的这一改动不会改变从 $V \times V$ 到 R 的函数中哪些是 V 上的内积。
 
-4 Suppose V is a real inner product space.
+4 设 V 是实内积空间。
 
-(a) Show that $\langle u + \nu , u - \nu \rangle = \| u \| ^ { 2 } - \| \nu \| ^ { 2 }$ for every u; $\nu \in V .$
+(a) 证明对每个 u 有 $\langle u + \nu , u - \nu \rangle = \| u \| ^ { 2 } - \| \nu \| ^ { 2 }$；$\nu \in V .$
 
-(b) Show that if $u , \nu \in V$ have the same norm, then $u + \nu$ is orthogonal to $u - \nu .$
+(b) 证明若 $u , \nu \in V$ 具有相同的范数，则 $u + \nu$ 与 $u - \nu .$ 正交。
 
-(c) Use part (b) to show that the diagonals of a rhombus are perpendicular to each other.
+(c) 利用 (b) 证明菱形的对角线互相垂直。
 
-5 Suppose $T \in { \mathcal { L } } ( V )$ is such that $\| T \nu \| \leq \| \nu \|$ for every $\nu \in V .$ Prove that $T - { \sqrt { 2 } } I$ is invertible.
+5 设 $T \in { \mathcal { L } } ( V )$ 满足对每个 $\nu \in V .$ 有 $\| T \nu \| \leq \| \nu \|$。证明 $T - { \sqrt { 2 } } I$ 可逆。
 
-6 Suppose $u , \nu \in V .$ Prove that $\langle u , \nu \rangle = 0$ if and only if
+6 设 $u , \nu \in V .$。证明 $\langle u , \nu \rangle = 0$ 当且仅当
 
 $$
 \| u \| \leq \| u + a v \|
 $$
 
-for all $a \in \mathbf { F }$
+对所有 $a \in \mathbf { F }$ 成立。
 
-7 Suppose $u , \nu \in V .$ . Prove that $\| a u + b \nu \| = \| b u + a \nu \|$ for all $a , b \in \mathbf { R }$ if and only $\operatorname { i f } \left\| u \right\| = \left\| \nu \right\|$
+7 设 $u , \nu \in V .$。证明对所有 $a , b \in \mathbf { R }$ 有 $\| a u + b \nu \| = \| b u + a \nu \|$ 当且仅当 $\operatorname { i f } \left\| u \right\| = \left\| \nu \right\|$。
 
-8 Suppose $u , \nu \in V$ and $\| u \| = \| \nu \| = 1$ and $\langle u , \nu \rangle = 1$ . Prove that $u = \nu ,$
+8 设 $u , \nu \in V$ 且 $\| u \| = \| \nu \| = 1$ 且 $\langle u , \nu \rangle = 1$。证明 $u = \nu ,$。
 
-9 Suppose u; $\nu \in V$ and $\| u \| \leq 1$ and $\| \nu \| \leq 1$ . Prove that
+9 设 u；$\nu \in V$ 且 $\| u \| \leq 1$ 且 $\| \nu \| \leq 1$。证明
 
 $$
 \sqrt {1 - \| u \| ^ {2}} \sqrt {1 - \| v \| ^ {2}} \leq 1 - | \langle u, v \rangle |.
 $$
 
-10 Find vectors u; $ { \boldsymbol \nu } \in { \mathbf { R } ^ { 2 } }$ such that u is a scalar multiple of .1; 3/, v is orthogonal to .1; 3/, and $( 1 , 2 ) = u + \nu .$
+10 求向量 u；$ { \boldsymbol \nu } \in { \mathbf { R } ^ { 2 } }$，使得 u 是 .1; 3/ 的标量倍，v 与 .1; 3/ 正交，且 $( 1 , 2 ) = u + \nu .$。
 
-11 Prove that
+11 证明
 
 $$
 1 6 \leq (a + b + c + d) \left(\frac {1}{a} + \frac {1}{b} + \frac {1}{c} + \frac {1}{d}\right)
 $$
 
-for all positive numbers $a , b , c , d$
+对所有正数 $a , b , c , d$
 
-12 Prove that
+12 证明
 
 $$
 (x _ {1} + \dots + x _ {n}) ^ {2} \leq n (x _ {1} ^ {2} + \dots + x _ {n} ^ {2})
 $$
 
-for all positive integers n and all real numbers $x _ { 1 } , \ldots , x _ { n }$
+对所有正整数 n 和所有实数 $x _ { 1 } , \ldots , x _ { n }$
 
-Suppose u; v are nonzero vectors in $\mathbf { R } ^ { 2 }$ . Prove that
+设 u; v 是 $\mathbf { R } ^ { 2 }$ 中的非零向量。证明
 
 $$
 \langle u, v \rangle = \| u \| \| v \| \cos \theta ,
 $$
 
-where $\theta$ is the angle between u and v (thinking of u and v as arrows with initial point at the origin).
+其中 $\theta$ 是 u 与 v 之间的夹角（把 u 和 v 看作起点在原点的箭头）。
 
-Hint: Draw the triangle formed by u, v, and $u - \nu ;$ then use the law of cosines.
+提示：画出由 u、v 和 $u - \nu ;$ 构成的三角形，然后使用余弦定理。
 
-The angle between two vectors (thought of as arrows with initial point at the origin) in ${ \bf R } ^ { 2 }$ or ${ \mathbf { R } } ^ { 3 }$ can be defined geometrically. However, geometry is not as clear in $\mathbf { R } ^ { n }$ for $n > 3$ . Thus the angle between two nonzero vectors x; $y \in \mathbf { R } ^ { n }$ is defined to be
+${ \bf R } ^ { 2 }$ 或 ${ \mathbf { R } } ^ { 3 }$ 中两个向量（看作起点在原点的箭头）之间的夹角可以用几何方式定义。然而，在 $\mathbf { R } ^ { n }$ 中对于 $n > 3$，几何并不那么清晰。因此，两个非零向量 x; $y \in \mathbf { R } ^ { n }$ 之间的夹角定义为
 
 $$
 \arccos \frac {\langle x , y \rangle}{\| x \| \| y \|},
 $$
 
-where the motivation for this definition comes from the previous exercise. Explain why the Cauchy–Schwarz Inequality is needed to show that this definition makes sense.
+其中该定义的动机来自上一道习题。解释为什么需要柯西-施瓦茨不等式来表明这个定义是有意义的。
 
-## 15 Prove that
+## 15 证明
 
 $$
 \left(\sum_ {j = 1} ^ {n} a _ {j} b _ {j}\right) ^ {2} \leq \left(\sum_ {j = 1} ^ {n} j a _ {j} ^ {2}\right) \left(\sum_ {j = 1} ^ {n} \frac {b _ {j} {} ^ {2}}{j}\right)
 $$
 
-for all real numbers $a _ { 1 } , \ldots , a _ { n }$ and $b _ { 1 } , \ldots , b _ { n }$
+对所有实数 $a _ { 1 } , \ldots , a _ { n }$ 和 $b _ { 1 } , \ldots , b _ { n }$
 
-Suppose u; $\nu \in V$ are such that
+设 u; $\nu \in V$ 满足
 
 $$
 \| u \| = 3, \quad \| u + v \| = 4, \quad \| u - v \| = 6.
 $$
 
-What number does $\| \nu \|$ equal?
+$\| \nu \|$ 等于什么数？
 
-Prove or disprove: there is an inner product on $\mathbf { R } ^ { 2 }$ such that the associated norm is given by
+证明或证伪：在 $\mathbf { R } ^ { 2 }$ 上存在一个内积，使得其相伴的范数由下式给出
 
 $$
 \| (x, y) \| = \max \{x, y \}
 $$
 
-for all $( x , y ) \in \mathbf { R } ^ { 2 }$
+对所有 $( x , y ) \in \mathbf { R } ^ { 2 }$
 
-Suppose $p > 0$ . Prove that there is an inner product on ${ \bf R } ^ { 2 }$ such that the associated norm is given by
+假设 $p > 0$。证明：存在 ${ \bf R } ^ { 2 }$ 上的一个内积，使得其相伴范数由
 
 $$
 \| (x, y) \| = (x ^ {p} + y ^ {p}) ^ {1 / p}
 $$
 
-for all $( x , y ) \in \mathbf { R } ^ { 2 }$ if and only if $p = 2$
+对所有 $( x , y ) \in \mathbf { R } ^ { 2 }$ 给出，当且仅当 $p = 2$
 
-Suppose V is a real inner product space. Prove that
+假设 V 是实内积空间。证明
 
 $$
 \langle u, v \rangle = \frac {\| u + v \| ^ {2} - \| u - v \| ^ {2}}{4}
 $$
 
-for all $u , \nu \in V .$
+对所有 $u , \nu \in V .$
 
-Suppose V is a complex inner product space. Prove that
+假设 V 是复内积空间。证明
 
 $$
 \langle u, v \rangle = \frac {\| u + v \| ^ {2} - \| u - v \| ^ {2} + \| u + i v \| ^ {2} i - \| u - i v \| ^ {2} i}{4}
 $$
 
-for all $u , \nu \in V .$
+对所有 $u , \nu \in V .$
 
-A norm on a vector space U is a function $\parallel \parallel : U \to [ 0 , \infty )$ such that $\| u \| = 0$ if and only if $u \ = \ 0 , \ \| \alpha u \| \ = \ | \alpha | \| u \|$ for all $\boldsymbol { \alpha } \in \mathbb { F }$ and all $u \in U .$ , and $\| u + \nu \| \leq \| u \| + \| \nu \|$ for all $u , \nu \in U .$ Prove that a norm satisfying the parallelogram equality comes from an inner product (in other words, show that if k k is a norm on U satisfying the parallelogram equality, then there is an inner product h ; i on U such that $\| u \| = \langle u , u \rangle ^ { 1 / 2 }$ for all $u \in U )$
+向量空间 U 上的范数是一个函数 $\parallel \parallel : U \to [ 0 , \infty )$，使得 $\| u \| = 0$ 当且仅当 $u \ = \ 0 , \ \| \alpha u \| \ = \ | \alpha | \| u \|$ 对所有 $\boldsymbol { \alpha } \in \mathbb { F }$ 和所有 $u \in U .$ 成立，并且 $\| u + \nu \| \leq \| u \| + \| \nu \|$ 对所有 $u , \nu \in U .$ 成立。证明满足平行四边形等式的范数来自一个内积（换言之，证明：如果 k k 是 U 上满足平行四边形等式的范数，那么存在 U 上的内积 h ; i，使得 $\| u \| = \langle u , u \rangle ^ { 1 / 2 }$ 对所有 $u \in U )$ 成立）。
 
-Show that the square of an average is less than or equal to the average of the squares. More precisely, show that if $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { R }$ , then the square of the average of $a _ { 1 } , \ldots , a _ { n }$ is less than or equal to the average of ${ a _ { 1 } } ^ { 2 } , \dots , { a _ { n } } ^ { 2 }$
+证明平均值的平方小于或等于平方的平均值。更确切地说，证明：如果 $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { R }$，那么 $a _ { 1 } , \ldots , a _ { n }$ 的平均值的平方小于或等于 ${ a _ { 1 } } ^ { 2 } , \dots , { a _ { n } } ^ { 2 }$ 的平均值。
 
-23 Suppose $V _ { 1 } , \ldots , V _ { m }$ are inner product spaces. Show that the equation
+23 假设 $V _ { 1 } , \ldots , V _ { m }$ 是内积空间。证明方程
 
 $$
 \langle (u _ {1}, \dots , u _ {m}), (v _ {1}, \dots , v _ {m}) \rangle = \langle u _ {1}, v _ {1} \rangle + \dots + \langle u _ {m}, v _ {m} \rangle
 $$
 
-defines an inner product on $V _ { 1 } \times \cdots \times V _ { m }$
+在 $V _ { 1 } \times \cdots \times V _ { m }$ 上定义了一个内积
 
-[In the expression above on the right, $\left. u _ { 1 } , \nu _ { 1 } \right.$ denotes the inner product on $V _ { 1 } , \ldots , \left. u _ { m } , \nu _ { m } \right.$ denotes the innerproduct on $V _ { m }$ . Each ofthe spaces $V _ { 1 } , \ldots , V _ { m }$ may have a different inner product, even though the same notation is used here.]
+[在上面右边的表达式中，$\left. u _ { 1 } , \nu _ { 1 } \right.$ 表示 $V _ { 1 } , \ldots , \left. u _ { m } , \nu _ { m } \right.$ 上的内积，表示 $V _ { m }$ 上的内积。每个空间 $V _ { 1 } , \ldots , V _ { m }$ 可能有不同的内积，尽管这里使用了相同的记号。]
 
-Suppose $S \in { \mathcal { L } } ( V )$ is an injective operator on V. Define $\langle \cdot , \cdot \rangle _ { 1 }$ by
+设 $S \in { \mathcal { L } } ( V )$ 是 V 上的一个单射算子。按下式定义 $\langle \cdot , \cdot \rangle _ { 1 }$：
 
 $$
 \langle u, v \rangle_ {1} = \langle S u, S v \rangle
 $$
 
-for $u , \nu \in V .$ . Show that $\langle \cdot , \cdot \rangle _ { 1 }$ is an inner product on V.
+其中 $u , \nu \in V .$ 。证明 $\langle \cdot , \cdot \rangle _ { 1 }$ 是 V 上的一个内积。
 
-Suppose $S \in { \mathcal { L } } ( V )$ is not injective. Define $\langle \cdot , \cdot \rangle _ { 1 }$ as in the exercise above. Explain why $\langle \cdot , \cdot \rangle _ { 1 }$ is not an inner product on V.
+设 $S \in { \mathcal { L } } ( V )$ 不是单射的。按上面习题中的方式定义 $\langle \cdot , \cdot \rangle _ { 1 }$ 。解释为什么 $\langle \cdot , \cdot \rangle _ { 1 }$ 不是 V 上的内积。
 
-Suppose $f , g$ are differentiable functions from R to $\mathbf { R } ^ { n }$ .
+设 $f , g$ 是从 R 到 $\mathbf { R } ^ { n }$ 的可微函数。
 
-(a) Show that
+(a) 证明
 
 $$
 \langle f (t), g (t) \rangle^ {\prime} = \langle f ^ {\prime} (t), g (t) \rangle + \langle f (t), g ^ {\prime} (t) \rangle .
 $$
 
-(b) Suppose $c > 0$ and $\| f ( t ) \| = c$ for every $t \in \textbf { R }$ . Show that $\langle f ^ { \prime } ( t ) , f ( t ) \rangle = 0$ for every $t \in \mathbf { R }$
+(b) 设 $c > 0$ 且对每个 $t \in \textbf { R }$ 都有 $\| f ( t ) \| = c$ 。证明对每个 $t \in \mathbf { R }$ 都有 $\langle f ^ { \prime } ( t ) , f ( t ) \rangle = 0$ 。
 
-(c) Interpret the result in part (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\mathbf { R } ^ { n }$ centered at the origin.
+(c) 用位于 $\mathbf { R } ^ { n }$ 中以原点为球心的球面上的曲线的切向量，对 (b) 中的结果作出几何解释。
 
-[For the exercise above, afunction $f \colon \mathbf { R }  \mathbf { R } ^ { n }$ is called differentiable if there exist differentiable functions $f _ { 1 } , \ldots , f _ { n }$ from R to R such that $f ( t ) = \left( f _ { 1 } ( t ) , \ldots , f _ { n } ( t ) \right)$ for each $t \in \mathbf { R }$ . Furthermore,for each $t \in \mathbf { R }$ -the derivative $f ^ { \prime } ( t ) \in \mathbf { R } ^ { n }$ is defined by $f ^ { \prime } ( t ) = { \big ( } f _ { 1 } ^ { \prime } ( t ) , \ldots , f _ { n } ^ { \prime } ( t ) { \big ) } .$ ]
+[对于上面的习题，函数 $f \colon \mathbf { R }  \mathbf { R } ^ { n }$ 称为可微的，如果存在从 R 到 R 的可微函数 $f _ { 1 } , \ldots , f _ { n }$，使得对每个 $t \in \mathbf { R }$ 都有 $f ( t ) = \left( f _ { 1 } ( t ) , \ldots , f _ { n } ( t ) \right)$。此外，对每个 $t \in \mathbf { R }$，导数 $f ^ { \prime } ( t ) \in \mathbf { R } ^ { n }$ 由 $f ^ { \prime } ( t ) = { \big ( } f _ { 1 } ^ { \prime } ( t ) , \ldots , f _ { n } ^ { \prime } ( t ) { \big ) } .$ 定义。]
 
-Suppose u; v; $w \in V .$ Prove that
+设 u、v、$w \in V .$。证明
 
 $$
 \| w - \frac {1}{2} (u + v) \| ^ {2} = \frac {\| w - u \| ^ {2} + \| w - v \| ^ {2}}{2} - \frac {\| u - v \| ^ {2}}{4}.
 $$
 
-Suppose C is a subset of V with the property that $u , \nu \in C$ implies ${ \frac { 1 } { 2 } } ( u + \nu ) \in C$ . Let $w \in V .$ Show that there is at most one point in C that is closest to w. In other words, show that there is at most one $u \in C$ such that
+设 C 是 V 的子集，具有如下性质：$u , \nu \in C$ 蕴含 ${ \frac { 1 } { 2 } } ( u + \nu ) \in C$。令 $w \in V .$。证明 C 中至多有一个点最接近 w。换言之，证明至多存在一个 $u \in C$ 使得
 
 $$
 \| w - u \| \leq \| w - v \| \quad \text { for   all } v \in C.
 $$
 
-Hint: Use the previous exercise.
+提示：利用上一题。
 
-For u; $\nu \in V ,$ , define $d ( u , \nu ) = \lVert u - \nu \rVert$
+对 u、$\nu \in V ,$，定义 $d ( u , \nu ) = \lVert u - \nu \rVert$
 
-(a) Show that d is a metric on V.
+(a) 证明 d 是 V 上的度量。
 
-(b) Show that if V is finite-dimensional, then d is a complete metric on V (meaning that every Cauchy sequence converges).
+(b) 证明如果 V 是有限维的，那么 d 是 V 上的完备度量（即每个柯西序列都收敛）。
 
-(c) Show that every finite-dimensional subspace of V is a closed subset of V (with respect to the metric d).
+(c) 证明 V 的每个有限维子空间都是 V 的闭子集（关于度量 d）。
 
-Fix a positive integer n. The Laplacian $\Delta p$ of a twice differentiable function $p$ on $\mathbf { R } ^ { n }$ is the function on $\mathbf { R } ^ { n }$ defined by
+固定正整数 n。$\mathbf { R } ^ { n }$ 上二次可微函数 $p$ 的拉普拉斯算子 $\Delta p$ 是 $\mathbf { R } ^ { n }$ 上由下式定义的函数：
 
 $$
 \Delta p = \frac {\partial^ {2} p}{\partial x _ {1} ^ {2}} + \dots + \frac {\partial^ {2} p}{\partial x _ {n} ^ {2}}.
 $$
 
-The function $p$ is called harmonic if $\Delta p = 0$
+函数 $p$ 称为调和的，如果 $\Delta p = 0$
 
-A polynomial on $\mathbf { R } ^ { n }$ is a linear combination of functions of the form ${ x _ { 1 } } ^ { m _ { 1 } } \cdots { x _ { n } } ^ { m _ { n } }$ , where $m _ { 1 } , \ldots , m _ { n }$ are nonnegative integers.
+$\mathbf { R } ^ { n }$ 上的多项式是形如 ${ x _ { 1 } } ^ { m _ { 1 } } \cdots { x _ { n } } ^ { m _ { n } }$ 的函数的线性组合，其中 $m _ { 1 } , \ldots , m _ { n }$ 是非负整数。
 
-Suppose $q$ is a polynomial on $\mathbf { R } ^ { n }$ . Prove that there exists a harmonic polynomial $p$ on $\mathbf { R } ^ { n }$ such that $p ( x ) = q ( x )$ for every $x \in \mathbf { R } ^ { n }$ with $\| x \| = 1$
+假设 $q$ 是 $\mathbf { R } ^ { n }$ 上的多项式。证明存在 $\mathbf { R } ^ { n }$ 上的调和多项式 $p$，使得对每个满足 $\| x \| = 1$ 的 $x \in \mathbf { R } ^ { n }$，都有 $p ( x ) = q ( x )$
 
-[The onlyfact about harmonicfunctions that you needfor this exercise is that if $p$ is a harmonicfunction on $\mathbf { R } ^ { n }$ and $p ( x ) = 0$ for all $x \in \mathbf { R } ^ { n }$ with $\| x \| = 1$ , then $p = 0 . ]$
+[本题所需的关于调和函数的唯一事实是：若 $p$ 是 $\mathbf { R } ^ { n }$ 上的调和函数，且对所有满足 $\| x \| = 1$ 的 $x \in \mathbf { R } ^ { n }$ 都有 $p ( x ) = 0$，则 $p = 0 . ]$
 
-Hint: A reasonable guess is that the desired harmonic polynomial $p$ is of the form $q + ( 1 - \| x \| ^ { 2 } ) r$ for some polynomial r. Prove that there is a polynomial r on $\mathbf { R } ^ { n }$ such that $q + ( 1 - \| x \| ^ { 2 } ) r$ is harmonic by defining an operator T on a suitable vector space by
+提示：一个合理的猜测是，所求的调和多项式 $p$ 具有 $q + ( 1 - \| x \| ^ { 2 } ) r$ 的形式，其中 r 是某个多项式。通过在适当的向量空间上定义算子 T
 
 $$
 T r = \Delta \big ((1 - \| x \| ^ {2}) r \big)
 $$
 
-and then showing that $T$ is injective and hence surjective.
+并随后证明 $T$ 是单射的、从而是满射的，来证明存在 $\mathbf { R } ^ { n }$ 上的多项式 r 使得 $q + ( 1 - \| x \| ^ { 2 } ) r$ 是调和的。
 
-Use inner products to prove Apollonius’s Identity: In a triangle with sides of length a, b, and $c _ { i }$ , let d be the length of the line segment from the midpoint of the side of length $c$ to the opposite vertex. Then
+利用内积证明阿波罗尼斯恒等式：在边长分别为 a、b 和 $c _ { i }$ 的三角形中，设 d 为从长度为 $c$ 的边的中点到对顶点的线段长度。则
 
 $$
 a ^ {2} + b ^ {2} = \frac {1}{2} c ^ {2} + 2 d ^ {2}.
@@ -652,153 +652,153 @@ $$
 
 ![](/images/9bc78f27adeff40b19d08f2cae65f579e51643762eaedccbe08e33e7fcec6798.jpg)
 
-## 6.B Orthonormal Bases
+## 6.B 标准正交基
 
-## 6.23 Definition orthonormal
+## 6.23 定义 标准正交
 
-A list of vectors is called orthonormal if each vector in the list has norm 1 and is orthogonal to all the other vectors in the list.
+一个向量列表称为标准正交的，如果列表中的每个向量的范数都是 1，且与列表中所有其他向量都正交。
 
-\- In other words, a list $e _ { 1 } , \ldots , e _ { m }$ of vectors in V is orthonormal if
+- 换言之，V 中的向量列表 $e _ { 1 } , \ldots , e _ { m }$ 是标准正交的，如果
 
 $$
 \langle e _ {j}, e _ {k} \rangle = \left\{ \begin{array}{l l} 1 & \text {if j = k ,} \\ 0 & \text {if j\neq k .} \end{array} \right.
 $$
 
-## 6.24 Example orthonormal lists
+## 6.24 例 标准正交列表
 
-(a) The standard basis in $\mathbf { F } ^ { n }$ is an orthonormal list.
+(a) $\mathbf { F } ^ { n }$ 中的标准基是标准正交列表。
 
-(b) ${ \bigl ( } { \frac { 1 } { \sqrt { 3 } } } , { \frac { 1 } { \sqrt { 3 } } } , { \frac { 1 } { \sqrt { 3 } } } { \bigr ) } , { \bigl ( } { - } { \frac { 1 } { \sqrt { 2 } } } , { \frac { 1 } { \sqrt { 2 } } } , 0 { \bigr ) }$ is an orthonormal list in $\mathbf { F } ^ { 3 }$
+(b) ${ \bigl ( } { \frac { 1 } { \sqrt { 3 } } } , { \frac { 1 } { \sqrt { 3 } } } , { \frac { 1 } { \sqrt { 3 } } } { \bigr ) } , { \bigl ( } { - } { \frac { 1 } { \sqrt { 2 } } } , { \frac { 1 } { \sqrt { 2 } } } , 0 { \bigr ) }$ 是 $\mathbf { F } ^ { 3 }$ 中的标准正交列表。
 
-(c) $\begin{array} { r l r } {  { \big ( \frac { 1 } { \sqrt { 3 } } , \frac { 1 } { \sqrt { 3 } } , \frac { 1 } { \sqrt { 3 } } \big ) , \big ( - \frac { 1 } { \sqrt { 2 } } , \frac { 1 } { \sqrt { 2 } } , 0 \big ) , \big ( \frac { 1 } { \sqrt { 6 } } , \frac { 1 } { \sqrt { 6 } } , - \frac { 2 } { \sqrt { 6 } } \big ) } } \end{array}$ is an orthonormal list in $\mathbf { F } ^ { 3 }$ .
+(c) $\begin{array} { r l r } {  { \big ( \frac { 1 } { \sqrt { 3 } } , \frac { 1 } { \sqrt { 3 } } , \frac { 1 } { \sqrt { 3 } } \big ) , \big ( - \frac { 1 } { \sqrt { 2 } } , \frac { 1 } { \sqrt { 2 } } , 0 \big ) , \big ( \frac { 1 } { \sqrt { 6 } } , \frac { 1 } { \sqrt { 6 } } , - \frac { 2 } { \sqrt { 6 } } \big ) } } \end{array}$ 是 $\mathbf { F } ^ { 3 }$ 中的标准正交列表。
 
-Orthonormal lists are particularly easy to work with, as illustrated by the next result.
+标准正交列表特别容易处理，如下一个结果所示。
 
-6.25 The norm of an orthonormal linear combination
+6.25 标准正交线性组合的范数
 
-If $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list of vectors in V, then
+如果 $e _ { 1 } , \ldots , e _ { m }$ 是 V 中的标准正交向量列表，那么
 
 $$
 \left\| a _ {1} e _ {1} + \dots + a _ {m} e _ {m} \right\| ^ {2} = | a _ {1} | ^ {2} + \dots + | a _ {m} | ^ {2}
 $$
 
-for all $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ .
+对所有 $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ 成立。
 
-Proof Because each $e _ { j }$ has norm 1, this follows easily from repeated applications of the Pythagorean Theorem (6.13). ■
+证明 因为每个 $e _ { j }$ 的范数都是 1，所以反复应用勾股定理（6.13）即可得到该结论。■
 
-The result above has the following important corollary.
+上述结果有以下重要推论。
 
-## 6.26 An orthonormal list is linearly independent
+## 6.26 标准正交列表是线性无关的
 
-Every orthonormal list of vectors is linearly independent.
+每个标准正交向量列表都是线性无关的。
 
-Proof Suppose $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list of vectors in V and $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ are such that
+证明 假设 $e _ { 1 } , \ldots , e _ { m }$ 是 V 中的标准正交向量列表，且 $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ 满足
 
 $$
 a _ {1} e _ {1} + \dots + a _ {m} e _ {m} = 0.
 $$
 
-Then $| a _ { 1 } | ^ { 2 } + \cdots + | a _ { m } | ^ { 2 } = 0 ( { \mathrm { b y ~ } } 6 . 2 5 )$ , which means that all the $\boldsymbol { a } _ { j } ^ { \prime } \mathbf { \dot { s } }$ are 0. Thus $e _ { 1 } , \ldots , e _ { m }$ is linearly independent. ■
+于是 $| a _ { 1 } | ^ { 2 } + \cdots + | a _ { m } | ^ { 2 } = 0 ( { \mathrm { b y ~ } } 6 . 2 5 )$，这意味着所有 $\boldsymbol { a } _ { j } ^ { \prime } \mathbf { \dot { s } }$ 都为 0。因此 $e _ { 1 } , \ldots , e _ { m }$ 线性无关。■
 
-## 6.27 Definition orthonormal basis
+## 6.27 定义 标准正交基
 
-An orthonormal basis of V is an orthonormal list of vectors in V that is also a basis of V.
+V 的标准正交基是 V 中向量的一个标准正交列表，同时也是 V 的基。
 
-For example, the standard basis is an orthonormal basis of $\mathbf { F } ^ { n }$ .
+例如，标准基是 $\mathbf { F } ^ { n }$ 的一个标准正交基。
 
-## 6.28 An orthonormal list of the right length is an orthonormal basis
+## 6.28 长度恰当的标准正交列表是标准正交基
 
-Every orthonormal list of vectors in V with length dim V is an orthonormal basis of V.
+V 中任何长度为 dim V 的标准正交向量列表都是 V 的标准正交基。
 
-Proof By 6.26, any such list must be linearly independent; because it has the right length, it is a basis—see 2.39. ■
+证明 由 6.26，任何这样的列表必定线性无关；由于它的长度恰当，它是基——见 2.39。■
 
-6.29 Example Show that
+6.29 例 证明
 
 $$
 \left(\frac {1}{2}, \frac {1}{2}, \frac {1}{2}, \frac {1}{2}\right), \left(\frac {1}{2}, \frac {1}{2}, - \frac {1}{2}, - \frac {1}{2}\right), \left(\frac {1}{2}, - \frac {1}{2}, - \frac {1}{2}, \frac {1}{2}\right), \left(- \frac {1}{2}, \frac {1}{2}, - \frac {1}{2}, \frac {1}{2}\right)
 $$
 
-is an orthonormal basis of $\mathbf { F } ^ { 4 }$ .
+是 $\mathbf { F } ^ { 4 }$ 的一个标准正交基。
 
-Solution We have
+解 我们有
 
 $$
 \left\| \left(\frac {1}{2}, \frac {1}{2}, \frac {1}{2}, \frac {1}{2}\right) \right\| = \sqrt {\left(\frac {1}{2}\right) ^ {2} + \left(\frac {1}{2}\right) ^ {2} + \left(\frac {1}{2}\right) ^ {2} + \left(\frac {1}{2}\right) ^ {2}} = 1.
 $$
 
-Similarly, the other three vectors in the list above also have norm 1.
+类似地，上面列表中其他三个向量的范数也为 1。
 
-We have
+我们有
 
 $$
 \left\langle \left(\frac {1}{2}, \frac {1}{2}, \frac {1}{2}, \frac {1}{2}\right), \left(\frac {1}{2}, \frac {1}{2}, - \frac {1}{2}, - \frac {1}{2}\right) \right\rangle = \frac {1}{2} \cdot \frac {1}{2} + \frac {1}{2} \cdot \frac {1}{2} + \frac {1}{2} \cdot (- \frac {1}{2}) + \frac {1}{2} \cdot (- \frac {1}{2}) = 0.
 $$
 
-Similarly, the inner product of any two distinct vectors in the list above also equals 0.
+类似地，上述列表中任意两个不同向量的内积也等于 0。
 
-Thus the list above is orthonormal. Because we have an orthonormal list of length four in the four-dimensional vector space $\mathbf { F } ^ { 4 }$ , this list is an orthonormal basis of $\mathbf { F } ^ { 4 }$ (by 6.28).
+因此上述列表是标准正交的。因为我们在四维向量空间 $\mathbf { F } ^ { 4 }$ 中有一个长度为四的标准正交列表，所以该列表是 $\mathbf { F } ^ { 4 }$ 的标准正交基（由 6.28）。
 
-In general, given a basis $e _ { 1 } , \ldots , e _ { n }$ of V and a vector $\nu \in V ,$ we know that there is some choice of scalars $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$ such that
+一般地，给定 V 的一个基 $e _ { 1 } , \ldots , e _ { n }$ 和一个向量 $\nu \in V ,$，我们知道存在标量 $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$ 的某种选取使得
 
 $$
 v = a _ {1} e _ {1} + \dots + a _ {n} e _ {n}.
 $$
 
-The importance of orthonormal bases stems mainly from the next result.
+标准正交基的重要性主要源于下一个结果。
 
-Computing the numbers $a _ { 1 } , \ldots , a _ { n }$ that satisfy the equation above can be difficult for an arbitrary basis of V. The next result shows, however, that this is easy for an orthonormal basis—just take $a _ { j } = \langle \nu , e _ { j } \rangle$
+对于 V 的任意基，计算满足上述方程的数值 $a _ { 1 } , \ldots , a _ { n }$ 可能很困难。然而，下一个结果表明，对于标准正交基这很容易——只需取 $a _ { j } = \langle \nu , e _ { j } \rangle$
 
-## 6.30 Writing a vector as linear combination of orthonormal basis
+## 6.30 将向量写成标准正交基的线性组合
 
-Suppose $e _ { 1 } , \ldots , e _ { n }$ is an orthonormal basis of V and $\nu \in V .$ Then
+假设 $e _ { 1 } , \ldots , e _ { n }$ 是 V 的标准正交基且 $\nu \in V .$，则
 
 $$
 v = \langle v, e _ {1} \rangle e _ {1} + \dots + \langle v, e _ {n} \rangle e _ {n}
 $$
 
-and
+且
 
 $$
 \| v \| ^ {2} = | \langle v, e _ {1} \rangle | ^ {2} + \dots + | \langle v, e _ {n} \rangle | ^ {2}.
 $$
 
-Proof Because $e _ { 1 } , \ldots , e _ { n }$ is a basis of $V ,$ there exist scalars $a _ { 1 } , \ldots , a _ { n }$ such that
+证明 因为 $e _ { 1 } , \ldots , e _ { n }$ 是 $V ,$ 的基，所以存在标量 $a _ { 1 } , \ldots , a _ { n }$ 使得
 
 $$
 v = a _ {1} e _ {1} + \dots + a _ {n} e _ {n}.
 $$
 
-Because $e _ { 1 } , \ldots , e _ { n }$ is orthonormal, taking the inner product of both sides of this equation with $e _ { j }$ gives $\langle \nu , e _ { j } \rangle = a _ { j }$ . Thus the first equation in 6.30 holds.
+因为 $e _ { 1 } , \ldots , e _ { n }$ 是标准正交的，所以用 $e _ { j }$ 与该等式两边作内积得到 $\langle \nu , e _ { j } \rangle = a _ { j }$。因此 6.30 中的第一个等式成立。
 
-The second equation in 6.30 follows immediately from the first equation and 6.25. ■
+6.30 中的第二个等式由第一个等式和 6.25 立即推出。■
 
-Now that we understand the usefulness of orthonormal bases, how do we go about finding them? For example, does ${ \mathcal { P } } _ { m } ( \mathbf { R } )$ , with inner product given by integration on Œ 1; 1 [see 6.4(c)], have an orthonormal basis? The next result will lead to answers to these questions.
+既然我们理解了标准正交基的用处，那么如何找到它们呢？例如，${ \mathcal { P } } _ { m } ( \mathbf { R } )$（其内积由 [ 1; 1] 上的积分给出 [见 6.4(c)]）是否有标准正交基？下一个结果将引出这些问题的答案。
 
 ```txt
-Danish mathematician Jørgen Gram (1850–1916) and German mathematician Erhard Schmidt (1876–1959) popularized this algorithm that constructs orthonormal lists.
+丹麦数学家 Jørgen Gram（1850–1916）和德国数学家 Erhard Schmidt（1876–1959）推广了这一构造标准正交列表的算法。
 ```
 
-The algorithm used in the next proof is called the Gram–Schmidt Procedure. It gives a method for turning a linearly independent list into an orthonormal list with the same span as the original list.
+下一个证明中使用的算法称为格拉姆-施密特过程。它给出了一种方法，将一个线性无关的列表转化为一个标准正交列表，且其张成与原列表的张成相同。
 
-## 6.31 Gram–Schmidt Procedure
+## 6.31 格拉姆-施密特过程
 
-Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is a linearly independent list of vectors in $V .$ Let $e _ { 1 } = \nu _ { 1 } / \| \nu _ { 1 } \|$ . For $j = 2 , \ldots , m$ , define $e _ { j }$ inductively by
+设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 $V .$ 中的线性无关向量列表。令 $e _ { 1 } = \nu _ { 1 } / \| \nu _ { 1 } \|$。对 $j = 2 , \ldots , m$，通过下式归纳地定义 $e _ { j }$：
 
 $$
 e _ {j} = \frac {v _ {j} - \langle v _ {j} , e _ {1} \rangle e _ {1} - \cdots - \langle v _ {j} , e _ {j - 1} \rangle e _ {j - 1}}{\| v _ {j} - \langle v _ {j} , e _ {1} \rangle e _ {1} - \cdots - \langle v _ {j} , e _ {j - 1} \rangle e _ {j - 1} \|}.
 $$
 
-Then $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list of vectors in V such that
+则 $e _ { 1 } , \ldots , e _ { m }$ 是 V 中的标准正交向量列表，使得
 
 $$
 \operatorname{span} (v _ {1}, \dots , v _ {j}) = \operatorname{span} (e _ {1}, \dots , e _ {j})
 $$
 
-for $j = 1 , \ldots , m .$
+对 $j = 1 , \ldots , m .$
 
-Proof We will show by induction on j that the desired conclusion holds. To get started with $j = 1$ , note that span $( \nu _ { 1 } ) = \operatorname { s p a n } ( e _ { 1 } )$ because $\nu _ { 1 }$ is a positive multiple of $e _ { 1 }$ .
+证明 我们将对 j 用归纳法来证明所需结论成立。为了从 $j = 1$ 开始，注意 span $( \nu _ { 1 } ) = \operatorname { s p a n } ( e _ { 1 } )$，因为 $\nu _ { 1 }$ 是 $e _ { 1 }$ 的正倍数。
 
-Suppose $1 < j < m$ and we have verified that
+假设 $1 < j < m$ 并且我们已经验证了
 
 ## 6.32
 
@@ -806,87 +806,87 @@ $$
 \operatorname{span} (v _ {1}, \dots , v _ {j - 1}) = \operatorname{span} (e _ {1}, \dots , e _ {j - 1}).
 $$
 
-Note that $\nu _ { j } \notin \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$ (because $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent). Thus $\nu _ { j } \notin \operatorname { s p a n } ( e _ { 1 } , . . . , e _ { j - 1 } )$ . Hence we are not dividing by 0 in the definition of $e _ { j }$ given in 6.31. Dividing a vector by its norm produces a new vector with norm 1; thus $\| e _ { j } \| = 1$
+注意 $\nu _ { j } \notin \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$（因为 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是线性无关的）。因此 $\nu _ { j } \notin \operatorname { s p a n } ( e _ { 1 } , . . . , e _ { j - 1 } )$。所以我们在 6.31 给出的 $e _ { j }$ 的定义中没有除以 0。把一个向量除以它的范数会得到一个新的范数为 1 的向量；因此 $\| e _ { j } \| = 1$
 
-Let $1 \le k < j$ . Then
+令 $1 \le k < j$。则
 
 $$
 \begin{array}{r l} & {\langle e _ {j}, e _ {k} \rangle = \left\langle \frac {v _ {j} - \langle v _ {j} , e _ {1} \rangle e _ {1} - \cdots - \langle v _ {j} , e _ {j - 1} \rangle e _ {j - 1}}{\| v _ {j} - \langle v _ {j} , e _ {1} \rangle e _ {1} - \cdots - \langle v _ {j} , e _ {j - 1} \rangle e _ {j - 1} \|}, e _ {k} \right\rangle} \\ & {\qquad = \frac {\langle v _ {j} , e _ {k} \rangle - \langle v _ {j} , e _ {k} \rangle}{\| v _ {j} - \langle v _ {j} , e _ {1} \rangle e _ {1} - \cdots - \langle v _ {j} , e _ {j - 1} \rangle e _ {j - 1} \|}} \\ & {\qquad = 0.} \end{array}
 $$
 
-Thus $e _ { 1 } , \ldots , e _ { j }$ is an orthonormal list.
+因此 $e _ { 1 } , \ldots , e _ { j }$ 是一个标准正交列表。
 
-From the definition of $e _ { j }$ given in 6.31, we see that $\nu _ { j } \in \operatorname { s p a n } ( e _ { 1 } , . . . , e _ { j } )$ Combining this information with 6.32 shows that
+由 6.31 给出的 $e _ { j }$ 的定义，我们看出 $\nu _ { j } \in \operatorname { s p a n } ( e _ { 1 } , . . . , e _ { j } )$ 把这个信息与 6.32 结合起来就表明
 
 $$
 \operatorname{span} \left(v _ {1}, \dots , v _ {j}\right) \subset \operatorname{span} \left(e _ {1}, \dots , e _ {j}\right).
 $$
 
-Both lists above are linearly independent (the $\nu \mathbf { \bar { s } }$ by hypothesis, the $e \mathrm { { : } } \mathrm { { s } }$ by orthonormality and 6.26). Thus both subspaces above have dimension $j$ , and hence they are equal, completing the proof.
+上面两个列表都是线性无关的（$\nu \mathbf { \bar { s } }$ 由假设，$e \mathrm { { : } } \mathrm { { s } }$ 由标准正交性和 6.26）。因此上面两个子空间的维数都是 $j$，从而它们相等，完成了证明。
 
-6.33 Example Find an orthonormal basis of ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ , where the inner product is given by $\begin{array} { r } { \langle p , q \rangle = \int _ { - 1 } ^ { 1 } p ( x ) q ( x ) d x } \end{array}$
+6.33 例 求 ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ 的一个标准正交基，其中内积由 $\begin{array} { r } { \langle p , q \rangle = \int _ { - 1 } ^ { 1 } p ( x ) q ( x ) d x } \end{array}$ 给出
 
-Solution We will apply the Gram–Schmidt Procedure (6.31) to the basis $1 , x , x ^ { 2 }$
+解 我们将对基 $1 , x , x ^ { 2 }$ 应用格拉姆-施密特过程（6.31）
 
-To get started, with this inner product we have
+首先，在这个内积下我们有
 
 $$
 \| 1 \| ^ {2} = \int_ {- 1} ^ {1} 1 ^ {2} d x = 2.
 $$
 
-Thus $\| 1 \| = { \sqrt { 2 } }$ , and hence $e _ { 1 } = { \sqrt { \frac { 1 } { 2 } } } ,$
+因此 $\| 1 \| = { \sqrt { 2 } }$，从而 $e _ { 1 } = { \sqrt { \frac { 1 } { 2 } } } ,$
 
-Now the numerator in the expression for $e _ { 2 }$ is
+现在 $e _ { 2 }$ 的表达式中的分子是
 
 $$
 x - \langle x, e _ {1} \rangle e _ {1} = x - \left(\int_ {- 1} ^ {1} x \sqrt {\frac {1}{2}} d x\right) \sqrt {\frac {1}{2}} = x.
 $$
 
-We have
+我们有
 
 $$
 \| x \| ^ {2} = \int_ {- 1} ^ {1} x ^ {2} d x = \frac {2}{3}.
 $$
 
-Thus $\left\| x \right\| = { \sqrt { \frac { 2 } { 3 } } }$ , and hence $e _ { 2 } = { \sqrt { \frac { 3 } { 2 } } } x$
+因此 $\left\| x \right\| = { \sqrt { \frac { 2 } { 3 } } }$，从而 $e _ { 2 } = { \sqrt { \frac { 3 } { 2 } } } x$
 
-Now the numerator in the expression for $e _ { 3 }$ is
+现在 $e _ { 3 }$ 的表达式中的分子是
 
 $$
 \begin{array}{l} x ^ {2} - \langle x ^ {2}, e _ {1} \rangle e _ {1} - \langle x ^ {2}, e _ {2} \rangle e _ {2} \\ = x ^ {2} - \left(\int_ {- 1} ^ {1} x ^ {2} \sqrt {\frac {1}{2}} d x\right) \sqrt {\frac {1}{2}} - \left(\int_ {- 1} ^ {1} x ^ {2} \sqrt {\frac {3}{2}} x d x\right) \sqrt {\frac {3}{2}} x \\ = x ^ {2} - \frac {1}{3}. \end{array}
 $$
 
-We have
+我们有
 
 $$
 \| x ^ {2} - \frac {1}{3} \| ^ {2} = \int_ {- 1} ^ {1} \left(x ^ {4} - \frac {2}{3} x ^ {2} + \frac {1}{9}\right) d x = \frac {8}{4 5}.
 $$
 
-Thus $\textstyle \| x ^ { 2 } - { \frac { 1 } { 3 } } \| = { \sqrt { \frac { 8 } { 4 5 } } }$ , and hence $e _ { 3 } = { \sqrt { \frac { 4 5 } { 8 } } } ( x ^ { 2 } - { \textstyle { \frac { 1 } { 3 } } } )$
+因此 $\textstyle \| x ^ { 2 } - { \frac { 1 } { 3 } } \| = { \sqrt { \frac { 8 } { 4 5 } } }$，从而 $e _ { 3 } = { \sqrt { \frac { 4 5 } { 8 } } } ( x ^ { 2 } - { \textstyle { \frac { 1 } { 3 } } } )$
 
-Thus
+因此
 
 $$
 \sqrt {\frac {1}{2}}, \sqrt {\frac {3}{2}} x, \sqrt {\frac {4 5}{8}} \left(x ^ {2} - \frac {1}{3}\right)
 $$
 
-is an orthonormal list of length 3 in ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ . Hence this orthonormal list is an orthonormal basis of $\mathcal { P } _ { 2 } ( \mathbf { R } )$ by 6.28.
+是 ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ 中长度为 3 的标准正交列表。因此，由 6.28，这个标准正交列表是 $\mathcal { P } _ { 2 } ( \mathbf { R } )$ 的标准正交基。
 
-Now we can answer the question about the existence of orthonormal bases.
+现在我们可以回答关于标准正交基存在性的问题了。
 
-## 6.34 Existence of orthonormal basis
+## 6.34 标准正交基的存在性
 
-Every finite-dimensional inner product space has an orthonormal basis.
+每个有限维内积空间都有标准正交基。
 
-Proof Suppose V is finite-dimensional. Choose a basis of V. Apply the Gram–Schmidt Procedure (6.31) to it, producing an orthonormal list with length dim V. By 6.28, this orthonormal list is an orthonormal basis of V.
+证明 假设 V 是有限维的。选取 V 的一个基。对它应用格拉姆-施密特过程（6.31），得到一个长度为 dim V 的标准正交列表。由 6.28，这个标准正交列表是 V 的标准正交基。
 
-Sometimes we need to know not only that an orthonormal basis exists, but also that every orthonormal list can be extended to an orthonormal basis. In the next corollary, the Gram–Schmidt Procedure shows that such an extension is always possible.
+有时我们不仅需要知道标准正交基存在，还需要知道每个标准正交列表都可以扩充为标准正交基。在下一个推论中，格拉姆-施密特过程表明这样的扩充总是可能的。
 
-## 6.35 Orthonormal list extends to orthonormal basis
+## 6.35 标准正交列表扩充为标准正交基
 
-Suppose V is finite-dimensional. Then every orthonormal list of vectors in V can be extended to an orthonormal basis of V.
+假设 V 是有限维的。那么 V 中每个标准正交向量列表都可以扩充为 V 的标准正交基。
 
-Proof Suppose $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list of vectors in V. Then $e _ { 1 } , \ldots , e _ { m }$ is linearly independent (by 6.26). Hence this list can be extended to a basis $e _ { 1 } , \ldots , e _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ of V (see 2.33). Now apply the Gram–Schmidt Procedure (6.31) to $e _ { 1 } , \ldots , e _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ , producing an orthonormal list
+证明 假设 $e _ { 1 } , \ldots , e _ { m }$ 是 V 中的标准正交向量列表。那么 $e _ { 1 } , \ldots , e _ { m }$ 是线性无关的（由 6.26）。因此，这个列表可以扩充为 V 的一个基 $e _ { 1 } , \ldots , e _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$（见 2.33）。现在对 $e _ { 1 } , \ldots , e _ { m } , \nu _ { 1 } , \ldots , \nu _ { n }$ 应用格拉姆-施密特过程（6.31），得到一个标准正交列表
 
 ## 6.36
 
@@ -894,101 +894,101 @@ $$
 e _ {1}, \ldots , e _ {m}, f _ {1}, \ldots , f _ {n};
 $$
 
-here the formula given by the Gram–Schmidt Procedure leaves the first m vectors unchanged because they are already orthonormal. The list above is an orthonormal basis of V by 6.28.
+这里格拉姆-施密特过程给出的公式使前 m 个向量保持不变，因为它们已经是标准正交的。由 6.28，上面的列表是 V 的一个标准正交基。
 
-Recall that a matrix is called upper triangular if all entries below the diagonal equal 0. In other words, an upper-triangular matrix looks like this:
+回忆一下，如果一个矩阵对角线以下的所有元素都等于 0，则称该矩阵为上三角的。换句话说，上三角矩阵看起来像这样：
 
 $$
 \left( \begin{array}{c c c} * & & * \\ & \ddots & \\ 0 & & * \end{array} \right),
 $$
 
-where the 0 in the matrix above indicates that all entries below the diagonal equal 0, and asterisks are used to denote entries on and above the diagonal.
+其中上面矩阵中的 0 表示对角线以下的所有元素都等于 0，星号用来表示对角线上及对角线以上的元素。
 
-In the last chapter we showed that if V is a finite-dimensional complex vector space, then for each operator on V there is a basis with respect to which the matrix of the operator is upper triangular (see 5.27). Now that we are dealing with inner product spaces, we would like to know whether there exists an orthonormal basis with respect to which we have an upper-triangular matrix.
+在上一章中我们证明了，如果 V 是有限维复向量空间，那么对于 V 上的每个算子，都存在一个基，使得该算子关于这个基的矩阵是上三角的（见 5.27）。既然我们现在处理的是内积空间，我们想知道是否存在一个标准正交基，使得算子关于这个基的矩阵是上三角的。
 
-The next result shows that the existence of a basis with respect to which T has an upper-triangular matrix implies the existence of an orthonormal basis with this property. This result is true on both real and complex vector spaces (although on a real vector space, the hypothesis holds only for some operators).
+下一个结果表明，存在一个基使得 T 关于它的矩阵是上三角的，就蕴含存在一个具有此性质的标准正交基。这个结果在实向量空间和复向量空间上都成立（尽管在实向量空间上，假设只对某些算子成立）。
 
-## 6.37 Upper-triangular matrix with respect to orthonormal basis
+## 6.37 关于标准正交基的上三角矩阵
 
-Suppose $T \in { \mathcal { L } } ( V )$ . If T has an upper-triangular matrix with respect to some basis of V, then T has an upper-triangular matrix with respect to some orthonormal basis of V.
+假设 $T \in { \mathcal { L } } ( V )$。如果 T 关于 V 的某个基有上三角矩阵，那么 T 关于 V 的某个标准正交基有上三角矩阵。
 
-Proof Suppose T has an upper-triangular matrix with respect to some basis $\nu _ { 1 } , \ldots , \nu _ { n }$ of V. Thus span $( \nu _ { 1 } , \ldots , \nu _ { j } )$ is invariant under T for each $j =$ $1 , \ldots , n$ (see 5.26).
+证明 假设 T 关于 V 的某个基 $\nu _ { 1 } , \ldots , \nu _ { n }$ 有上三角矩阵。于是对每个 $j =$ $1 , \ldots , n$，span $( \nu _ { 1 } , \ldots , \nu _ { j } )$ 在 T 下不变（见 5.26）。
 
-Apply the Gram–Schmidt Procedure to $\nu _ { 1 } , \ldots , \nu _ { n }$ , producing an orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of V. Because
+对 $\nu _ { 1 } , \ldots , \nu _ { n }$ 应用格拉姆-施密特过程，得到 V 的标准正交基 $e _ { 1 } , \ldots , e _ { n }$。因为对每个 j 有
 
 $$
 \operatorname{span} (e _ {1}, \dots , e _ {j}) = \operatorname{span} (v _ {1}, \dots , v _ {j})
 $$
 
-for each j (see 6.31), we conclude that span $( e _ { 1 } , \dots , e _ { j } )$ is invariant under T for each $j = 1 , \dotsc , n$ . Thus, by 5.26, T has an upper-triangular matrix with respect to the orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ ■
+（见 6.31），我们断定对每个 $j = 1 , \dotsc , n$，span $( e _ { 1 } , \dots , e _ { j } )$ 在 T 下不变。因此，由 5.26，T 关于标准正交基 $e _ { 1 } , \ldots , e _ { n }$ 有上三角矩阵。■
 
-German mathematician Issai Schur (1875–1941) published the first proofofthe next result in 1909.
+德国数学家 Issai Schur（1875–1941）于 1909 年发表了下一个结果的第一个证明。
 
-The next result is an important application of the result above.
+下一个结果是上述结果的一个重要应用。
 
-## 6.38 Schur’s Theorem
+## 6.38 舒尔定理
 
-Suppose V is a finite-dimensional complex vector space and $T \in { \mathcal { L } } ( V )$ Then T has an upper-triangular matrix with respect to some orthonormal basis of V.
+假设 V 是有限维复向量空间且 $T \in { \mathcal { L } } ( V )$。那么 T 关于 V 的某个标准正交基有上三角矩阵。
 
-Proof Recall that T has an upper-triangular matrix with respect to some basis of V (see 5.27). Now apply 6.37. ■
+证明 回忆 T 关于 V 的某个基有上三角矩阵（见 5.27）。现在应用 6.37。■
 
-## Linear Functionals on Inner Product Spaces
+## 内积空间上的线性泛函
 
-Because linear maps into the scalar field F play a special role, we defined a special name for them in Section 3.F. That definition is repeated below in case you skipped Section 3.F.
+因为到标量域 F 的线性映射起着特殊作用，我们在 3.F 节中为它们定义了一个专门的名称。如果你跳过了 3.F 节，下面重复该定义。
 
-## 6.39 Definition linearfunctional
+## 6.39 定义 线性泛函
 
-A linearfunctional on V is a linear map from V to F. In other words, a linear functional is an element of $\mathcal { L } ( V , \mathbf { F } )$
+V 上的线性泛函是从 V 到 F 的线性映射。换言之，线性泛函是对偶空间 $\mathcal { L } ( V , \mathbf { F } )$ 中的元素。
 
-6.40 Example The function $\varphi : \mathbf { F } ^ { 3 }  \mathbf { F }$ defined by
+6.40 例 由
 
 $$
 \varphi (z _ {1}, z _ {2}, z _ {3}) = 2 z _ {1} - 5 z _ {2} + z _ {3}
 $$
 
-is a linear functional on $\mathbf { F } ^ { 3 }$ . We could write this linear functional in the form
+定义的函数 $\varphi : \mathbf { F } ^ { 3 }  \mathbf { F }$ 是 $\mathbf { F } ^ { 3 }$ 上的线性泛函。我们可以把该线性泛函写成如下形式：
 
 $$
 \varphi (z) = \langle z, u \rangle
 $$
 
-for every $z \in \mathbf { F } ^ { 3 }$ , where $u = ( 2 , - 5 , 1 )$
+对每个 $z \in \mathbf { F } ^ { 3 }$ 成立，其中 $u = ( 2 , - 5 , 1 )$
 
-6.41 Example The function $\varphi \colon { \mathcal { P } } _ { 2 } ( \mathbf { R } )  \mathbf { R }$ defined by
+6.41 例 由
 
 $$
 \varphi (p) = \int_ {- 1} ^ {1} p (t) (\cos (\pi t)) d t
 $$
 
-is a linear functional on $\mathcal { P } _ { 2 } ( \mathbf { R } )$ (here the inner product on $\mathcal { P } _ { 2 } ( \mathbf { R } )$ is multiplication followed by integration on Œ 1; 1; see 6.33). It is not obvious that there exists $u \in \mathscr { P } _ { 2 } ( \mathbf { R } )$ such that
+定义的函数 $\varphi \colon { \mathcal { P } } _ { 2 } ( \mathbf { R } )  \mathbf { R }$ 是 $\mathcal { P } _ { 2 } ( \mathbf { R } )$ 上的线性泛函（这里 $\mathcal { P } _ { 2 } ( \mathbf { R } )$ 上的内积是先作乘法再在 [ 1; 1] 上积分；见 6.33）。并不显然存在 $u \in \mathscr { P } _ { 2 } ( \mathbf { R } )$ 使得
 
 $$
 \varphi (p) = \langle p, u \rangle
 $$
 
-for every $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$ [we cannot take $u ( t ) = \cos ( \pi t )$ because that function is not an element of $\mathcal { P } _ { 2 } ( \mathbf { R } ) ]$
+对每个 $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$ 成立［我们不能取 $u ( t ) = \cos ( \pi t )$，因为该函数不是 $\mathcal { P } _ { 2 } ( \mathbf { R } ) ]$ 的元素］。
 
-If $u \in V ,$ then the map that sends v to $\langle \nu , u \rangle$ is a linear functional on $V .$ The next result shows that every linear functional on V is of this form. Example 6.41 above illustrates the power of the next result because for the linear functional in that example, there is no obvious candidate for u.
+若 $u \in V ,$，则把 v 映到 $\langle \nu , u \rangle$ 的映射是 $V .$ 上的线性泛函。下一个结果表明 V 上的每个线性泛函都具有这种形式。上面的例 6.41 说明了下一个结果的力量，因为对于该例中的线性泛函，并没有明显的 u 的候选者。
 
-The next result is named in honor of Hungarian mathematician Frigyes Riesz (1880–1956), who proved several results early in the twentieth century that look very much like the result below.
+下一个结果以匈牙利数学家 Frigyes Riesz（1880–1956）的名字命名，他在二十世纪初证明的几个结果与下面的结果非常相似。
 
-## 6.42 Riesz Representation Theorem
+## 6.42 Riesz 表示定理
 
-Suppose V is finite-dimensional and $\varphi$ is a linear functional on V. Then there is a unique vector $u \in V$ such that
+假设 $\varphi$ 是 V 上的线性泛函，且 V 是有限维的。则存在唯一的向量 $u \in V$，使得
 
 $$
 \varphi (v) = \langle v, u \rangle
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$ 成立。
 
-Proof First we show there exists a vector $u \in V$ such that $\varphi ( \nu ) = \langle \nu , u \rangle$ for every $\nu \in V .$ Let $e _ { 1 } , \ldots , e _ { n }$ be an orthonormal basis of V. Then
+证明 首先我们证明存在向量 $u \in V$，使得对每个 $\varphi ( \nu ) = \langle \nu , u \rangle$ 都有 $\nu \in V .$。设 $e _ { 1 } , \ldots , e _ { n }$ 是 V 的标准正交基。则
 
 $$
 \begin{array}{r l} \varphi (v) & = \varphi (\langle v, e _ {1} \rangle e _ {1} + \dots + \langle v, e _ {n} \rangle e _ {n}) \\ & = \langle v, e _ {1} \rangle \varphi (e _ {1}) + \dots + \langle v, e _ {n} \rangle \varphi (e _ {n}) \\ & = \langle v, \overline {{\varphi (e _ {1})}} e _ {1} + \dots + \overline {{\varphi (e _ {n})}} e _ {n} \rangle \end{array}
 $$
 
-for every $\nu \in V ,$ where the first equality comes from 6.30. Thus setting
+对每个 $\nu \in V ,$ 成立，其中第一个等号来自 6.30。因此令
 
 6.43
 
@@ -996,236 +996,236 @@ $$
 u = \overline {{\varphi (e _ {1})}} e _ {1} + \dots + \overline {{\varphi (e _ {n})}} e _ {n},
 $$
 
-we have $\varphi ( \nu ) = \langle \nu , u \rangle$ for every $\nu \in V ,$ , as desired.
+则对每个 $\varphi ( \nu ) = \langle \nu , u \rangle$ 都有 $\nu \in V ,$，正如所要求的那样。
 
-Now we prove that only one vector $u ~ \in ~ V$ has the desired behavior. Suppose $u _ { 1 } , u _ { 2 } \in V$ are such that
+现在我们证明只有一个向量 $u ~ \in ~ V$ 具有所要求的性质。假设 $u _ { 1 } , u _ { 2 } \in V$ 满足
 
 $$
 \varphi (v) = \langle v, u _ {1} \rangle = \langle v, u _ {2} \rangle
 $$
 
-for every $\nu \in V .$ Then
+对每个 $\nu \in V .$ 成立。则
 
 $$
 0 = \langle v, u _ {1} \rangle - \langle v, u _ {2} \rangle = \langle v, u _ {1} - u _ {2} \rangle
 $$
 
-for every $\nu \in V .$ Taking $\nu = u _ { 1 } - u _ { 2 }$ shows that $u _ { 1 } - u _ { 2 } = 0$ . In other words, $u _ { 1 } = u _ { 2 }$ , completing the proof of the uniqueness part of the result. ■
+对每个 $\nu \in V .$ 成立。取 $\nu = u _ { 1 } - u _ { 2 }$ 可得 $u _ { 1 } - u _ { 2 } = 0$。换言之，$u _ { 1 } = u _ { 2 }$，这就完成了该结论唯一性部分的证明。■
 
-6.44 Example Find $u \in \mathscr { P } _ { 2 } ( \mathbf { R } )$ such that
+6.44 例 求 $u \in \mathscr { P } _ { 2 } ( \mathbf { R } )$，使得
 
 $$
 \int_ {- 1} ^ {1} p (t) (\cos (\pi t)) d t = \int_ {- 1} ^ {1} p (t) u (t) d t
 $$
 
-for every $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$
+对每个 $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$
 
-Solution Let $\begin{array} { r } { \varphi ( p ) = \int _ { - 1 } ^ { 1 } p ( t ) \big ( \cos ( \pi t ) \big ) \ d t } \end{array}$ dt. Applying formula 6.43 from R - the proof above, and using the orthonormal basis from Example 6.33, we have
+解 令 $\begin{array} { r } { \varphi ( p ) = \int _ { - 1 } ^ { 1 } p ( t ) \big ( \cos ( \pi t ) \big ) \ d t } \end{array}$ dt。应用上面 R 中的公式 6.43 的证明，并使用例 6.33 中的标准正交基，我们有
 
 $$
 \begin{array}{l} u (x) = \Big (\int_ {- 1} ^ {1} \sqrt {\frac {1}{2}} \big (\cos (\pi t) \big)   d t \Big) \sqrt {\frac {1}{2}} + \Big (\int_ {- 1} ^ {1} \sqrt {\frac {3}{2}} t \big (\cos (\pi t) \big)   d t \Big) \sqrt {\frac {3}{2}} x \\ \qquad + \Big (\int_ {- 1} ^ {1} \sqrt {\frac {4 5}{8}} \big (t ^ {2} - \frac {1}{3} \big) \big (\cos (\pi t) \big)   d t \Big) \sqrt {\frac {4 5}{8}} \big (x ^ {2} - \frac {1}{3} \big). \end{array}
 $$
 
-A bit of calculus shows that
+一点微积分计算表明
 
 $$
 u (x) = - \frac {4 5}{2 \pi^ {2}} \bigl (x ^ {2} - \frac {1}{3} \bigr).
 $$
 
-Suppose V is finite-dimensional and $\varphi$ a linear functional on V. Then 6.43 gives a formula for the vector u that satisfies $\varphi ( \nu ) = \langle \nu , u \rangle$ for all $\nu \in V .$ Specifically, we have
+假设 V 是有限维的，且 $\varphi$ 是 V 上的线性泛函。那么 6.43 给出了满足对所有 $\nu \in V .$ 都有 $\varphi ( \nu ) = \langle \nu , u \rangle$ 的向量 u 的公式。具体地，我们有
 
 $$
 u = \overline {{\varphi (e _ {1})}} e _ {1} + \dots + \overline {{\varphi (e _ {n})}} e _ {n}.
 $$
 
-The right side of the equation above seems to depend on the orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ as well as on $\varphi$ . However, 6.42 tells us that u is uniquely determined by $\varphi$ . Thus the right side of the equation above is the same regardless of which orthonormal basis $e _ { 1 } , \ldots , e _ { n }$ of $V$ is chosen.
+上述方程的右侧似乎既依赖于标准正交基 $e _ { 1 } , \ldots , e _ { n }$，也依赖于 $\varphi$。然而，6.42 告诉我们 u 由 $\varphi$ 唯一确定。因此，无论选择 $V$ 的哪个标准正交基 $e _ { 1 } , \ldots , e _ { n }$，上述方程的右侧都是相同的。
 
-## EXERCISES 6.B
+## 习题 6.B
 
-1 (a) Suppose $\theta \in \textbf { R }$ . Show that $( \cos \theta , \sin \theta ) , ( - \sin \theta , \cos \theta )$ and .cos ; sin $\theta ) , ( \sin \theta , - \cos \theta )$ are orthonormal bases of ${ \bf R } ^ { 2 }$
+1 (a) 假设 $\theta \in \textbf { R }$。证明 $( \cos \theta , \sin \theta ) , ( - \sin \theta , \cos \theta )$ 和 .cos θ; sin $\theta ) , ( \sin \theta , - \cos \theta )$ 是 ${ \bf R } ^ { 2 }$ 的标准正交基
 
-(b) Show that each orthonormal basis of ${ \bf R } ^ { 2 }$ is of the form given by one of the two possibilities of part (a).
+(b) 证明 ${ \bf R } ^ { 2 }$ 的每个标准正交基都具有 (a) 中两种可能性之一所给出的形式。
 
-2 Suppose $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list of vectors in V. Let $\nu \in V .$ Prove that
+2 设 $e _ { 1 } , \ldots , e _ { m }$ 是 V 中的标准正交向量列表。令 $\nu \in V .$ 证明
 
 $$
 \left\| v \right\| ^ {2} = | \langle v, e _ {1} \rangle | ^ {2} + \dots + | \langle v, e _ {m} \rangle | ^ {2}
 $$
 
-if and only if $\nu \in \operatorname { s p a n } ( e _ { 1 } , \ldots , e _ { m } )$
+当且仅当 $\nu \in \operatorname { s p a n } ( e _ { 1 } , \ldots , e _ { m } )$
 
-3 Suppose $T \in \mathcal { L } ( { \bf R } ^ { 3 } )$ has an upper-triangular matrix with respect to the basis $( 1 , 0 , 0 ) , ( 1 , 1 , 1 ) , ( 1 , 1 , 2 )$ . Find an orthonormal basis of ${ \mathbf { R } } ^ { 3 }$ (use the usual inner product on $\mathbf { R } ^ { 3 } )$ with respect to which $T$ has an upper-triangular matrix.
+3 设 $T \in \mathcal { L } ( { \bf R } ^ { 3 } )$ 关于基 $( 1 , 0 , 0 ) , ( 1 , 1 , 1 ) , ( 1 , 1 , 2 )$ 具有上三角矩阵。求 ${ \mathbf { R } } ^ { 3 }$ 的一个标准正交基（使用 $\mathbf { R } ^ { 3 } )$ 上的通常内积，关于该内积 $T$ 具有上三角矩阵。
 
-4 Suppose n is a positive integer. Prove that
+4 设 n 是正整数。证明
 
 $$
 \frac {1}{\sqrt {2 \pi}}, \frac {\cos x}{\sqrt {\pi}}, \frac {\cos 2 x}{\sqrt {\pi}}, \dots , \frac {\cos n x}{\sqrt {\pi}}, \frac {\sin x}{\sqrt {\pi}}, \frac {\sin 2 x}{\sqrt {\pi}}, \dots , \frac {\sin n x}{\sqrt {\pi}}
 $$
 
-is an orthonormal list of vectors in $C \left[ - \pi , \pi \right]$ , the vector space of continuous real-valued functions on $[ - \pi , \pi ]$ with inner product
+是 $C \left[ - \pi , \pi \right]$ 中的标准正交向量列表，其中 $C \left[ - \pi , \pi \right]$ 是 $[ - \pi , \pi ]$ 上的连续实值函数构成的向量空间，其内积为
 
 $$
 \langle f, g \rangle = \int_ {- \pi} ^ {\pi} f (x) g (x) d x.
 $$
 
-[The orthonormal list above is often usedfor modeling periodic phenomena such as tides.]
+[上面的标准正交列表常用于对潮汐等周期现象建模。]
 
-On ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ , consider the inner product given by
+在 ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ 上，考虑由下式给出的内积
 
 $$
 \langle p, q \rangle = \int_ {0} ^ {1} p (x) q (x) d x.
 $$
 
-Apply the Gram–Schmidt Procedure to the basis 1; $x , x ^ { 2 }$ to produce an orthonormal basis of $\mathcal { P } _ { 2 } ( \mathbf { R } )$
+对基 1；$x , x ^ { 2 }$ 应用格拉姆-施密特过程，以生成 $\mathcal { P } _ { 2 } ( \mathbf { R } )$ 的标准正交基
 
-Find an orthonormal basis of ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ (with inner product as in Exercise 5) such that the differentiation operator (the operator that takes p to $p ^ { \prime } )$ on ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ has an upper-triangular matrix with respect to this basis.
+求 ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ 的一组标准正交基（内积如习题 5 所定义），使得微分算子（在 ${ \mathcal { P } } _ { 2 } ( \mathbf { R } )$ 上把 p 映到 $p ^ { \prime } )$ 的算子）关于这组基有上三角矩阵。
 
-Find a polynomial $q \in \mathcal { P } _ { 2 } ( { \bf R } )$ such that
+求一个多项式 $q \in \mathcal { P } _ { 2 } ( { \bf R } )$，使得
 
 $$
 p \left(\frac {1}{2}\right) = \int_ {0} ^ {1} p (x) q (x) d x
 $$
 
-for every $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$
+对每个 $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$ 成立。
 
-8 Find a polynomial $q \in \mathcal { P } _ { 2 } ( { \bf R } )$ such that
+8 求一个多项式 $q \in \mathcal { P } _ { 2 } ( { \bf R } )$，使得
 
 $$
 \int_ {0} ^ {1} p (x) (\cos \pi x) d x = \int_ {0} ^ {1} p (x) q (x) d x
 $$
 
-for every $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$
+对每个 $p \in \mathcal { P } _ { 2 } ( \mathbf { R } )$ 成立。
 
-9 What happens if the Gram–Schmidt Procedure is applied to a list of vectors that is not linearly independent?
+9 如果把格拉姆–施密特过程应用于一个不是线性无关的向量列表，会发生什么？
 
-Suppose V is a real inner product space and $\nu _ { 1 } , \ldots , \nu _ { m }$ is a linearly independent list of vectors in V. Prove that there exist exactly $2 ^ { m }$ orthonormal lists $e _ { 1 } , \ldots , e _ { m }$ of vectors in V such that
+设 V 是实内积空间，且 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 V 中一个线性无关的向量列表。证明 V 中恰好存在 $2 ^ { m }$ 个标准正交列表 $e _ { 1 } , \ldots , e _ { m }$，使得
 
 $$
 \operatorname{span} (v _ {1}, \dots , v _ {j}) = \operatorname{span} (e _ {1}, \dots , e _ {j})
 $$
 
-for all $j \in \{ 1 , \dotsc , m \}$
+对所有 $j \in \{ 1 , \dotsc , m \}$ 成立。
 
-Suppose $\langle \cdot , \cdot \rangle _ { 1 }$ and $\langle \cdot , \cdot \rangle _ { 2 }$ are inner products on V such that $\left. \nu , w \right. _ { 1 } = 0$ if and only if $\langle \nu , w \rangle _ { 2 } = 0$ . Prove that there is a positive number c such that $\langle \nu , w \rangle _ { 1 } = c \langle \nu , w \rangle _ { 2 }$ for every $\nu , w \in V .$
+设 $\langle \cdot , \cdot \rangle _ { 1 }$ 和 $\langle \cdot , \cdot \rangle _ { 2 }$ 是 V 上的内积，使得 $\left. \nu , w \right. _ { 1 } = 0$ 当且仅当 $\langle \nu , w \rangle _ { 2 } = 0$。证明存在正数 c，使得 $\langle \nu , w \rangle _ { 1 } = c \langle \nu , w \rangle _ { 2 }$ 对每个 $\nu , w \in V .$ 成立。
 
-Suppose V is finite-dimensional and $\langle \cdot , \cdot \rangle _ { 1 } , \langle \cdot , \cdot \rangle _ { 2 }$ are inner products on V with corresponding norms $\| \cdot \| _ { 1 }$ and $\| \cdot \| _ { 2 }$ . Prove that there exists a positive number c such that
+设 $\langle \cdot , \cdot \rangle _ { 1 } , \langle \cdot , \cdot \rangle _ { 2 }$ 是 V 上的内积，其对应的范数分别为 $\| \cdot \| _ { 1 }$ 和 $\| \cdot \| _ { 2 }$。证明存在正数 c，使得
 
 $$
 \| v \| _ {1} \leq c \| v \| _ {2}
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$ 成立。
 
-Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is a linearly independent list in V. Show that there exists $w \in V$ such that $\langle w , \nu _ { j } \rangle > 0$ for all $j \in \{ 1 , \dotsc , m \}$
+设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 V 中的线性无关列表。证明存在 $w \in V$，使得对所有 $j \in \{ 1 , \dotsc , m \}$ 都有 $\langle w , \nu _ { j } \rangle > 0$。
 
-Suppose $e _ { 1 } , \ldots , e _ { n }$ is an orthonormal basis of V and $\nu _ { 1 } , \ldots , \nu _ { n }$ are vectors in V such that
+设 $e _ { 1 } , \ldots , e _ { n }$ 是 V 的标准正交基，且 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 中的向量，使得对每个 j 都有
 
 $$
 \left\| e _ {j} - v _ {j} \right\| <   \frac {1}{\sqrt {n}}
 $$
 
-for each j . Prove that $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V .$
+证明 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V .$ 的基。
 
-Suppose $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ is the vector space of continuous real-valued functions on the interval $[ - 1 , 1 ]$ with inner product given by
+设 $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 是区间 $[ - 1 , 1 ]$ 上连续实值函数构成的向量空间，其内积由
 
 $$
 \langle f, g \rangle = \int_ {- 1} ^ {1} f (x) g (x) d x
 $$
 
-for $f , g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ . Let $\varphi$ be the linear functional on $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ defined by $\varphi ( f ) = f ( 0 )$ . Show that there does not exist $g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ such that
+给出，其中 $f , g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$。设 $\varphi$ 是 $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 上的线性泛函，定义为 $\varphi ( f ) = f ( 0 )$。证明不存在 $g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 使得
 
 $$
 \varphi (f) = \langle f, g \rangle
 $$
 
-for every $f \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$
+对每个 $f \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 成立。
 
-[The exercise above shows that the Riesz Representation Theorem $_ { ( 6 . 4 2 ) }$ does not hold on infinite-dimensional vector spaces without additional hypotheses on V and '.]
+[上面的习题表明，Riesz Representation Theorem $_ { ( 6 . 4 2 ) }$ 在不附加关于 V 和 ' 的额外假设时，对无限维向量空间不成立。]
 
-Suppose $\mathbf { F } = \mathbf { C } , V$ is finite-dimensional, $T \in { \mathcal { L } } ( V )$ , all the eigenvalues of $T$ have absolute value less than 1, and $\epsilon > 0$ . Prove that there exists a positive integer m such that $\| T ^ { m } \nu \| \leq \epsilon \| \nu \|$ for every $\nu \in V .$
+假设 $\mathbf { F } = \mathbf { C } , V$ 是有限维的，$T \in { \mathcal { L } } ( V )$，$T$ 的所有特征值的绝对值都小于 1，且 $\epsilon > 0$。证明存在正整数 m，使得对每个 $\nu \in V .$ 都有 $\| T ^ { m } \nu \| \leq \epsilon \| \nu \|$
 
-17 For $u \in V ,$ let ˆu denote the linear functional on V defined by
+17 对 $u \in V ,$，令 ˆu 表示 V 上由下式定义的线性泛函
 
 $$
 (\Phi u) (v) = \langle v, u \rangle
 $$
 
-for $\nu \in V .$
+其中 $\nu \in V .$
 
-(a) Show that if F R, then ˆ is a linear map from V to $V ^ { \prime } .$ (Recall from Section 3.F that $V ^ { \prime } = \mathcal { L } ( V , \mathbf { F } )$ and that $V ^ { \prime }$ is called the dual space of V.)
+(a) 证明：若 F 为 R，则 ˆ 是从 V 到 $V ^ { \prime } .$ 的线性映射（回忆 3.F 节中 $V ^ { \prime } = \mathcal { L } ( V , \mathbf { F } )$，且 $V ^ { \prime }$ 称为 V 的对偶空间。）
 
-(b) Show that if F <sub>D</sub> C and $V \neq \{ 0 \}$ , then ˆ is not a linear map.
+(b) 证明：若 F = C 且 $V \neq \{ 0 \}$，则 ˆ 不是线性映射。
 
-(c) Show that ˆ is injective.
+(c) 证明 ˆ 是单射的。
 
-(d) Suppose $\mathbf { F } = \mathbf { R }$ and V is finite-dimensional. Use parts (a) and (c) and a dimension-counting argument (but without using 6.42) to show that ˆ is an isomorphism from V onto $V ^ { \prime } .$
+(d) 假设 $\mathbf { F } = \mathbf { R }$ 且 V 是有限维的。利用 (a) 和 (c) 以及维数计数论证（但不使用 6.42）证明 ˆ 是从 V 到 $V ^ { \prime } .$ 的同构。
 
-[Part (d) gives an alternative proofofthe Riesz Representation Theorem (6.42) when $\mathbf { F } = \mathbf { R }$ . Part (d) also gives a natural isomorphism (meaning that it does not depend on a choice ofbasis)from afinite-dimensional real inner product space onto its dual space.]
+[(d) 部分给出了当 $\mathbf { F } = \mathbf { R }$ 时 Riesz 表示定理（6.42）的另一种证明。(d) 部分还给出了从有限维实内积空间到其对偶空间的一个自然同构（即不依赖于基的选择的同构）。]
 
-## 6.C Orthogonal Complements and Minimization Problems
+## 6.C 正交补与极小化问题
 
-## Orthogonal Complements
+## 正交补
 
-## 6.45 Definition orthogonal complement, $U ^ { \perp }$
+## 6.45 定义 正交补，$U ^ { \perp }$
 
-If U is a subset of V, then the orthogonal complement of U, denoted $U ^ { \perp }$ is the set of all vectors in V that are orthogonal to every vector in U:
+若 U 是 V 的子集，则 U 的正交补，记作 $U ^ { \perp }$，是 V 中与 U 中每个向量都正交的所有向量构成的集合：
 
 $$
 U ^ {\perp} = \{v \in V: \langle v, u \rangle = 0 \text {   for   every   } u \in U \}.
 $$
 
-For example, if U is a line in $\mathbf { R } ^ { 3 }$ , then $U ^ { \perp }$ is the plane containing the origin that is perpendicular to U. If U is a plane in ${ \mathbf { R } } ^ { 3 }$ , then $U ^ { \perp }$ is the line containing the origin that is perpendicular to U.
+例如，如果 U 是 $\mathbf { R } ^ { 3 }$ 中的一条直线，那么 $U ^ { \perp }$ 是包含原点且垂直于 U 的平面。如果 U 是 ${ \mathbf { R } } ^ { 3 }$ 中的一个平面，那么 $U ^ { \perp }$ 是包含原点且垂直于 U 的直线。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-6.46 Basic properties of orthogonal complement
-(a) If U is a subset of V, then  $U^{\perp}$  is a subspace of V.
-(b)  $\{0\}^{\perp}=V.$ 
-(c)  $V^{\perp}=\{0\}.$ 
-(d) If U is a subset of V, then  $U\cap U^{\perp}\subset\{0\}.$ 
-(e) If U and W are subsets of V and  $U\subset W$ , then  $W^{\perp}\subset U^{\perp}$ .
+6.46 正交补的基本性质
+(a) 如果 U 是 V 的子集，那么 $U^{\perp}$ 是 V 的子空间。
+(b) $\{0\}^{\perp}=V.$
+(c) $V^{\perp}=\{0\}.$
+(d) 如果 U 是 V 的子集，那么 $U\cap U^{\perp}\subset\{0\}.$
+(e) 如果 U 和 W 是 V 的子集且 $U\subset W$，那么 $W^{\perp}\subset U^{\perp}$。
 </div>
 
-Proof
+证明
 
-(a) Suppose U is a subset of V. Then $\langle 0 , u \rangle = 0$ for every $u \in U$ ; thus $0 \in U ^ { \perp }$
+(a) 假设 U 是 V 的子集。那么对每个 $u \in U$ 都有 $\langle 0 , u \rangle = 0$；因此 $0 \in U ^ { \perp }$
 
-Suppose v; $w \in U ^ { \perp }$ . If $u \in U ,$ then
+假设 v，$w \in U ^ { \perp }$。如果 $u \in U ,$，那么
 
 $$
 \langle v + w, u \rangle = \langle v, u \rangle + \langle w, u \rangle = 0 + 0 = 0.
 $$
 
-Thus $\nu + w \in U ^ { \perp }$ . In other words, $U ^ { \perp }$ is closed under addition.
+因此 $\nu + w \in U ^ { \perp }$。换言之，$U ^ { \perp }$ 对加法封闭。
 
-Similarly, suppose $\lambda \in \mathbf { F }$ and $\nu \in U ^ { \perp }$ . If $u \in U ,$ , then
+类似地，假设 $\lambda \in \mathbf { F }$ 且 $\nu \in U ^ { \perp }$。如果 $u \in U ,$，那么
 
 $$
 \langle \lambda v, u \rangle = \lambda \langle v, u \rangle = \lambda \cdot 0 = 0.
 $$
 
-Thus $\lambda \nu \in U ^ { \perp }$ . In other words, $U ^ { \perp }$ is closed under scalar multiplication. Thus $U ^ { \perp }$ is a subspace of V.
+因此 $\lambda \nu \in U ^ { \perp }$。换言之，$U ^ { \perp }$ 对标量乘法封闭。因此 $U ^ { \perp }$ 是 V 的子空间。
 
-(b) Suppose $\nu \in V .$ Then $\left. \nu , 0 \right. = 0$ , which implies that $\nu \in \{ 0 \} ^ { \perp }$ . Thus $\{ 0 \} ^ { \perp } = V .$
+(b) 假设 $\nu \in V .$。那么 $\left. \nu , 0 \right. = 0$，这意味着 $\nu \in \{ 0 \} ^ { \perp }$。因此 $\{ 0 \} ^ { \perp } = V .$
 
-(c) Suppose $\nu \in V ^ { \perp }$ . Then $\langle \nu , \nu \rangle = 0$ , which implies that $\nu = 0$ . Thus $V ^ { \perp } = \{ 0 \}$
+(c) 假设 $\nu \in V ^ { \perp }$。那么 $\langle \nu , \nu \rangle = 0$，这意味着 $\nu = 0$。因此 $V ^ { \perp } = \{ 0 \}$
 
-(d) Suppose U is a subset of V and $\nu \in U \cap U ^ { \perp }$ . Then $\langle \nu , \nu \rangle = 0$ , which implies that $\nu = 0$ . Thus $U \cap U ^ { \bot } \subset \{ 0 \}$
+(d) 假设 U 是 V 的子集且 $\nu \in U \cap U ^ { \perp }$。那么 $\langle \nu , \nu \rangle = 0$，这意味着 $\nu = 0$。因此 $U \cap U ^ { \bot } \subset \{ 0 \}$
 
-(e) Suppose U and W are subsets of V and $U \subset W .$ Suppose $\nu \in W ^ { \perp }$ Then $\langle \nu , u \rangle = 0$ for every $u \in W ,$ , which implies that $\langle \nu , u \rangle = 0$ for every $u \in U .$ Hence $\nu \in U ^ { \perp }$ . Thus $W ^ { \perp } \subset U ^ { \perp }$ 厂
+(e) 假设 U 和 W 是 V 的子集且 $U \subset W .$。假设 $\nu \in W ^ { \perp }$。那么对每个 $u \in W ,$ 都有 $\langle \nu , u \rangle = 0$，这意味着对每个 $u \in U .$ 都有 $\langle \nu , u \rangle = 0$。因此 $\nu \in U ^ { \perp }$。于是 $W ^ { \perp } \subset U ^ { \perp }$ 厂
 
-Recall that if U; W are subspaces of V, then V is the direct sum of U and W (written $V = U \oplus W )$ if each element of V can be written in exactly one way as a vector in U plus a vector in W (see 1.40).
+回忆一下，如果 U、W 是 V 的子空间，那么 V 是 U 与 W 的直和（记作 $V = U \oplus W )$），如果 V 的每个元素都能以唯一的方式写成一个 U 中的向量加上一个 W 中的向量（见 1.40）。
 
-The next result shows that every finite-dimensional subspace of V leads to a natural direct sum decomposition of V.
+下一个结果表明，V 的每个有限维子空间都会引出 V 的一个自然的直和分解。
 
-## 6.47 Direct sum of a subspace and its orthogonal complement
+## 6.47 子空间与其正交补的直和
 
-Suppose U is a finite-dimensional subspace of V. Then
+假设 U 是 V 的有限维子空间。那么
 
 $$
 V = U \oplus U ^ {\perp}.
 $$
 
-Proof First we will show that
+证明 首先我们将证明
 
 6.48
 
@@ -1233,45 +1233,45 @@ $$
 V = U + U ^ {\perp}.
 $$
 
-To do this, suppose $\nu \in V .$ Let $e _ { 1 } , \ldots , e _ { m }$ be an orthonormal basis of U. Obviously
+为此，假设 $\nu \in V .$。设 $e _ { 1 } , \ldots , e _ { m }$ 是 U 的一个标准正交基。显然
 
 $$
 v = \underbrace {\langle v , e _ {1} \rangle e _ {1} + \cdots + \langle v , e _ {m} \rangle e _ {m}} _ {u} + \underbrace {v - \langle v , e _ {1} \rangle e _ {1} - \cdots - \langle v , e _ {m} \rangle e _ {m}} _ {w}.
 $$
 
-Let u and w be defined as in the equation above. Clearly $u \in U .$ . Because $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal list, for each $j = 1 , \dots$ ; m we have
+令 u 和 w 如上式所定义。显然 $u \in U .$。因为 $e _ { 1 } , \ldots , e _ { m }$ 是标准正交列表，所以对每个 $j = 1 , \dots$；m 我们有
 
 $$
 \begin{array}{c} \langle w, e _ {j} \rangle = \langle v, e _ {j} \rangle - \langle v, e _ {j} \rangle \\ = 0. \end{array}
 $$
 
-Thus w is orthogonal to every vector in span $( e _ { 1 } , \ldots , e _ { m } )$ . In other words, $w \in U ^ { \perp }$ . Thus we have written $\nu = u + w .$ , where $u \in U$ and $w \in U ^ { \perp }$ completing the proof of 6.48.
+因此，w 与 span $( e _ { 1 } , \ldots , e _ { m } )$ 中的每个向量都正交。换言之，$w \in U ^ { \perp }$。于是我们已写出 $\nu = u + w .$，其中 $u \in U$ 且 $w \in U ^ { \perp }$，从而完成了 6.48 的证明。
 
-From 6.46(d), we know that $U \cap U ^ { \bot } = \{ 0 \}$ . Along with 6.48, this implies that $V = U \oplus U ^ { \perp }$ (see 1.45).
+由 6.46(d)，我们知道 $U \cap U ^ { \bot } = \{ 0 \}$。结合 6.48，这意味着 $V = U \oplus U ^ { \perp }$（见 1.45）。
 
-Now we can see how to compute dim $U ^ { \perp }$ from dim U.
+现在我们可以看到如何由 dim U 计算 dim $U ^ { \perp }$。
 
-## 6.50 Dimension of the orthogonal complement
+## 6.50 正交补的维数
 
-Suppose V is finite-dimensional and U is a subspace of V. Then
+假设 V 是有限维的，且 U 是 V 的子空间。那么
 
 $$
 \dim U ^ {\perp} = \dim V - \dim U.
 $$
 
-Proof The formula for dim $U ^ { \perp }$ follows immediately from 6.47 and 3.78.
+证明 dim $U ^ { \perp }$ 的公式立即由 6.47 和 3.78 得出。
 
-The next result is an important consequence of 6.47.
+下一个结果是 6.47 的一个重要推论。
 
-## 6.51 The orthogonal complement of the orthogonal complement
+## 6.51 正交补的正交补
 
-Suppose U is a finite-dimensional subspace of V. Then
+假设 U 是 V 的有限维子空间。那么
 
 $$
 U = (U ^ {\perp}) ^ {\perp}.
 $$
 
-Proof First we will show that
+证明 首先我们将证明
 
 ## 6.52
 
@@ -1279,131 +1279,131 @@ $$
 U \subset (U ^ {\perp}) ^ {\perp}.
 $$
 
-To do this, suppose $u \in U .$ Then $\langle u , \nu \rangle = 0$ for every $\nu \in U ^ { \perp }$ (by the definition of $U ^ { \perp } )$ . Because u is orthogonal to every vector in $U ^ { \perp }$ , we have $u \in ( U ^ { \perp } ) ^ { \perp }$ , completing the proof of 6.52.
+为此，假设 $u \in U .$。那么对每个 $\nu \in U ^ { \perp }$，有 $\langle u , \nu \rangle = 0$（由 $U ^ { \perp } )$ 的定义）。因为 u 与 $U ^ { \perp }$ 中的每个向量都正交，所以有 $u \in ( U ^ { \perp } ) ^ { \perp }$，从而完成了 6.52 的证明。
 
-To prove the inclusion in the other direction, suppose $\nu \in ( U ^ { \perp } ) ^ { \perp }$ . By 6.47, we can write $\nu = u + w .$ , where $u \in U$ and w $\in \ U ^ { \perp }$ . We have $\nu - u = w \in U ^ { \perp }$ . Because $\nu \in ( U ^ { \perp } ) ^ { \perp }$ and $u \in ( U ^ { \perp } ) ^ { \perp }$ (from 6.52), we have $\nu - u \in ( U ^ { \perp } ) ^ { \perp }$ . Thus $\nu - u \in U ^ { \perp } \cap ( U ^ { \perp } ) ^ { \perp }$ , which implies that $\nu - u$ is orthogonal to itself, which implies that $\nu - u = 0$ , which implies that $\nu = u$ , which implies that $\nu \in U$ . Thus $( U ^ { \bot } ) ^ { \bot } \subset U ,$ , which along with 6.52 completes the proof.
+为了证明另一个方向的包含关系，假设 $\nu \in ( U ^ { \perp } ) ^ { \perp }$ 。由 6.47，我们可以写成 $\nu = u + w .$ ，其中 $u \in U$ 且 w $\in \ U ^ { \perp }$ 。我们有 $\nu - u = w \in U ^ { \perp }$ 。因为 $\nu \in ( U ^ { \perp } ) ^ { \perp }$ 且 $u \in ( U ^ { \perp } ) ^ { \perp }$ （由 6.52），我们有 $\nu - u \in ( U ^ { \perp } ) ^ { \perp }$ 。因此 $\nu - u \in U ^ { \perp } \cap ( U ^ { \perp } ) ^ { \perp }$ ，这意味着 $\nu - u$ 与自身正交，这意味着 $\nu - u = 0$ ，这意味着 $\nu = u$ ，这意味着 $\nu \in U$ 。因此 $( U ^ { \bot } ) ^ { \bot } \subset U ,$ ，连同 6.52 一起完成了证明。
 
-We now define an operator ${ \mathcal { P } } _ { U }$ for each finite-dimensional subspace of V.
+我们现在对 V 的每个有限维子空间定义一个算子 ${ \mathcal { P } } _ { U }$ 。
 
-## 6.53 Definition orthogonalprojection, $P _ { U }$
+## 6.53 定义 正交投影，$P _ { U }$
 
-Suppose U is a finite-dimensional subspace of V. The orthogonal projection of V onto U is the operator $P U \in { \mathcal { L } } ( V )$ defined as follows: For $\nu \in V ,$ write $\nu = u + w$ , where $u \in U$ and $w \in U ^ { \perp }$ . Then $P _ { U } \nu = u$
+假设 U 是 V 的有限维子空间。V 到 U 上的正交投影是如下定义的算子 $P U \in { \mathcal { L } } ( V )$ ：对于 $\nu \in V ,$ ，写成 $\nu = u + w$ ，其中 $u \in U$ 且 $w \in U ^ { \perp }$ 。则 $P _ { U } \nu = u$
 
-The direct sum decomposition $V = U \oplus U ^ { \perp }$ given by 6.47 shows that each $\nu \in V$ can be uniquely written in the form $\nu = u + w$ with $u \in U$ and $w \in U ^ { \perp }$ . Thus $P _ { U } \nu$ is well defined.
+由 6.47 给出的直和分解 $V = U \oplus U ^ { \perp }$ 表明，每个 $\nu \in V$ 都可以唯一地写成 $\nu = u + w$ 的形式，其中 $u \in U$ 且 $w \in U ^ { \perp }$ 。因此 $P _ { U } \nu$ 是良定义的。
 
-6.54 Example Suppose $x \in V$ with $x \neq 0$ and $U = \operatorname { s p a n } ( x )$ . Show that
+6.54 例 假设 $x \in V$ 其中 $x \neq 0$ 且 $U = \operatorname { s p a n } ( x )$ 。证明
 
 $$
 P _ {U} v = \frac {\langle v , x \rangle}{\| x \| ^ {2}} x
 $$
 
-for every $\nu \in V .$
+对每个 $\nu \in V .$
 
-Solution Suppose $\nu \in V .$ Then
+解 假设 $\nu \in V .$ 则
 
 $$
 v = \frac {\langle v , x \rangle}{\| x \| ^ {2}} x + \Big (v - \frac {\langle v , x \rangle}{\| x \| ^ {2}} x \Big),
 $$
 
-where the first term on the right is in span.x/ (and thus in U) and the second term on the right is orthogonal to x (and thus is in $U ^ { \perp } )$ . Thus $P _ { U } \nu$ equals the first term on the right, as desired.
+其中右侧第一项在 span.x/ 中（因而在 U 中），右侧第二项与 x 正交（因而在 $U ^ { \perp } )$ 中）。因此 $P _ { U } \nu$ 等于右侧第一项，正如所愿。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-6.55 Properties of the orthogonal projection  $P_{U}$ 
+6.55 正交投影的性质 $P_{U}$
 
-Suppose U is a finite-dimensional subspace of V and  $v \in V$ . Then
+假设 U 是 V 的有限维子空间，且 $v \in V$。则
 
-(a)  $P_{U} \in \mathcal{L}(V)$ ;
+(a) $P_{U} \in \mathcal{L}(V)$；
 
-(b)  $P_{U}u = u$  for every  $u \in U$ ;
+(b) 对每个 $u \in U$，$P_{U}u = u$；
 
-(c)  $P_{U}w = 0$  for every  $w \in U^{\perp}$ ;
+(c) 对每个 $w \in U^{\perp}$，$P_{U}w = 0$；
 
-(d) range  $P_{U} = U$ ;
+(d) 值域 $P_{U} = U$；
 
-(e) null  $P_{U} = U^{\perp}$ ;
+(e) 零空间 $P_{U} = U^{\perp}$；
 
-(f)  $v - P_{U}v \in U^{\perp}$ ;
+(f) $v - P_{U}v \in U^{\perp}$；
 
-(g)  $P_{U}^{2} = P_{U}$ ;
+(g) $P_{U}^{2} = P_{U}$；
 
-(h)  $\|P_{U}v\| \leq \|v\|$ ;
+(h) $\|P_{U}v\| \leq \|v\|$；
 
-(i) for every orthonormal basis  $e_{1}, \ldots, e_{m}$  of U,
+(i) 对 U 的每个标准正交基 $e_{1}, \ldots, e_{m}$，
 
- $P_{U}v = \langle v, e_{1} \rangle e_{1} + \cdots + \langle v, e_{m} \rangle e_{m}$ .
+$P_{U}v = \langle v, e_{1} \rangle e_{1} + \cdots + \langle v, e_{m} \rangle e_{m}$。
 </div>
 
-Proof
+证明
 
-(a) To show that $P _ { U }$ is a linear map on V, suppose $\nu _ { 1 } , \nu _ { 2 } \in V .$ Write
+(a) 为证明 $P _ { U }$ 是 V 上的线性映射，假设 $\nu _ { 1 } , \nu _ { 2 } \in V .$。写
 
 $$
 v _ {1} = u _ {1} + w _ {1} \quad \text { and } \quad v _ {2} = u _ {2} + w _ {2}
 $$
 
-with $u _ { 1 } , u _ { 2 } \in U$ and $w _ { 1 } , w _ { 2 } \in U ^ { \perp }$ . Thus $P _ { U } \nu _ { 1 } = u _ { 1 }$ and $P _ { U } \nu _ { 2 } = u _ { 2 }$ Now
+其中 $u _ { 1 } , u _ { 2 } \in U$ 且 $w _ { 1 } , w _ { 2 } \in U ^ { \perp }$。于是 $P _ { U } \nu _ { 1 } = u _ { 1 }$ 且 $P _ { U } \nu _ { 2 } = u _ { 2 }$。现在
 
 $$
 v _ {1} + v _ {2} = (u _ {1} + u _ {2}) + (w _ {1} + w _ {2}),
 $$
 
-where $u _ { 1 } + u _ { 2 } \in U$ and $w _ { 1 } + w _ { 2 } \in U ^ { \perp }$ . Thus
+其中 $u _ { 1 } + u _ { 2 } \in U$ 且 $w _ { 1 } + w _ { 2 } \in U ^ { \perp }$。因此
 
 $$
 P _ {U} (v _ {1} + v _ {2}) = u _ {1} + u _ {2} = P _ {U} v _ {1} + P _ {U} v _ {2}.
 $$
 
-Similarly, suppose $\lambda \in \mathbf { F }$ . The equation $\nu = u + w$ with $u \in U$ and $w \in U ^ { \perp }$ implies that $\lambda \nu = \lambda u + \lambda w$ with $\lambda u \in U$ and $\lambda w \in U ^ { \perp }$ Thus $P _ { U } ( \lambda \nu ) = \lambda u = \lambda P _ { U } \nu .$
+类似地，假设 $\lambda \in \mathbf { F }$。等式 $\nu = u + w$（其中 $u \in U$ 且 $w \in U ^ { \perp }$）蕴含 $\lambda \nu = \lambda u + \lambda w$（其中 $\lambda u \in U$ 且 $\lambda w \in U ^ { \perp }$）。因此 $P _ { U } ( \lambda \nu ) = \lambda u = \lambda P _ { U } \nu .$
 
-Hence $P _ { U }$ is a linear map from V to V.
+因此，$P _ { U }$ 是从 V 到 V 的线性映射。
 
-(b) Suppose $u \in U .$ . We can write $u = u + 0$ , where $u \in U$ and $0 \in U ^ { \perp }$ Thus $P _ { U } u = u$
+(b) 假设 $u \in U .$。我们可以写成 $u = u + 0$，其中 $u \in U$ 且 $0 \in U ^ { \perp }$。因此 $P _ { U } u = u$
 
-(c) Suppose $w \in U ^ { \perp }$ . We can write $w = 0 + w$ , where $0 \in U$ and $w \in U ^ { \perp }$ Thus $P _ { U } w = 0 .$
+(c) 假设 $w \in U ^ { \perp }$。我们可以写成 $w = 0 + w$，其中 $0 \in U$ 且 $w \in U ^ { \perp }$。因此 $P _ { U } w = 0 .$
 
-(d) The definition of $P _ { U }$ implies that range $P _ { U } \subset U .$ . Part (b) implies that $U \subset { \mathrm { r a n g e } } P { U } .$ Thus range $P _ { U } = U .$
+(d) $P _ { U }$ 的定义蕴含 range $P _ { U } \subset U .$。由 (b) 可得 $U \subset { \mathrm { r a n g e } } P { U } .$。因此 range $P _ { U } = U .$
 
-(e) Part (c) implies that $U ^ { \perp } \subset \mathrm { n u l l } \ : P _ { U } .$ To prove the inclusion in the other direction, note that if v null $P _ { U }$ then the decomposition given by $6 . 4 7$ must be $\nu = 0 + \nu ,$ , where $0 \in U$ and $\nu \in U ^ { \perp }$ . Thus null $P _ { U } \subset U ^ { \perp }$
+(e) 由 (c) 可得 $U ^ { \perp } \subset \mathrm { n u l l } \ : P _ { U } .$。为证明另一方向的包含关系，注意若 v 属于 null $P _ { U }$，则由 $6 . 4 7$ 给出的分解必为 $\nu = 0 + \nu ,$，其中 $0 \in U$ 且 $\nu \in U ^ { \perp }$。因此 null $P _ { U } \subset U ^ { \perp }$
 
-(f) If $\nu = u + w$ with $u \in U$ and $w \in U ^ { \perp }$ , then
+(f) 若 $\nu = u + w$，其中 $u \in U$ 且 $w \in U ^ { \perp }$，则
 
 $$
 v - P _ {U} v = v - u = w \in U ^ {\perp}.
 $$
 
-(g) $\operatorname { I f } \nu = u + w$ with $u \in U$ and $w \in U ^ { \perp }$ , then
+(g) $\operatorname { I f } \nu = u + w$，其中 $u \in U$ 且 $w \in U ^ { \perp }$，则
 
 $$
 (P _ {U} ^ {2}) v = P _ {U} (P _ {U} v) = P _ {U} u = u = P _ {U} v.
 $$
 
-(h) If $\nu = u + w$ with $u \in U$ and $w \in U ^ { \perp }$ , then
+(h) 若 $\nu = u + w$，其中 $u \in U$ 且 $w \in U ^ { \perp }$，则
 
 $$
 \| P _ {U} v \| ^ {2} = \| u \| ^ {2} \leq \| u \| ^ {2} + \| w \| ^ {2} = \| v \| ^ {2},
 $$
 
-where the last equality comes from the Pythagorean Theorem.
+其中最后一个等式来自勾股定理。
 
-(i) The formula for $P _ { U } \nu$ follows from equation 6.49 in the proof of 6.47.
+(i) $P _ { U } \nu$ 的公式由 6.47 的证明中的等式 6.49 得出。
 
-## Minimization Problems
+## 极小化问题
 
-The remarkable simplicity ofthe solution to this minimization problem has led to many important applications of inner product spaces outside ofpure mathematics.
+这个极小化问题的解具有非凡的简洁性，这使得内积空间在纯数学之外有了许多重要的应用。
 
-The following problem often arises: given a subspace U of V and a point $\nu \in V ,$ find a point $u \in U$ such that $\| \nu - u \|$ is as small as possible. The next proposition shows that this minimization problem is solved by taking $u = P _ { U } \nu .$
+经常出现如下问题：给定 V 的子空间 U 和一点 $\nu \in V ,$，求一点 $u \in U$，使得 $\| \nu - u \|$ 尽可能小。下一个命题表明，这个极小化问题可通过取 $u = P _ { U } \nu .$ 来解决。
 
-## 6.56 Minimizing the distance to a subspace
+## 6.56 极小化到子空间的距离
 
-Suppose U is a finite-dimensional subspace of $V , \nu \in V ,$ and $u \in U .$ Then
+设 U 是 $V , \nu \in V ,$ 的有限维子空间，且 $u \in U .$。则
 
 $$
 \left\| v - P _ {U} v \right\| \leq \left\| v - u \right\|.
 $$
 
-Furthermore, the inequality above is an equality if and only if $u = P _ { U } \nu .$
+此外，上述不等式取等号当且仅当 $u = P _ { U } \nu .$。
 
-Proof We have
+证明 我们有
 
 6.57
 
@@ -1411,53 +1411,53 @@ $$
 \begin{array}{r l} & {\| v - P _ {U} v \| ^ {2} \leq \| v - P _ {U} v \| ^ {2} + \| P _ {U} v - u \| ^ {2}} \\ & {\qquad = \| (v - P _ {U} v) + (P _ {U} v - u) \| ^ {2}} \\ & {\qquad = \| v - u \| ^ {2},} \end{array}
 $$
 
-where the first line above holds because $0 \leq \| P _ { U } \nu - u \| ^ { 2 }$ , the second line above comes from the Pythagorean Theorem [which applies because $\nu - P _ { U } \nu \in U ^ { \perp }$ by 6.55(f), and $P _ { U ^ { \nu } } - u \in U ]$ , and the third line above holds by simple algebra. Taking square roots gives the desired inequality.
+其中上面第一行成立是因为 $0 \leq \| P _ { U } \nu - u \| ^ { 2 }$，上面第二行来自勾股定理［它之所以适用，是因为由 6.55(f) 有 $\nu - P _ { U } \nu \in U ^ { \perp }$，且 $P _ { U ^ { \nu } } - u \in U ]$］，而上面第三行由简单代数运算成立。开平方即得所需不等式。
 
-Our inequality above is an equality if and only if 6.57 is an equality, which happens if and only if $\| P _ { U } \nu - u \| = 0$ , which happens if and only if $u = P _ { U } \nu _ { \ l }$
+上述不等式取等号当且仅当 6.57 取等号，这当且仅当 $\| P _ { U } \nu - u \| = 0$，而这又当且仅当 $u = P _ { U } \nu _ { \ l }$。
 
 ![](/images/2145559af56b3096c2e9e47b46f017f5572c97e5890d348b6d411432054ed011.jpg)  
-$P _ { U } \nu$ is the closest point in U to v.
+$P _ { U } \nu$ 是 U 中距离 v 最近的点。
 
-The last result is often combined with the formula 6.55(i) to compute explicit solutions to minimization problems.
+最后一个结果常与公式 6.55(i) 结合使用，以计算极小化问题的显式解。
 
-6.58 Example Find a polynomial u with real coefficients and degree at most 5 that approximates sin x as well as possible on the interval $[ - \pi , \pi ]$ , in the sense that
+6.58 例 求一个实系数且次数至多为 5 的多项式 u，使其在区间 $[ - \pi , \pi ]$ 上尽可能好地逼近 sin x，其意义是
 
 $$
 \int_ {- \pi} ^ {\pi} | \sin x - u (x) | ^ {2} d x
 $$
 
-is as small as possible. Compare this result to the Taylor series approximation.
+尽可能小。将此结果与泰勒级数近似进行比较。
 
-Solution Let $C _ { \mathbf { R } } [ - \pi , \pi ]$ denote the real inner product space of continuous real-valued functions on $[ - \pi , \pi ]$ with inner product
+解 设 $C _ { \mathbf { R } } [ - \pi , \pi ]$ 表示 $[ - \pi , \pi ]$ 上连续实值函数构成的实内积空间，其内积为
 
 $$
 \langle f, g \rangle = \int_ {- \pi} ^ {\pi} f (x) g (x) d x.\tag{6.59}
 $$
 
-Let $\nu \in C _ { \mathbf { R } } [ - \pi , \pi ]$ be the function defined by $\nu ( x ) = \sin x$ . Let U denote the subspace of $C _ { \mathbf { R } } [ - \pi , \pi ]$ consisting of the polynomials with real coefficients and degree at most 5. Our problem can now be reformulated as follows:
+设 $\nu \in C _ { \mathbf { R } } [ - \pi , \pi ]$ 为由 $\nu ( x ) = \sin x$ 定义的函数。令 U 表示 $C _ { \mathbf { R } } [ - \pi , \pi ]$ 中由实系数且次数至多为 5 的多项式构成的子空间。我们的问题现在可以重新表述如下：
 
-Find $u \in U$ such that $\lVert \nu - u \rVert$ is as small as possible.
+求 $u \in U$ 使得 $\lVert \nu - u \rVert$ 尽可能小。
 
-To compute the solution to our approximation problem, first apply the Gram–Schmidt Procedure (using the in-
+为了计算这个近似问题的解，首先对 $U ,$ 的基 $1 , x , x ^ { 2 } , x ^ { 3 } , x ^ { 4 } , x ^ { 5 }$ 应用格拉姆–施密特过程（使用
 
-A computer that can perform integrations is useful here.
+这里有一台能进行积分计算的计算机会有帮助。
 
-ner product given by 6.59) to the basis $1 , x , x ^ { 2 } , x ^ { 3 } , x ^ { 4 } , x ^ { 5 }$ of $U ,$ producing an orthonormal basis $e _ { 1 } , e _ { 2 } , e _ { 3 } , e _ { 4 } , e _ { 5 } , e _ { 6 }$ of U. Then, again using the inner product given by 6.59, compute $P _ { U } \nu$ using 6.55(i) (with $m = 6 )$ . Doing this computation shows that $P _ { U } \nu$ is the function u defined by
+由 6.59 给出的内积），产生 U 的一组标准正交基 $e _ { 1 } , e _ { 2 } , e _ { 3 } , e _ { 4 } , e _ { 5 } , e _ { 6 }$。然后，再次使用由 6.59 给出的内积，利用 6.55(i)（其中 $m = 6 )$）计算 $P _ { U } \nu$。进行这一计算表明，$P _ { U } \nu$ 是由下式定义的函数 u：
 
 $$
 u (x) = 0. 9 8 7 8 6 2 x - 0. 1 5 5 2 7 1 x ^ {3} + 0. 0 0 5 6 4 3 1 2 x ^ {5},\tag{6.60}
 $$
 
-where the $\pi ^ { \prime } s$ that appear in the exact answer have been replaced with a good decimal approximation.
+其中精确答案中出现的 $\pi ^ { \prime } s$ 已被替换为良好的十进制近似值。
 
-By 6.56, the polynomial u above is the best approximation to sin x on $[ - \pi , \pi ]$ using polynomials of degree at most 5 (here “best approximation” means in the sense of minimizing $\begin{array} { r } { \int _ { - \pi } ^ { \pi } | \sin x - u ( x ) | ^ { 2 } d x ) } \end{array}$ . To see how good Rthis approximation is, the next figure shows the graphs of both sin x and our approximation $u ( x )$ given by 6.60 over the interval $[ - \pi , \pi ]$
+由 6.56，上述多项式 u 是在 $[ - \pi , \pi ]$ 上使用次数至多为 5 的多项式对 sin x 的最佳逼近（这里「最佳逼近」是指在最小化 $\begin{array} { r } { \int _ { - \pi } ^ { \pi } | \sin x - u ( x ) | ^ { 2 } d x ) } \end{array}$ 的意义下）。为了看出这个逼近有多好，下一幅图展示了 sin x 与由 6.60 给出的我们的逼近 $u ( x )$ 在区间 $[ - \pi , \pi ]$ 上的图像
 
 ![](/images/75b0be09ddc21b6a815a15f171999e0e8a1bfee8b7db05d6eb5e116fa4681b27.jpg)  
-Graphs on Œ ;  of sin x (blue) and its approximation u.x/ (red) given by 6.60.
+在 [ ; ] 上 sin x（蓝色）及其由 6.60 给出的逼近 u.x/（红色）的图像。
 
-Our approximation 6.60 is so accurate that the two graphs are almost identical—our eyes may see only one graph! Here the blue graph is placed almost exactly over the red graph. If you are viewing this on an electronic device, try enlarging the picture above, especially near 3 or <sub></sub>3, to see a small gap between the two graphs.
+我们的逼近 6.60 如此精确，以至于两条图像几乎完全相同——我们的眼睛可能只看到一条图像！这里蓝色图像几乎恰好覆盖在红色图像之上。如果你在电子设备上查看此内容，请尝试放大上面的图片，尤其是在 3 或 −3 附近，以看到两条图像之间的微小间隙。
 
-Another well-known approximation to sin x by a polynomial of degree 5 is given by the Taylor polynomial
+另一个著名的用 5 次多项式逼近 sin x 的方法由泰勒多项式给出
 
 ## 6.61
 
@@ -1465,102 +1465,102 @@ $$
 x - \frac {x ^ {3}}{3 !} + \frac {x ^ {5}}{5 !}.
 $$
 
-To see how good this approximation is, the next picture shows the graphs of both sin x and the Taylor polynomial 6.61 over the interval $[ - \pi , \pi ]$
+为了看出这个逼近有多好，下一幅图展示了 sin x 与泰勒多项式 6.61 在区间 $[ - \pi , \pi ]$ 上的图像
 
 ![](/images/16352a2e2d7021d00d11ed3746d910f6eceeec96bcd36b284d7c17b9b3309142.jpg)  
-Graphs on $[ - \pi , \pi ]$ of sin x (blue) and the Taylor polynomial 6.61 (red).
+在 $[ - \pi , \pi ]$ 上 sin x（蓝色）与泰勒多项式 6.61（红色）的图像。
 
-The Taylor polynomial is an excellent approximation to sin x for x near 0. But the picture above shows that for $| x | > 2$ , the Taylor polynomial is not so accurate, especially compared to 6.60. For example, taking $x = 3$ , our approximation 6.60 estimates sin 3 with an error of about 0:001, but the Taylor series 6.61 estimates sin 3 with an error of about 0:4. Thus at $x = 3$ , the error in the Taylor series is hundreds of times larger than the error given by 6.60. Linear algebra has helped us discover an approximation to sin x that improves upon what we learned in calculus!
+对于接近 0 的 x，泰勒多项式是 sin x 的一个极佳近似。但上图表明，对于 $| x | > 2$，泰勒多项式并不那么精确，尤其是与 6.60 相比。例如，取 $x = 3$，我们的近似 6.60 对 sin 3 的估计误差约为 0.001，而泰勒级数 6.61 对 sin 3 的估计误差约为 0.4。因此，在 $x = 3$ 处，泰勒级数的误差是 6.60 所给误差的数百倍。线性代数帮助我们发现了 sin x 的一个近似，它改进了我们在微积分中学到的内容！
 
-## EXERCISES 6.C
+## 习题 6.C
 
-1 Suppose $\nu _ { 1 } , \dots , \nu _ { m } \in V .$ . Prove that
+1 设 $\nu _ { 1 } , \dots , \nu _ { m } \in V .$。证明
 
 $$
 \left. \left\{v _ {1}, \dots , v _ {m} \right\} ^ {\perp} = \left(\operatorname{span} \left(v _ {1}, \dots , v _ {m}\right)\right) ^ {\perp}. \right.
 $$
 
-2 Suppose U is a finite-dimensional subspace of V. Prove that $U ^ { \perp } = \{ 0 \}$ if and only if $U = V .$
+2 设 U 是 V 的有限维子空间。证明 $U ^ { \perp } = \{ 0 \}$ 当且仅当 $U = V .$
 
-[Exercise $\cal { I } 4 ( a )$ shows that the result above is not true without the hypothesis that U isfinite-dimensional.]
+[习题 $\cal { I } 4 ( a )$ 表明，若没有 U 是有限维的这一假设，上述结果不成立。]
 
-3 Suppose U is a subspace of V with basis $u _ { 1 } , \ldots , u _ { m }$ and
+3 设 U 是 V 的子空间，其基为 $u _ { 1 } , \ldots , u _ { m }$，且
 
 $$
 u _ {1}, \dots , u _ {m}, w _ {1}, \dots , w _ {n}
 $$
 
-is a basis of V. Prove that if the Gram–Schmidt Procedure is applied to the basis of V above, producing a list $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$ , then $e _ { 1 } , \ldots , e _ { m }$ is an orthonormal basis of U and $f _ { 1 } , \ldots , f _ { n }$ is an orthonormal basis of $U ^ { \perp }$
+是 V 的基。证明：若对上述 V 的基应用格拉姆-施密特过程，得到列表 $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$，则 $e _ { 1 } , \ldots , e _ { m }$ 是 U 的标准正交基，且 $f _ { 1 } , \ldots , f _ { n }$ 是 $U ^ { \perp }$ 的标准正交基。
 
-4 Suppose U is the subspace of ${ \mathbf { R } } ^ { 4 }$ defined by
+4 设 U 是由
 
 $$
 U = \operatorname{span} \bigl ((1, 2, 3, - 4), (- 5, 4, 3, 2) \bigr).
 $$
 
-Find an orthonormal basis of U and an orthonormal basis of $U ^ { \perp }$
+定义的 ${ \mathbf { R } } ^ { 4 }$ 的子空间。求 U 的一个标准正交基以及 $U ^ { \perp }$ 的一个标准正交基。
 
-5 Suppose V is finite-dimensional and U is a subspace of V. Show that $P _ { U ^ { \perp } } = I - P _ { U } ,$ , where I is the identity operator on V.
+5 设 V 是有限维的，U 是 V 的子空间。证明 $P _ { U ^ { \perp } } = I - P _ { U } ,$，其中 I 是 V 上的恒等算子。
 
-6 Suppose U and W are finite-dimensional subspaces of V. Prove that $P _ { U } P _ { W } = 0$ if and only if $\langle u , w \rangle = 0$ for all $u \in U$ and all $w \in W .$
+6 设 U 和 W 是 V 的有限维子空间。证明：$P _ { U } P _ { W } = 0$ 当且仅当对所有 $u \in U$ 和所有 $w \in W .$ 都有 $\langle u , w \rangle = 0$。
 
-7 Suppose V is finite-dimensional and $P \in { \mathcal { L } } ( V )$ is such that $P ^ { 2 } = P$ and every vector in null P is orthogonal to every vector in range P . Prove that there exists a subspace U of V such that $P = P _ { U }$
+7 设 V 是有限维的，$P \in { \mathcal { L } } ( V )$ 满足 $P ^ { 2 } = P$，且零空间 P 中的每个向量都与值域 P 中的每个向量正交。证明存在 V 的子空间 U 使得 $P = P _ { U }$。
 
-8 Suppose V is finite-dimensional and $P \in { \mathcal { L } } ( V )$ is such that $P ^ { 2 } = P$ and
+8 设 V 是有限维的，$P \in { \mathcal { L } } ( V )$ 满足 $P ^ { 2 } = P$，且对每个 $\nu \in V .$ 都有
 
 $$
 \| P v \| \leq \| v \|
 $$
 
-for every $\nu \in V .$ Prove that there exists a subspace U of V such that $P = P _ { U }$
+证明存在 V 的子空间 U 使得 $P = P _ { U }$。
 
-9 Suppose $T \in { \mathcal { L } } ( V )$ and U is a finite-dimensional subspace of V. Prove that U is invariant under T if and only if $P _ { U } T P _ { U } = T P _ { U }$
+9 设 $T \in { \mathcal { L } } ( V )$，U 是 V 的有限维子空间。证明：U 在 T 下不变当且仅当 $P _ { U } T P _ { U } = T P _ { U }$。
 
-Suppose V is finite-dimensional, $T ~ \in ~ { \mathcal { L } } ( V )$ , and U is a subspace of V. Prove that $U$ and $U ^ { \perp }$ are both invariant under T if and only if $P _ { U } T = T P _ { U }$
+设 V 是有限维的，$T ~ \in ~ { \mathcal { L } } ( V )$，U 是 V 的子空间。证明：$U$ 和 $U ^ { \perp }$ 都在 T 下不变当且仅当 $P _ { U } T = T P _ { U }$。
 
-11 In ${ \mathbf { R } } ^ { 4 }$ , let
+11 在 ${ \mathbf { R } } ^ { 4 }$ 中，令
 
 $$
 U = \operatorname{span} \bigl ((1, 1, 0, 0), (1, 1, 1, 2) \bigr).
 $$
 
-Find $u \in U$ such that $\| u - ( 1 , 2 , 3 , 4 ) \|$ is as small as possible.
+求 $u \in U$ 使得 $\| u - ( 1 , 2 , 3 , 4 ) \|$ 尽可能小。
 
-Find $p \in \mathcal { P } _ { 3 } ( \mathbf { R } )$ such that $p ( 0 ) = 0 , p ^ { \prime } ( 0 ) = 0$ , and
+求 $p \in \mathcal { P } _ { 3 } ( \mathbf { R } )$ 使得 $p ( 0 ) = 0 , p ^ { \prime } ( 0 ) = 0$，且
 
 $$
 \int_ {0} ^ {1} | 2 + 3 x - p (x) | ^ {2} d x
 $$
 
-is as small as possible.
+尽可能小。
 
-Find $p \in \mathcal { P } _ { 5 } ( \mathbf { R } )$ that makes
+求 $p \in \mathcal { P } _ { 5 } ( \mathbf { R } )$ 使得
 
 $$
 \int_ {- \pi} ^ {\pi} | \sin x - p (x) | ^ {2} d x
 $$
 
-as small as possible.
+尽可能小。
 
-[The polynomial 6.60 is an excellent approximation to the answer to this exercise, but here you are asked tofind the exact solution, which involves powers of. A computer that can perform symbolic integration will be useful.]
+[多项式 6.60 是本题答案的一个极好近似，但这里要求你求出精确解，其中涉及 的幂。一台能进行符号积分的计算机将会很有用。]
 
-Suppose $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ is the vector space of continuous real-valued functions on the interval Œ<sub></sub>1; 1 with inner product given by
+设 $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 是区间 [−1, 1] 上连续实值函数构成的向量空间，其内积由下式给出
 
 $$
 \langle f, g \rangle = \int_ {- 1} ^ {1} f (x) g (x) d x
 $$
 
-for $f , g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ . Let U be the subspace of $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ defined by
+其中 $f , g \in C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 。设 U 是由下式定义的 $C _ { \mathbf { R } } ( [ - 1 , 1 ] )$ 的子空间
 
 $$
 U = \{f \in C _ {\mathbf {R}} ([ - 1, 1 ]): f (0) = 0 \}.
 $$
 
-(a) Show that $U ^ { \perp } = \{ 0 \}$
+(a) 证明 $U ^ { \perp } = \{ 0 \}$
 
-(b) Show that 6.47 and 6.51 do not hold without the finite-dimensional hypothesis.
+(b) 证明在没有有限维假设的情况下，6.47 和 6.51 不成立。
 
 ![](/images/7c77ed70b37e80bfafb6051c3e3ca62a8b56d65ad4c502a508a4a5e928fb0508.jpg)
 
 ![](/images/da38ff7cdf5ec425d4d02f7edb5221fa944f9599e7bd70a6dbb4cd2169564528.jpg)  
-Isaac Newton (1642–1727), as envisioned by British poet and artist William Blake in this 1795 painting.
+艾萨克·牛顿（1642–1727），由英国诗人兼艺术家威廉·布莱克在这幅 1795 年的画作中所想象的形象。

@@ -1,152 +1,152 @@
-## Operators on Real Vector Spaces
+# 第 9 章 实向量空间上的算子
 
-In the last chapter we learned about the structure of an operator on a finitedimensional complex vector space. In this chapter, we will use our results about operators on complex vector spaces to learn about operators on real vector spaces.
+在上一章中，我们学习了有限维复向量空间上算子的结构。在本章中，我们将利用关于复向量空间上算子的结果来了解实向量空间上的算子。
 
-Our assumptions for this chapter are as follows:
+本章的假设如下：
 
-9.1 Notation F, V
+9.1 记号 F，V
 
-\- F denotes R or C.
+- F 表示 R 或 C。
 
-\- V denotes a finite-dimensional nonzero vector space over F.
+- V 表示 F 上的有限维非零向量空间。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-complexification of a real vector space
+实向量空间的复化
 
-complexification of an operator on a real vector space
+实向量空间上算子的复化
 
-operators on finite-dimensional real vector spaces have an eigenvalue or a 2-dimensional invariant subspace
+有限维实向量空间上的算子具有一个特征值或一个二维不变子空间
 
-characteristic polynomial and the Cayley–Hamilton Theorem
+特征多项式与凯莱-哈密顿定理
 
-description of normal operators on a real inner product space
+实内积空间上正规算子的描述
 
-description of isometries on a real inner product space
+实内积空间上等距同构的描述
 
-## 9.A Complexification
+## 9.A 复化
 
-## Complexification of a Vector Space
+## 向量空间的复化
 
-As we will soon see, a real vector space V can be embedded, in a natural way, in a complex vector space called the complexification of V. Each operator on V can be extended to an operator on the complexification of V. Our results about operators on complex vector spaces can then be translated to information about operators on real vector spaces.
+正如我们很快将看到的，实向量空间 V 可以以一种自然的方式嵌入到一个复向量空间中，该复向量空间称为 V 的复化。V 上的每个算子都可以延拓为 V 的复化上的算子。于是，我们关于复向量空间上算子的结果就可以转化为关于实向量空间上算子的信息。
 
-We begin by defining the complexification of a real vector space.
+我们首先定义实向量空间的复化。
 
-## 9.2 Definition complexification of V, V
+## 9.2 定义 V 的复化，V
 
-Suppose V is a real vector space.
+假设 V 是实向量空间。
 
-\- The complexification of V, denoted V , equals $V \times V .$ An element of V is an ordered pair .u; v/, where u; $\nu \in V ,$ but we will write this as $u + i \nu$
+- V 的复化，记作 V，等于 $V \times V .$ V 的一个元素是有序对 .u; v/，其中 u; $\nu \in V ,$ 但我们将把它写作 $u + i \nu$
 
-\- Addition on V is defined by
+- V 上的加法定义为
 
 $$
 (u _ {1} + i v _ {1}) + (u _ {2} + i v _ {2}) = (u _ {1} + u _ {2}) + i (v _ {1} + v _ {2})
 $$
 
-for $u _ { 1 } , \nu _ { 1 } , u _ { 2 } , \nu _ { 2 } \in V .$
+对于 $u _ { 1 } , \nu _ { 1 } , u _ { 2 } , \nu _ { 2 } \in V .$
 
-\- Complex scalar multiplication on V is defined by
+- V 上的复标量乘法定义为
 
 $$
 (a + b i) (u + i v) = (a u - b v) + i (a v + b u)
 $$
 
-for a; $b \in \mathbf { R }$ and u; $\nu \in V .$
+其中 a；$b \in \mathbf { R }$ 和 u；$\nu \in V .$
 
-Motivation for the definition above of complex scalar multiplication comes from usual algebraic properties and the identity $i ^ { 2 } = - 1$ . If you remember the motivation, then you do not need to memorize the definition above.
+上述复标量乘法定义的动机来自通常的代数性质以及恒等式 $i ^ { 2 } = - 1$。如果你记住了这个动机，那么就不需要记住上面的定义。
 
-We think of V as a subset of $V _ { \mathbf { C } }$ by identifying $u ~ \in ~ V$ with $u + i 0$ The construction of $V _ { \mathbf { C } }$ from V can then be thought of as generalizing the construction of $\mathbf { C } ^ { n }$ from $\mathbf { R } ^ { n }$
+我们通过将 $u ~ \in ~ V$ 与 $u + i 0$ 等同，把 V 视为 $V _ { \mathbf { C } }$ 的子集。于是，从 V 构造 $V _ { \mathbf { C } }$ 可以看作是从 $\mathbf { R } ^ { n }$ 构造 $\mathbf { C } ^ { n }$ 的推广。
 
-9.3 V is a complex vector space.
+9.3 V 是复向量空间。
 
-Suppose V is a real vector space. Then with the definitions of addition and scalar multiplication as above, V is a complex vector space.
+假设 V 是实向量空间。那么按照上面关于加法和标量乘法的定义，V 是复向量空间。
 
-The proof of the result above is left as an exercise for the reader. Note that the additive identity of $V _ { \mathbf { C } }$ is $0 + i 0$ , which we write as just 0.
+上述结果的证明留给读者作为练习。注意 $V _ { \mathbf { C } }$ 的加法单位元是 $0 + i 0$，我们将其简写为 0。
 
-Probably everything that you think should work concerning complexification does work, usually with a straightforward verification, as illustrated by the next result.
+关于复化，你认为应该成立的一切大概都成立，通常只需直接验证，如下一个结果所示。
 
-9.4 Basis of V is basis of $V _ { \mathbf { C } }$
+9.4 V 的基是 $V _ { \mathbf { C } }$ 的基
 
-Suppose V is a real vector space.
+假设 V 是实向量空间。
 
-(a) If $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V$ (as a real vector space), then $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V _ { \mathbf { C } }$ (as a complex vector space).
+(a) 如果 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V$（作为实向量空间）的基，那么 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V _ { \mathbf { C } }$（作为复向量空间）的基。
 
-(b) The dimension of $V _ { \mathbf { C } }$ (as a complex vector space) equals the dimension of V (as a real vector space).
+(b) $V _ { \mathbf { C } }$（作为复向量空间）的维数等于 V（作为实向量空间）的维数。
 
-Proof To prove (a), suppose $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of the real vector space $V .$ Then span $( \nu _ { 1 } , \ldots , \nu _ { n } )$ in the complex vector space $V _ { \mathbf { C } }$ contains all the vectors $\nu _ { 1 } , \ldots , \nu _ { n } , i \nu _ { 1 } , \ldots , i \nu _ { n }$ . Thus $\nu _ { 1 } , \ldots , \nu _ { n }$ spans the complex vector space $V _ { \mathbf { C } }$
+证明 为证明 (a)，假设 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是实向量空间 $V .$ 的一组基。那么在复向量空间 $V _ { \mathbf { C } }$ 中，张成 $( \nu _ { 1 } , \ldots , \nu _ { n } )$ 包含所有向量 $\nu _ { 1 } , \ldots , \nu _ { n } , i \nu _ { 1 } , \ldots , i \nu _ { n }$。因此 $\nu _ { 1 } , \ldots , \nu _ { n }$ 张成复向量空间 $V _ { \mathbf { C } }$。
 
-To show that $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent in the complex vector space $V _ { \mathbf { C } }$ , suppose $\lambda _ { 1 } , \ldots , \lambda _ { n } \in \mathbf { C }$ and
+为证明 $\nu _ { 1 } , \ldots , \nu _ { n }$ 在复向量空间 $V _ { \mathbf { C } }$ 中线性无关，假设 $\lambda _ { 1 } , \ldots , \lambda _ { n } \in \mathbf { C }$ 且
 
 $$
 \lambda_ {1} v _ {1} + \dots + \lambda_ {n} v _ {n} = 0.
 $$
 
-Then the equation above and our definitions imply that
+那么上述等式和我们的定义蕴含
 
 $$
 (\operatorname{Re} \lambda_ {1}) v _ {1} + \dots + (\operatorname{Re} \lambda_ {n}) v _ {n} = 0 \quad \text { and } \quad (\operatorname{Im} \lambda_ {1}) v _ {1} + \dots + (\operatorname{Im} \lambda_ {n}) v _ {n} = 0.
 $$
 
-Because $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent in V, the equations above imply $\mathrm { R e } \lambda _ { 1 } = \dots = \mathrm { R e } \lambda _ { n } = 0$ and Im $\lambda _ { 1 } = \cdots = \operatorname { I m } _ { n } = 0$ . Thus we have $\lambda _ { 1 } \ = \ \cdots \ = \ \lambda _ { n } \ = \ 0 .$ Hence $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent in $V _ { \mathbf { C } }$ completing the proof of (a).
+因为 $\nu _ { 1 } , \ldots , \nu _ { n }$ 在 V 中线性无关，上述等式蕴含 $\mathrm { R e } \lambda _ { 1 } = \dots = \mathrm { R e } \lambda _ { n } = 0$ 以及 Im $\lambda _ { 1 } = \cdots = \operatorname { I m } _ { n } = 0$。于是我们有 $\lambda _ { 1 } \ = \ \cdots \ = \ \lambda _ { n } \ = \ 0 .$。因此 $\nu _ { 1 } , \ldots , \nu _ { n }$ 在 $V _ { \mathbf { C } }$ 中线性无关，从而完成了 (a) 的证明。
 
-Clearly (b) follows immediately from (a).
+显然 (b) 可由 (a) 立即推出。
 
-## Complexification of an Operator
+## 算子的复化
 
-Now we can define the complexification of an operator.
+现在我们可以定义算子的复化。
 
-## 9.5 Definition complexification of T, T<sub>C</sub>
+## 9.5 定义 T 的复化，T<sub>C</sub>
 
-Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . The complexification of $T ,$ denoted $T _ { \mathbf { C } }$ , is the operator $T _ { \mathbf { C } } \in \mathcal { L } ( V _ { \mathbf { C } } )$ defined by
+假设 $T \in { \mathcal { L } } ( V )$ 是实向量空间且 $T ,$ 。 $T _ { \mathbf { C } }$ 的复化，记作 $T _ { \mathbf { C } } \in \mathcal { L } ( V _ { \mathbf { C } } )$ ，是由
 
 $$
 T _ {\mathbf {C}} (u + i v) = T u + i T v
 $$
 
-for $u , \nu \in V .$
+对 $u , \nu \in V .$ 定义的算子。
 
-You should verify that if V is a real vector space and $T \in { \mathcal { L } } ( V )$ , then $T _ { \mathbf { C } }$ is indeed in $\mathcal { L } ( V _ { \mathbf { C } } )$ . The key point here is that our definition of complex scalar multiplication can be used to show that $T _ { \mathbf { C } } \big ( \lambda ( u + i \nu ) \big ) = \lambda T _ { \mathbf { C } } ( u + i \nu )$ for all $u , \nu \in V$ and all complex numbers $\lambda$
+你应该验证：如果 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$ ，那么 $T _ { \mathbf { C } }$ 确实属于 $\mathcal { L } ( V _ { \mathbf { C } } )$ 。这里的关键在于，我们对复标量乘法的定义可以用来证明 $T _ { \mathbf { C } } \big ( \lambda ( u + i \nu ) \big ) = \lambda T _ { \mathbf { C } } ( u + i \nu )$ 对所有 $u , \nu \in V$ 和所有复数 $\lambda$ 成立。
 
-The next example gives a good way to think about the complexification of a typical operator.
+下一个例子给出了思考典型算子的复化的一个好方法。
 
-9.6 Example Suppose A is an $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ matrix of real numbers. Define $T \in \mathcal { L } ( \mathbf { R } ^ { n } )$ by $T x = A x$ , where elements of $\mathbf { R } ^ { n }$ are thought of as n-by-1 column vectors. Identifying the complexification of $\mathbf { R } ^ { n }$ with $\mathbf { C } ^ { n }$ , we then have $T _ { \bf C } z = A z$ for each $z \in \mathbf { C } ^ { n }$ , where again elements of $\mathbf { C } ^ { n }$ are thought of as n-by-1 column vectors.
+9.6 例 假设 A 是一个 $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ 实数矩阵。定义 $T \in \mathcal { L } ( \mathbf { R } ^ { n } )$ 为 $T x = A x$ ，其中 $\mathbf { R } ^ { n }$ 的元素被视为 n×1 列向量。将 $\mathbf { R } ^ { n }$ 的复化与 $\mathbf { C } ^ { n }$ 等同起来，于是对每个 $T _ { \bf C } z = A z$ 有 $z \in \mathbf { C } ^ { n }$ ，其中 $\mathbf { C } ^ { n }$ 的元素同样被视为 n×1 列向量。
 
-In other words, if T is the operator of matrix multiplication by A on $\mathbf { R } ^ { n }$ then the complexification $T _ { \mathbf { C } }$ is also matrix multiplication by A but now acting on the larger domain $\mathbf { C } ^ { n }$
+换句话说，如果 T 是在 $\mathbf { R } ^ { n }$ 上由矩阵 A 乘法给出的算子，那么复化 $T _ { \mathbf { C } }$ 也是由矩阵 A 乘法给出的，只不过现在作用在更大的定义域 $\mathbf { C } ^ { n }$ 上。
 
-The next result makes sense because 9.4 tells us that a basis of a real vector space is also a basis of its complexification. The proof of the next result follows immediately from the definitions.
+下一个结果之所以成立，是因为 9.4 告诉我们，实向量空间的一组基也是其复化的一组基。下一个结果的证明可直接由定义推出。
 
-## 9.7 Matrix of $T _ { \mathbf { C } }$ equals matrix of $T$
+## 9.7 $T _ { \mathbf { C } }$ 的矩阵等于 $T$ 的矩阵
 
-Suppose V is a real vector space with basis $\nu _ { 1 } , \ldots , \nu _ { n }$ and $T \in { \mathcal { L } } ( V )$ Then $\mathcal { M } ( T ) = \mathcal { M } ( T _ { \mathbf { C } } )$ , where both matrices are with respect to the basis $\nu _ { 1 } , \ldots , \nu _ { n }$
+设 V 是实向量空间，基为 $\nu _ { 1 } , \ldots , \nu _ { n }$，且 $T \in { \mathcal { L } } ( V )$。则 $\mathcal { M } ( T ) = \mathcal { M } ( T _ { \mathbf { C } } )$，其中两个矩阵都是关于基 $\nu _ { 1 } , \ldots , \nu _ { n }$ 的。
 
-The result above and Example 9.6 provide complete insight into complexification, because once a basis is chosen, every operator essentially looks like Example 9.6. Complexification of an operator could have been defined using matrices, but the approach taken here is more natural because it does not depend on the choice of a basis.
+上述结果与例 9.6 完整地揭示了复化的本质，因为一旦选定一组基，每个算子本质上都形如例 9.6。算子的复化本可以用矩阵来定义，但这里采用的方法更为自然，因为它不依赖于基的选择。
 
-We know that every operator on a nonzero finite-dimensional complex vector space has an eigenvalue (see 5.21) and thus has a 1-dimensional invariant subspace. We have seen an example [5.8(a)] of an operator on a nonzero finite-dimensional real vector space with no eigenvalues and thus no 1-dimensional invariant subspaces. However, we now show that an invariant subspace of dimension 1 or 2 always exists. Notice how complexification leads to a simple proof of this result.
+我们知道，非零有限维复向量空间上的每个算子都有特征值（见 5.21），因而有 1 维不变子空间。我们已经见过一个例子 [5.8(a)]：非零有限维实向量空间上的某个算子没有特征值，因而没有 1 维不变子空间。然而，我们现在证明，维数为 1 或 2 的不变子空间总是存在的。注意复化如何使这一结果的证明变得简单。
 
-## 9.8 Every operator has an invariant subspace of dimension 1 or 2
+## 9.8 每个算子都有维数为 1 或 2 的不变子空间
 
-Every operator on a nonzero finite-dimensional vector space has an invariant subspace of dimension 1 or 2.
+非零有限维向量空间上的每个算子都有维数为 1 或 2 的不变子空间。
 
-Proof Every operator on a nonzero finite-dimensional complex vector space has an eigenvalue (5.21) and thus has a 1-dimensional invariant subspace.
+证明 非零有限维复向量空间上的每个算子都有特征值（5.21），因而有 1 维不变子空间。
 
-Hence assume V is a real vector space and $T \in { \mathcal { L } } ( V )$ . The complexification $T _ { \mathbf { C } }$ has an eigenvalue $a + b i ~ ( \mathrm { b y } ~ 5 . 2 1 )$ , where $a , b \in \mathbf { R }$ . Thus there exist $u , \nu \in V ,$ not both 0, such that $T _ { \mathbf { C } } ( u + i \nu ) = ( a + b i ) ( u + i \nu )$ . Using the definition of $T _ { \mathbf { C } }$ , the last equation can be rewritten as
+因此假设 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$。复化 $T _ { \mathbf { C } }$ 有一个特征值 $a + b i ~ ( \mathrm { b y } ~ 5 . 2 1 )$，其中 $a , b \in \mathbf { R }$。于是存在不全为 0 的 $u , \nu \in V ,$，使得 $T _ { \mathbf { C } } ( u + i \nu ) = ( a + b i ) ( u + i \nu )$。利用 $T _ { \mathbf { C } }$ 的定义，最后一个等式可以改写为
 
 $$
 T u + i T v = (a u - b v) + (a v + b u) i.
 $$
 
-Thus
+因此
 
 $$
 T u = a u - b v \quad \text { and } \quad T v = a v + b u.
 $$
 
-Let $U$ equal the span in V of the list u; v. Then U is a subspace of $V$ with dimension 1 or 2. The equations above show that U is invariant under $T ,$ completing the proof. ■
+令 $U$ 等于 V 中列表 u; v 的张成。则 U 是 $V$ 的子空间，维数为 1 或 2。上述等式表明 U 在 $T ,$ 下不变，从而完成了证明。■
 
-## The Minimal Polynomial of the Complexification
+## 复化的极小多项式
 
-Suppose $V$ is a real vector space and $T \in { \mathcal { L } } ( V )$ . Repeated application of the definition of $T _ { \mathbf { C } }$ shows that
+假设 $V$ 是实向量空间且 $T \in { \mathcal { L } } ( V )$。反复应用 $T _ { \mathbf { C } }$ 的定义可得
 
 ## 9.9
 
@@ -154,55 +154,55 @@ $$
 (T _ {\mathbf {C}}) ^ {n} (u + i v) = T ^ {n} u + i T ^ {n} v
 $$
 
-for every positive integer n and all $u , \nu \in V .$
+对每个正整数 n 以及所有 $u , \nu \in V .$ 成立。
 
-Notice that the next result implies that the minimal polynomial of $T _ { \mathbf { C } }$ has real coefficients.
+注意，下一个结果蕴含 $T _ { \mathbf { C } }$ 的极小多项式具有实系数。
 
-## 9.10 Minimal polynomial of $T _ { \mathbf { C } }$ equals minimal polynomial of $T$
+## 9.10 $T _ { \mathbf { C } }$ 的极小多项式等于 $T$ 的极小多项式
 
-Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Then the minimal polynomial of $T _ { \mathbf { C } }$ equals the minimal polynomial of $T .$
+假设 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$。则 $T _ { \mathbf { C } }$ 的极小多项式等于 $T .$ 的极小多项式。
 
-Proof Let $p \in { \mathcal { P } } ( \mathbf { R } )$ denote the minimal polynomial of T. From 9.9 it is easy to see that $p ( T _ { \mathbf { C } } ) = \bigl ( p ( T ) \bigr ) _ { \mathbf { C } }$ , and thus $p ( T _ { \mathbf { C } } ) = 0$
+证明 令 $p \in { \mathcal { P } } ( \mathbf { R } )$ 表示 T 的极小多项式。由 9.9 容易看出 $p ( T _ { \mathbf { C } } ) = \bigl ( p ( T ) \bigr ) _ { \mathbf { C } }$，因此 $p ( T _ { \mathbf { C } } ) = 0$
 
-Suppose $q \in \mathcal { P } ( \mathbf { C } )$ - is a monic polynomial such that $q ( T _ { \mathbf { C } } ) = 0$ . Then ${ \big ( } q ( T _ { \mathbf { C } } ) { \big ) } ( u ) = 0$ for every $u \in V .$ Letting r denote the polynomial whose $j ^ { \mathrm { t h } }$ - coefficient is the real part of the $j ^ { \mathrm { t h } }$ coefficient of $q$ , we see that $r$ is a monic polynomial and $r ( T ) = 0$ . Thus deg $q = \deg r \geq \deg p$
+假设 $q \in \mathcal { P } ( \mathbf { C } )$ 是首一多项式，使得 $q ( T _ { \mathbf { C } } ) = 0$。那么对每个 $u \in V .$，都有 ${ \big ( } q ( T _ { \mathbf { C } } ) { \big ) } ( u ) = 0$。令 r 表示这样的多项式：其 $j ^ { \mathrm { t h } }$ 系数是 $q$ 的 $j ^ { \mathrm { t h } }$ 系数的实部，则我们看到 $r$ 是首一多项式且 $r ( T ) = 0$。因此 deg $q = \deg r \geq \deg p$
 
-The conclusions of the two previous paragraphs imply that $p$ is the minimal polynomial of $T _ { \mathbf { C } }$ , as desired.
+前两段的结论表明 $p$ 是 $T _ { \mathbf { C } }$ 的极小多项式，正如所愿。
 
-## Eigenvalues of the Complexification
+## 复化的特征值
 
-Now we turn to questions about the eigenvalues of the complexification of an operator. Again, everything that we expect to work indeed works easily.
+现在我们转向关于算子的复化的特征值的问题。同样，我们预期可行的一切确实都容易地成立。
 
-We begin with a result showing that the real eigenvalues of $T _ { \mathbf { C } }$ are precisely the eigenvalues of $T .$ We give two different proofs of this result. The first proof is more elementary, but the second proof is shorter and gives some useful insight.
+我们从一个结果开始，它表明 $T _ { \mathbf { C } }$ 的实特征值恰好是 $T .$ 的特征值。我们给出这个结果的两个不同证明。第一个证明更初等，但第二个证明更短，并给出一些有用的洞见。
 
-## 9.11 Real eigenvalues of $T _ { \mathbf { C } }$
+## 9.11 $T _ { \mathbf { C } }$ 的实特征值
 
-Suppose $V$ is a real vector space, $T \in { \mathcal { L } } ( V )$ , and $\lambda \in \mathbf { R }$ . Then $\lambda$ is an eigenvalue of $T _ { \mathbf { C } }$ if and only if - is an eigenvalue of $T .$
+假设 $V$ 是实向量空间，$T \in { \mathcal { L } } ( V )$，且 $\lambda \in \mathbf { R }$。那么 $\lambda$ 是 $T _ { \mathbf { C } }$ 的特征值当且仅当 - 是 $T .$ 的特征值。
 
-Proof 1 First suppose $\lambda$ is an eigenvalue of T. Then there exists $\nu \in V$ with $\nu \neq 0$ such that $T \nu = \lambda \nu$ . Thus $T _ { \mathbf { C } } \nu = \lambda \nu$ , which shows that - is an eigenvalue of $T _ { \mathbf { C } }$ , completing one direction of the proof.
+证明 1 首先假设 $\lambda$ 是 T 的特征值。那么存在 $\nu \in V$，满足 $\nu \neq 0$，使得 $T \nu = \lambda \nu$。因此 $T _ { \mathbf { C } } \nu = \lambda \nu$，这表明 - 是 $T _ { \mathbf { C } }$ 的特征值，完成了证明的一个方向。
 
-To prove the other direction, suppose now that - is an eigenvalue of $T _ { \mathbf { C } }$ . Then there exist $u , \nu \in V$ with $u + i \nu \neq 0$ such that
+为证明另一个方向，现在假设 - 是 $T _ { \mathbf { C } }$ 的特征值。那么存在 $u , \nu \in V$，满足 $u + i \nu \neq 0$，使得
 
 $$
 T _ {\mathbf {C}} (u + i v) = \lambda (u + i v).
 $$
 
-The equation above implies that $T u = \lambda u$ and $T \nu = \lambda \nu$ . Because $u \ne 0$ or $\nu \neq 0$ , this implies that - is an eigenvalue of T, completing the proof.
+上述方程蕴含 $T u = \lambda u$ 和 $T \nu = \lambda \nu$ 。因为 $u \ne 0$ 或 $\nu \neq 0$ ，这蕴含 - 是 T 的特征值，从而完成证明。
 
-Proof 2 The (real) eigenvalues of $T$ are the (real) zeros of the minimal polynomial of $T ( \mathrm { b y } 8 . 4 9 )$ . The real eigenvalues of $T _ { \mathbf { C } }$ are the real zeros of the minimal polynomial of $T _ { \mathbf { C } }$ (again by 8.49). These two minimal polynomials are the same (by 9.10). Thus the eigenvalues of $T$ are precisely the real eigenvalues of $T _ { \mathbf { C } }$ , as desired.
+证明 2 $T$ 的（实）特征值是 $T ( \mathrm { b y } 8 . 4 9 )$ 的极小多项式的（实）零点。$T _ { \mathbf { C } }$ 的实特征值是 $T _ { \mathbf { C } }$ 的极小多项式的实零点（再次由 8.49）。这两个极小多项式相同（由 9.10）。因此 $T$ 的特征值恰好是 $T _ { \mathbf { C } }$ 的实特征值，正如所愿。
 
-Our next result shows that $T _ { \mathbf { C } }$ behaves symmetrically with respect to an eigenvalue - and its complex conjugate $\bar { \lambda }$ .
+我们的下一个结果表明 $T _ { \mathbf { C } }$ 关于特征值 - 及其复共轭 $\bar { \lambda }$ 具有对称性。
 
-9.12 $T _ { \mathbf { C } } - \lambda I$ and T -I<sup>N</sup>
+9.12 $T _ { \mathbf { C } } - \lambda I$ 与 T -I<sup>N</sup>
 
-Suppose $V$ is a real vector space, $T \in { \mathcal { L } } ( V ) , \lambda \in \mathbf { C } .$ j is a nonnegative integer, and $u , \nu \in V .$ . Then
+假设 $V$ 是实向量空间，$T \in { \mathcal { L } } ( V ) , \lambda \in \mathbf { C } .$ j 是非负整数，且 $u , \nu \in V .$ 。则
 
 $$
 (T _ {\mathbf {C}} - \lambda I) ^ {j} (u + i v) = 0 \quad \text { if   and   only   if } \quad (T _ {\mathbf {C}} - \bar {\lambda} I) ^ {j} (u - i v) = 0.
 $$
 
-Proof We will prove this result by induction on $j$ . To get started, note that if $j = 0$ then (because an operator raised to the power 0 equals the identity operator) the result claims that $u + i \nu = 0$ if and only if $u - i \nu = 0$ , which is clearly true.
+证明 我们将对 $j$ 用归纳法证明此结果。首先注意，若 $j = 0$ ，则（因为算子的 0 次幂等于恒等算子）该结果断言 $u + i \nu = 0$ 当且仅当 $u - i \nu = 0$ ，这显然成立。
 
-Thus assume by induction that $j \geq 1$ and the desired result holds for $j - 1$ Suppose $( T _ { \bf C } - \lambda I ) ^ { j } ( u + i \nu ) = 0$ . Then
+因此由归纳法假设 $j \geq 1$ 且所需结果对 $j - 1$ 成立。假设 $( T _ { \bf C } - \lambda I ) ^ { j } ( u + i \nu ) = 0$ 。则
 
 ## 9.13
 
@@ -210,7 +210,7 @@ $$
 (T _ {\mathbf {C}} - \lambda I) ^ {j - 1} \big ((T _ {\mathbf {C}} - \lambda I) (u + i v) \big) = 0.
 $$
 
-Writing $\lambda = a + b i$ , where $a , b \in \mathbf { R }$ , we have
+记 $\lambda = a + b i$ ，其中 $a , b \in \mathbf { R }$ ，我们有
 
 ## 9.14
 
@@ -218,7 +218,7 @@ $$
 (T _ {\mathbf {C}} - \lambda I) (u + i v) = (T u - a u + b v) + i (T v - a v - b u)
 $$
 
-and
+以及
 
 ## 9.15
 
@@ -226,223 +226,223 @@ $$
 (T _ {\mathbf {C}} - \bar {\lambda} I) (u - i v) = (T u - a u + b v) - i (T v - a v - b u).
 $$
 
-Our induction hypothesis, 9.13, and 9.14 imply that
+我们的归纳假设、9.13 和 9.14 蕴含
 
 $$
 (T _ {\mathbf {C}} - \bar {\lambda} I) ^ {j - 1} \big ((T u - a u + b v) - i (T v - a v - b u) \big) = 0.
 $$
 
-Now the equation above and 9.15 imply that $( T _ { \bf C } - { \bar { \lambda } } I ) ^ { j } ( u - i \nu ) = 0 .$ completing the proof in one direction.
+现在上面的等式和 9.15 蕴含 $( T _ { \bf C } - { \bar { \lambda } } I ) ^ { j } ( u - i \nu ) = 0 .$，从而完成了一个方向的证明。
 
-The other direction is proved by replacing - with $\bar { \lambda } .$ , replacing v with v, and then using the first direction. ■
+另一个方向通过将 - 替换为 $\bar { \lambda } .$、将 v 替换为 v，然后使用第一个方向来证明。■
 
-An important consequence of the result above is the next result, which states that if a number is an eigenvalue of $T _ { \mathbf { C } }$ , then its complex conjugate is also an eigenvalue of $T _ { \mathbf { C } }$
+上述结果的一个重要推论是下一个结果，它表明如果一个数是 $T _ { \mathbf { C } }$ 的特征值，那么它的复共轭也是 $T _ { \mathbf { C } }$ 的特征值
 
-9.16 Nonreal eigenvalues of $T _ { \mathbf { C } }$ come in pairs
+9.16 $T _ { \mathbf { C } }$ 的非实特征值成对出现
 
-Suppose $V$ is a real vector space, $T \in { \mathcal { L } } ( V )$ , and $\lambda \in \mathbf { C }$ Then $\lambda$ is an eigenvalue of $T _ { \mathbf { C } }$ if and only if $\bar { \lambda }$ is an eigenvalue of $T _ { \mathbf { C } }$
+假设 $V$ 是实向量空间，$T \in { \mathcal { L } } ( V )$，且 $\lambda \in \mathbf { C }$。那么 $\lambda$ 是 $T _ { \mathbf { C } }$ 的特征值当且仅当 $\bar { \lambda }$ 是 $T _ { \mathbf { C } }$ 的特征值
 
-Proof Take $j = 1 \sin 9 . 1 2 .$
+证明 取 $j = 1 \sin 9 . 1 2 .$
 
-By definition, the eigenvalues of an operator on a real vector space are real numbers. Thus when mathematicians sometimes informally mention the complex eigenvalues of an operator on a real vector space, what they have in mind is the eigenvalues of the complexification of the operator.
+根据定义，实向量空间上算子的特征值是实数。因此，当数学家有时非正式地提及实向量空间上算子的复特征值时，他们想到的是该算子的复化的特征值。
 
-Recall that the multiplicity of an eigenvalue is defined to be the dimension of the generalized eigenspace corresponding to that eigenvalue (see 8.24). The next result states that the multiplicity of an eigenvalue of a complexification equals the multiplicity of its complex conjugate.
+回忆一下，特征值的重数定义为对应于该特征值的广义特征空间的维数（见 8.24）。下一个结果表明，复化的一个特征值的重数等于其复共轭的重数。
 
-## 9.17 Multiplicity of - equals multiplicity of $\bar { \lambda }$
+## 9.17 - 的重数等于 $\bar { \lambda }$ 的重数
 
-Suppose $V$ is a real vector space, $T \in { \mathcal { L } } ( V )$ , and $\lambda \in \mathbf { C }$ is an eigenvalue of $T _ { \mathbf { C } }$ Then the multiplicity of - as an eigenvalue of $T _ { \mathbf { C } }$ equals the multiplicity of $\bar { \lambda }$ as an eigenvalue of $T _ { \mathbf { C } }$
+假设 $V$ 是实向量空间，$T \in { \mathcal { L } } ( V )$，且 $\lambda \in \mathbf { C }$ 是 $T _ { \mathbf { C } }$ 的特征值。那么 - 作为 $T _ { \mathbf { C } }$ 的特征值的重数等于 $\bar { \lambda }$ 作为 $T _ { \mathbf { C } }$ 的特征值的重数。
 
-Proof Suppose $u _ { 1 } + i \nu _ { 1 } , \ldots , u _ { m } + i \nu _ { m }$ is a basis of the generalized eigenspace $G ( \lambda , T _ { \bf C } )$ , where $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { m } \in V .$ Then using 9.12, routine arguments show that $u _ { 1 } - i \nu _ { 1 } , \ldots , u _ { m } - i \nu _ { m }$ is a basis of the generalized eigenspace $G ( \bar { \lambda } , T _ { \bf C } )$ . Thus both - and $\bar { \lambda }$ have multiplicity m as eigenvalues of $T _ { \mathbf { C } }$
+证明 假设 $u _ { 1 } + i \nu _ { 1 } , \ldots , u _ { m } + i \nu _ { m }$ 是广义特征空间 $G ( \lambda , T _ { \bf C } )$ 的一个基，其中 $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { m } \in V .$。那么利用 9.12，常规论证表明 $u _ { 1 } - i \nu _ { 1 } , \ldots , u _ { m } - i \nu _ { m }$ 是广义特征空间 $G ( \bar { \lambda } , T _ { \bf C } )$ 的一个基。因此 - 和 $\bar { \lambda }$ 作为 $T _ { \mathbf { C } }$ 的特征值都具有重数 m。
 
-9.18 Example Suppose $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ is defined by
+9.18 例 假设 $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ 由下式定义
 
 $$
 T (x _ {1}, x _ {2}, x _ {3}) = (2 x _ {1}, x _ {2} - x _ {3}, x _ {2} + x _ {3}).
 $$
 
-The matrix of $T$ with respect to the standard basis of $\mathbf { R } ^ { 3 }$ is $\left( \begin{array} { c c c } { { 2 } } & { { 0 } } & { { 0 } } \\ { { 0 } } & { { 1 } } & { { - 1 } } \\ { { 0 } } & { { 1 } } & { { 1 } } \end{array} \right)$
+$T$ 关于 $\mathbf { R } ^ { 3 }$ 的标准基的矩阵为 $\left( \begin{array} { c c c } { { 2 } } & { { 0 } } & { { 0 } } \\ { { 0 } } & { { 1 } } & { { - 1 } } \\ { { 0 } } & { { 1 } } & { { 1 } } \end{array} \right)$
 
-As you can verify, 2 is an eigenvalue of T with multiplicity 1 and $T$ has no other eigenvalues.
+正如你可以验证的，2 是 T 的一个重数为 1 的特征值，并且 $T$ 没有其他特征值。
 
-If we identify the complexification of $\mathbf { R } ^ { 3 }$ with ${ \bf C } ^ { 3 }$ , then the matrix of $T _ { \mathbf { C } }$ with respect to the standard basis of ${ \bf C } ^ { 3 }$ is the matrix above. As you can verify, the eigenvalues of $T _ { \mathbf { C } }$ are $2 , 1 + i$ , and $1 - i$ , each with multiplicity 1. Thus the nonreal eigenvalues of $T _ { \mathbf { C } }$ come as a pair, with each the complex conjugate of the other and with the same multiplicity, as expected by 9.17.
+如果我们将 $\mathbf { R } ^ { 3 }$ 的复化与 ${ \bf C } ^ { 3 }$ 等同起来，那么 $T _ { \mathbf { C } }$ 关于 ${ \bf C } ^ { 3 }$ 的标准基的矩阵就是上面的矩阵。正如你可以验证的，$T _ { \mathbf { C } }$ 的特征值是 $2 , 1 + i$ 和 $1 - i$ ，每个的重数均为 1。因此，$T _ { \mathbf { C } }$ 的非实特征值成对出现，其中每一个都是另一个的复共轭，且具有相同的重数，这与 9.17 所预期的一致。
 
-We have seen an example [5.8(a)] of an operator on ${ \bf R } ^ { 2 }$ with no eigenvalues. The next result shows that no such example exists on $\mathbf { R } ^ { 3 }$ .
+我们已经见过一个例子 [5.8(a)]，它是 ${ \bf R } ^ { 2 }$ 上的一个没有特征值的算子。下一个结果表明，在 $\mathbf { R } ^ { 3 }$ 上不存在这样的例子。
 
-## 9.19 Operator on odd-dimensional vector space has eigenvalue
+## 9.19 奇数维向量空间上的算子有特征值
 
-Every operator on an odd-dimensional real vector space has an eigenvalue.
+奇数维实向量空间上的每个算子都有特征值。
 
-Proof Suppose V is a real vector space with odd dimension and $T \in { \mathcal { L } } ( V )$ Because the nonreal eigenvalues of $T _ { \mathbf { C } }$ come in pairs with equal multiplicity (by 9.17), the sum of the multiplicities of all the nonreal eigenvalues of $T _ { \mathbf { C } }$ is an even number.
+证明 设 V 是奇数维的实向量空间，且 $T \in { \mathcal { L } } ( V )$ 由于 $T _ { \mathbf { C } }$ 的非实特征值成对出现且重数相等（由 9.17），$T _ { \mathbf { C } }$ 的所有非实特征值的重数之和是偶数。
 
-Because the sum of the multiplicities of all the eigenvalues of $T _ { \mathbf { C } }$ equals the (complex) dimension of $V _ { \mathbf { C } }$ (by Theorem 8.26), the conclusion of the paragraph above implies that $T _ { \mathbf { C } }$ has a real eigenvalue. Every real eigenvalue of $T _ { \mathbf { C } }$ is also an eigenvalue of $T$ (by 9.11), giving the desired result.
+由于 $T _ { \mathbf { C } }$ 的所有特征值的重数之和等于 $V _ { \mathbf { C } }$ 的（复）维数（由定理 8.26），上一段的结论意味着 $T _ { \mathbf { C } }$ 有一个实特征值。$T _ { \mathbf { C } }$ 的每个实特征值也是 $T$ 的特征值（由 9.11），从而得到所需的结果。
 
-## Characteristic Polynomial of the Complexification
+## 复化的特征多项式
 
-In the previous chapter we defined the characteristic polynomial of an operator on a finite-dimensional complex vector space (see 8.34). The next result is a key step toward defining the characteristic polynomial for operators on finite-dimensional real vector spaces.
+在上一章中，我们定义了有限维复向量空间上算子的特征多项式（见 8.34）。下一个结果是朝着为有限维实向量空间上的算子定义特征多项式迈出的关键一步。
 
-## 9.20 Characteristic polynomial of $T _ { \mathbf { C } }$
+## 9.20 $T _ { \mathbf { C } }$ 的特征多项式
 
-Suppose $V$ is a real vector space and $T \in { \mathcal { L } } ( V )$ . Then the coefficients of the characteristic polynomial of $T _ { \mathbf { C } }$ are all real.
+假设 $V$ 是实向量空间且 $T \in { \mathcal { L } } ( V )$。那么 $T _ { \mathbf { C } }$ 的特征多项式的系数都是实数。
 
-Proof Suppose $\lambda$ is a nonreal eigenvalue of $T _ { \mathbf { C } }$ with multiplicity $m$ . Then $\bar { \lambda }$ is also an eigenvalue of $T _ { \mathbf { C } }$ with multiplicity m (by 9.17). Thus the characteristic polynomial of $T _ { \mathbf { C } }$ includes factors of $( z - \lambda ) ^ { m }$ and $( z - \bar { \lambda } ) ^ { m }$ . Multiplying together these two factors, we have
+证明 假设 $\lambda$ 是 $T _ { \mathbf { C } }$ 的一个非实特征值，重数为 $m$。那么 $\bar { \lambda }$ 也是 $T _ { \mathbf { C } }$ 的特征值，重数为 m（由 9.17）。因此 $T _ { \mathbf { C } }$ 的特征多项式包含因子 $( z - \lambda ) ^ { m }$ 和 $( z - \bar { \lambda } ) ^ { m }$。将这两个因子相乘，我们得到
 
 $$
 (z - \lambda) ^ {m} (z - \bar {\lambda}) ^ {m} = \left(z ^ {2} - 2 (\operatorname{Re} \lambda) z + | \lambda | ^ {2}\right) ^ {m}.
 $$
 
-The polynomial above on the right has real coefficients.
+上面右侧的多项式具有实系数。
 
-The characteristic polynomial of $T _ { \mathbf { C } }$ is the product of terms of the form above and terms of the form $( z - t ) ^ { d }$ , where t is a real eigenvalue of $T _ { \mathbf { C } }$ with multiplicity $d$ . Thus the coefficients of the characteristic polynomial of $T _ { \mathbf { C } }$ are all real. ■
+$T _ { \mathbf { C } }$ 的特征多项式是上述形式的项与形如 $( z - t ) ^ { d }$ 的项的乘积，其中 t 是 $T _ { \mathbf { C } }$ 的实特征值，重数为 $d$。因此 $T _ { \mathbf { C } }$ 的特征多项式的系数都是实数。■
 
-Now we can define the characteristic polynomial of an operator on a finite-dimensional real vector space to be the characteristic polynomial of its complexification.
+现在我们可以将有限维实向量空间上算子的特征多项式定义为其复化的特征多项式。
 
-## 9.21 Definition Characteristic polynomial
+## 9.21 定义 特征多项式
 
-Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Then the characteristic polynomial of $T$ is defined to be the characteristic polynomial of $T _ { \mathbf { C } }$
+设 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$ 。则 $T$ 的特征多项式定义为 $T _ { \mathbf { C } }$ 的特征多项式。
 
-9.22 Example Suppose $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ is defined by
-
-$$
-T (x _ {1}, x _ {2}, x _ {3}) = (2 x _ {1}, x _ {2} - x _ {3}, x _ {2} + x _ {3}).
-$$
-
-As we noted in 9.18, the eigenvalues of $T _ { \mathbf { C } }$ are $2 , 1 + i ,$ , and $1 - i$ , each with multiplicity 1. Thus the characteristic polynomial of the complexification $T _ { \mathbf { C } }$ is $( z - 2 ) { \bigl ( } z - ( 1 + i ) { \bigr ) } { \bigl ( } z - ( 1 - i ) { \bigr ) }$ , which equals $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4$ . Hence - -the characteristic polynomial of $T$ is also $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4$
-
-In the next result, the eigenvalues of T are all real (because T is an operator on a real vector space).
-
-9.23 Degree and zeros of characteristic polynomial
-
-Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Then
-
-(a) the coefficients of the characteristic polynomial of T are all real;
-
-(b) the characteristic polynomial of T has degree dim V;
-
-(c) the eigenvalues of T are precisely the real zeros of the characteristic polynomial of T.
-
-Proof Part (a) holds because of 9.20.
-
-Part (b) follows from 8.36(a).
-
-Part (c) holds because the real zeros of the characteristic polynomial of T are the real eigenvalues of T [by 8.36(a)], which are the eigenvalues of T (by 9.11). ■
-
-In the previous chapter, we proved the Cayley–Hamilton Theorem (8.37) for complex vector spaces. Now we can also prove it for real vector spaces.
-
-## 9.24 Cayley–Hamilton Theorem
-
-Suppose $T \in { \mathcal { L } } ( V )$ . Let q denote the characteristic polynomial of T. Then $q ( T ) = 0 .$
-
-Proof We have already proved this result when V is a complex vector space. Thus assume that V is a real vector space.
-
-The complex case of the Cayley–Hamilton Theorem (8.37) implies that $q ( T _ { \mathbf { C } } ) = 0$ . Thus we also have $q ( T ) = 0 ;$ , as desired.
-
-9.25 Example Suppose $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ is defined by
+9.22 例 设 $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ 定义为
 
 $$
 T (x _ {1}, x _ {2}, x _ {3}) = (2 x _ {1}, x _ {2} - x _ {3}, x _ {2} + x _ {3}).
 $$
 
-As we saw in 9.22, the characteristic polynomial of T is $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4 .$ Thus the Cayley–Hamilton Theorem implies that $T ^ { 3 } - 4 T ^ { 2 } + 6 T - 4 I = 0 .$ which can also be verified by direct calculation.
+正如我们在 9.18 中指出的，$T _ { \mathbf { C } }$ 的特征值为 $2 , 1 + i ,$ 和 $1 - i$ ，每个的重数均为 1。因此复化 $T _ { \mathbf { C } }$ 的特征多项式为 $( z - 2 ) { \bigl ( } z - ( 1 + i ) { \bigr ) } { \bigl ( } z - ( 1 - i ) { \bigr ) }$ ，它等于 $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4$ 。于是 $T$ 的特征多项式也是 $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4$ 。
 
-We can now prove another result that we previously knew only in the complex case.
+在下一个结果中，T 的特征值全都是实的（因为 T 是实向量空间上的算子）。
 
-9.26 Characteristic polynomial is a multiple of minimal polynomial Suppose $T \in { \mathcal { L } } ( V )$ . Then
+9.23 特征多项式的次数与零点
 
-(a) the degree of the minimal polynomial of T is at most dim V;
+设 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$ 。则
 
-(b) the characteristic polynomial of T is a polynomial multiple of the minimal polynomial of T.
+(a) T 的特征多项式的系数全都是实的；
 
-Proof Part (a) follows immediately from the Cayley–Hamilton Theorem. Part (b) follows from the Cayley–Hamilton Theorem and 8.46.
+(b) T 的特征多项式的次数为 dim V；
 
-## EXERCISES 9.A
+(c) T 的特征值恰好是 T 的特征多项式的实零点。
 
-1 Prove 9.3.
+证明 (a) 由 9.20 成立。
 
-2 Verify that if V is a real vector space and $T \in { \mathcal { L } } ( V )$ , then $T _ { \mathbf { C } } \in \mathcal { L } ( V _ { \mathbf { C } } )$
+(b) 由 8.36(a) 推出。
 
-3 Suppose V is a real vector space and $\nu _ { 1 } , \ldots , \nu _ { m } \ \in \ V .$ Prove that $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent in V if and only if $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent in V.
+(c) 成立是因为 T 的特征多项式的实零点是 T 的实特征值 [由 8.36(a)]，而它们就是 T 的特征值（由 9.11）。 ■
 
-4 Suppose V is a real vector space and $\nu _ { 1 } , \ldots , \nu _ { m } \ \in \ V .$ Prove that $\nu _ { 1 } , \ldots , \nu _ { m }$ spans $V _ { \mathbf { C } }$ if and only if $\nu _ { 1 } , \ldots , \nu _ { m }$ spans V.
+在上一章中，我们证明了复向量空间上的凯莱–哈密顿定理（8.37）。现在我们也能够证明实向量空间上的该定理。
 
-5 Suppose that V is a real vector space and S; $T \in { \mathcal { L } } ( V )$ . Show that $( S + T ) \mathbf { c } = S \mathbf { c } + T \mathbf { c }$ and that $( \lambda T ) _ { \mathbf { C } } = \lambda T _ { \mathbf { C } }$ for every $\lambda \in \mathbf { R }$
+## 9.24 凯莱–哈密顿定理
 
-6 Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Prove that $T _ { \mathbf { C } }$ is invertible if and only if T is invertible.
+设 $T \in { \mathcal { L } } ( V )$ 。令 q 表示 T 的特征多项式。则 $q ( T ) = 0 .$
 
-7 Suppose V is a real vector space and $N \in { \mathcal { L } } ( V )$ . Prove that $N _ { \mathbf { C } }$ is nilpotent if and only if N is nilpotent.
+证明 当 V 是复向量空间时，我们已经证明过这个结果。因此假设 V 是实向量空间。
 
-8 Suppose $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ and 5; 7 are eigenvalues of T. Prove that $T _ { \mathbf { C } }$ has no nonreal eigenvalues.
+凯莱–哈密顿定理（8.37）的复情形蕴含 $q ( T _ { \mathbf { C } } ) = 0$ 。于是我们也有 $q ( T ) = 0 ;$ ，正如所要证明的。
 
-9 Prove there does not exist an operator $T \in \mathcal { L } ( \mathbf { R } ^ { 7 } )$ such that $T ^ { 2 } + T + I$ is nilpotent.
+9.25 例 设 $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ 定义为
 
-10 Give an example of an operator $T \in { \mathcal { L } } ( \mathbf { C } ^ { 7 } )$ such that $T ^ { 2 } + T + I$ is nilpotent.
+$$
+T (x _ {1}, x _ {2}, x _ {3}) = (2 x _ {1}, x _ {2} - x _ {3}, x _ {2} + x _ {3}).
+$$
 
-11 Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Suppose there exist $b , c \in \mathbf { R }$ such that $T ^ { 2 } + b T + c I = 0$ . Prove that T has an eigenvalue if and only if $b ^ { 2 } \geq 4 c$
+正如我们在 9.22 中所见，T 的特征多项式是 $z ^ { 3 } - 4 z ^ { 2 } + 6 z - 4 .$ 。于是凯莱–哈密顿定理蕴含 $T ^ { 3 } - 4 T ^ { 2 } + 6 T - 4 I = 0 .$ ，这也可以通过直接计算来验证。
 
-12 Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Suppose there exist $b , c \in \mathbf { R }$ such that $b ^ { 2 } < 4 c$ and $T ^ { 2 } + b T + c I$ is nilpotent. Prove that T has no eigenvalues.
+我们现在可以证明另一个此前只在复情形下知道的结果。
 
-13 Suppose V is a real vector space, $T \in { \mathcal { L } } ( V )$ , and $b , c \in \mathbf { R }$ are such that $b ^ { 2 } < 4 c$ . Prove that null $( T ^ { 2 } + b T + c I ) ^ { j }$ has even dimension for every positive integer j .
+9.26 特征多项式是极小多项式的倍数 设 $T \in { \mathcal { L } } ( V )$ 。则
 
-14 Suppose V is a real vector space with dim $V = 8$ . Suppose $T \in { \mathcal { L } } ( V )$ is such that $T ^ { 2 } + T + I$ is nilpotent. Prove that $( T ^ { 2 } + T + I ) ^ { 4 } = 0 .$
+(a) T 的极小多项式的次数至多为 dim V；
 
-15 Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ has no eigenvalues. Prove that every subspace of V invariant under T has even dimension.
+(b) T 的特征多项式是 T 的极小多项式的多项式倍数。
 
-16 Suppose V is a real vector space. Prove that there exists $T \in { \mathcal { L } } ( V )$ such that $T ^ { 2 } = - I$ if and only if V has even dimension.
+证明 第 (a) 部分立即由凯莱–哈密顿定理推出。第 (b) 部分由凯莱–哈密顿定理和 8.46 推出。
 
-17 Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ satisfies $T ^ { 2 } = - I .$ Define complex scalar multiplication on V as follows: if $a , b \in \mathbf { R }$ , then
+## 习题 9.A
+
+1 证明 9.3。
+
+2 验证：如果 V 是实向量空间且 $T \in { \mathcal { L } } ( V )$ ，则 $T _ { \mathbf { C } } \in \mathcal { L } ( V _ { \mathbf { C } } )$
+
+3 设 V 是实向量空间且 $\nu _ { 1 } , \ldots , \nu _ { m } \ \in \ V .$ 。证明 $\nu _ { 1 } , \ldots , \nu _ { m }$ 在 V 中线性无关当且仅当 $\nu _ { 1 } , \ldots , \nu _ { m }$ 在 V 中线性无关。
+
+4 设 V 是实向量空间，且 $\nu _ { 1 } , \ldots , \nu _ { m } \ \in \ V .$。证明：$\nu _ { 1 } , \ldots , \nu _ { m }$ 张成 $V _ { \mathbf { C } }$ 当且仅当 $\nu _ { 1 } , \ldots , \nu _ { m }$ 张成 V。
+
+5 设 V 是实向量空间，且 S；$T \in { \mathcal { L } } ( V )$。证明 $( S + T ) \mathbf { c } = S \mathbf { c } + T \mathbf { c }$，并且对每个 $\lambda \in \mathbf { R }$ 有 $( \lambda T ) _ { \mathbf { C } } = \lambda T _ { \mathbf { C } }$。
+
+6 设 V 是实向量空间，且 $T \in { \mathcal { L } } ( V )$。证明：$T _ { \mathbf { C } }$ 可逆当且仅当 T 可逆。
+
+7 设 V 是实向量空间，且 $N \in { \mathcal { L } } ( V )$。证明：$N _ { \mathbf { C } }$ 是幂零的当且仅当 N 是幂零的。
+
+8 设 $T \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$，且 5；7 是 T 的特征值。证明 $T _ { \mathbf { C } }$ 没有非实特征值。
+
+9 证明不存在算子 $T \in \mathcal { L } ( \mathbf { R } ^ { 7 } )$ 使得 $T ^ { 2 } + T + I$ 是幂零的。
+
+10 给出一个算子 $T \in { \mathcal { L } } ( \mathbf { C } ^ { 7 } )$ 的例子，使得 $T ^ { 2 } + T + I$ 是幂零的。
+
+11 设 V 是实向量空间，且 $T \in { \mathcal { L } } ( V )$。设存在 $b , c \in \mathbf { R }$ 使得 $T ^ { 2 } + b T + c I = 0$。证明：T 有特征值当且仅当 $b ^ { 2 } \geq 4 c$。
+
+12 设 V 是实向量空间，且 $T \in { \mathcal { L } } ( V )$。设存在 $b , c \in \mathbf { R }$ 使得 $b ^ { 2 } < 4 c$，且 $T ^ { 2 } + b T + c I$ 是幂零的。证明 T 没有特征值。
+
+13 设 V 是实向量空间，$T \in { \mathcal { L } } ( V )$，$b , c \in \mathbf { R }$ 满足 $b ^ { 2 } < 4 c$。证明对每个正整数 j，null $( T ^ { 2 } + b T + c I ) ^ { j }$ 的维数为偶数。
+
+14 设 V 是实向量空间，dim $V = 8$。设 $T \in { \mathcal { L } } ( V )$ 满足 $T ^ { 2 } + T + I$ 是幂零的。证明 $( T ^ { 2 } + T + I ) ^ { 4 } = 0 .$
+
+15 设 V 是实向量空间，且 $T \in { \mathcal { L } } ( V )$ 没有特征值。证明 V 的每个在 T 下不变子空间的维数都是偶数。
+
+16 设 V 是实向量空间。证明存在 $T \in { \mathcal { L } } ( V )$ 使得 $T ^ { 2 } = - I$ 当且仅当 V 的维数为偶数。
+
+17 设 V 是实向量空间，$T \in { \mathcal { L } } ( V )$ 满足 $T ^ { 2 } = - I .$。在 V 上定义复标量乘法如下：若 $a , b \in \mathbf { R }$，则
 
 $$
 (a + b i) v = a v + b T v.
 $$
 
-(a) Show that the complex scalar multiplication on V defined above and the addition on V makes V into a complex vector space.
+(a) 证明上面定义的 V 上的复标量乘法与 V 上的加法使 V 成为复向量空间。
 
-(b) Show that the dimension of V as a complex vector space is half the dimension of V as a real vector space.
+(b) 证明 V 作为复向量空间的维数是 V 作为实向量空间的维数的一半。
 
-Suppose V is a real vector space and $T \in { \mathcal { L } } ( V )$ . Prove that the following are equivalent:
+设 V 是实向量空间，$T \in { \mathcal { L } } ( V )$。证明下列命题等价：
 
-(a) All the eigenvalues of $T _ { \mathbf { C } }$ are real.
+(a) $T _ { \mathbf { C } }$ 的所有特征值都是实数。
 
-(b) There exists a basis of V with respect to which T has an uppertriangular matrix.
+(b) 存在 V 的一个基，使得 T 关于该基有上三角矩阵。
 
-(c) There exists a basis of V consisting of generalized eigenvectors of T.
+(c) 存在由 T 的广义特征向量组成的 V 的一个基。
 
-Suppose V is a real vector space with dim $V = n$ and $T \in { \mathcal { L } } ( V )$ is such that null $T ^ { n - 2 } \neq$ null $T ^ { n - 1 }$ . Prove that T has at most two distinct eigenvalues and that $T _ { \mathbf { C } }$ has no nonreal eigenvalues.
+设 V 是实向量空间，且 dim $V = n$，并且 $T \in { \mathcal { L } } ( V )$ 满足 null $T ^ { n - 2 } \neq$ null $T ^ { n - 1 }$。证明 T 至多有两个不同的特征值，并且 $T _ { \mathbf { C } }$ 没有非实特征值。
 
-## 9.B Operators on Real Inner Product Spaces
+## 9.B 实内积空间上的算子
 
-We now switch our focus to the context of inner product spaces. We will give a complete description of normal operators on real inner product spaces; a key step in the proof of this result (9.34) requires the result from the previous section that an operator on a finite-dimensional real vector space has an invariant subspace of dimension 1 or 2 (9.8).
+现在我们把关注点转向内积空间的情形。我们将给出实内积空间上正规算子的完整描述；证明这个结果（9.34）的关键一步需要用到上一节的结果：有限维实向量空间上的算子有维数为 1 或 2 的不变子空间（9.8）。
 
-After describing the normal operators on real inner product spaces, we will use that result to give a complete description of isometries on such spaces.
+在描述实内积空间上的正规算子之后，我们将利用这个结果给出此类空间上等距同构的完整描述。
 
-## Normal Operators on Real Inner Product Spaces
+## 实内积空间上的正规算子
 
-The Complex Spectral Theorem (7.24) gives a complete description of normal operators on complex inner product spaces. In this subsection we will give a complete description of normal operators on real inner product spaces.
+复谱定理（7.24）给出了复内积空间上正规算子的完整描述。在本小节中，我们将给出实内积空间上正规算子的完整描述。
 
-We begin with a description of the operators on 2-dimensional real inner product spaces that are normal but not self-adjoint.
+我们从描述 2 维实内积空间上正规但非自伴的算子开始。
 
-## 9.27 Normal but not self-adjoint operators
+## 9.27 正规但非自伴的算子
 
-Suppose V is a 2-dimensional real inner product space and $T \in { \mathcal { L } } ( V )$ Then the following are equivalent:
+设 V 是 2 维实内积空间，且 $T \in { \mathcal { L } } ( V )$。则下列命题等价：
 
-(a) T is normal but not self-adjoint.
+(a) T 是正规的，但不是自伴的。
 
-(b) The matrix of T with respect to every orthonormal basis of V has the form
-
-$$
-\left( \begin{array}{c c} a & - b \\ b & a \end{array} \right),
-$$
-
-with $b \neq 0 .$
-
-(c) The matrix of T with respect to some orthonormal basis of V has the form
+(b) T 关于 V 的每个标准正交基的矩阵都具有形式
 
 $$
 \left( \begin{array}{c c} a & - b \\ b & a \end{array} \right),
 $$
 
-with b > 0.
+其中 $b \neq 0 .$
 
-Proof First suppose (a) holds, so that T is normal but not self-adjoint. Let $e _ { 1 } , e _ { 2 }$ be an orthonormal basis of V. Suppose
+(c) T 关于 V 的某个标准正交基的矩阵具有形式
+
+$$
+\left( \begin{array}{c c} a & - b \\ b & a \end{array} \right),
+$$
+
+其中 b > 0。
+
+证明 首先假设 (a) 成立，即 T 是正规的但不是自伴的。设 $e _ { 1 } , e _ { 2 }$ 是 V 的一组标准正交基。假设
 
 9.28
 
@@ -450,7 +450,7 @@ $$
 \mathcal {M} \big (T, (e _ {1}, e _ {2}) \big) = \left( \begin{array}{c c} a & c \\ b & d \end{array} \right).
 $$
 
-Then $\| T e _ { 1 } \| ^ { 2 } = a ^ { 2 } + b ^ { 2 }$ and $\| T ^ { * } e _ { 1 } \| ^ { 2 } = a ^ { 2 } + c ^ { 2 }$ . Because $T$ is normal, $\| T e _ { 1 } \| = \| T ^ { * } e _ { 1 } \|$ (see 7.20); thus these equations imply that $b ^ { 2 } = c ^ { 2 }$ . Thus $c = b \ \mathrm { o r } \ c = - b$ . But $c \neq b$ , because otherwise $T$ would be self-adjoint, as can be seen from the matrix in 9.28. Hence $c = - b$ , so
+则 $\| T e _ { 1 } \| ^ { 2 } = a ^ { 2 } + b ^ { 2 }$ 且 $\| T ^ { * } e _ { 1 } \| ^ { 2 } = a ^ { 2 } + c ^ { 2 }$。因为 $T$ 是正规的，$\| T e _ { 1 } \| = \| T ^ { * } e _ { 1 } \|$（见 7.20）；因此这些等式推出 $b ^ { 2 } = c ^ { 2 }$。于是 $c = b \ \mathrm { o r } \ c = - b$。但 $c \neq b$，因为否则由 9.28 中的矩阵可以看出 $T$ 会是自伴的。因此 $c = - b$，所以
 
 ## 9.29
 
@@ -458,27 +458,27 @@ $$
 \mathcal {M} \big (T, (e _ {1}, e _ {2}) \big) = \left( \begin{array}{c c} a & - b \\ b & d \end{array} \right).
 $$
 
-The matrix of $T ^ { * }$ is the transpose of the matrix above. Use matrix multiplication to compute the matrices of $T T ^ { * }$ and $T ^ { * } T$ (do it now). Because $T$ is normal, these two matrices are equal. Equating the entries in the upper-right corner of the two matrices you computed, you will discover that $b d = a b$ Now $b \neq 0 ,$ , because otherwise $T$ would be self-adjoint, as can be seen from the matrix in 9.29. Thus $d = a$ , completing the proof that (a) implies (b).
+$T ^ { * }$ 的矩阵是上面矩阵的转置。用矩阵乘法计算 $T T ^ { * }$ 和 $T ^ { * } T$ 的矩阵（现在就做）。因为 $T$ 是正规的，这两个矩阵相等。比较你所计算的两个矩阵右上角的元素，你会发现 $b d = a b$ 现在 $b \neq 0 ,$，因为否则由 9.29 中的矩阵可以看出 $T$ 会是自伴的。于是 $d = a$，完成了 (a) 推出 (b) 的证明。
 
-Now suppose (b) holds. We want to prove that (c) holds. Choose an orthonormal basis $e _ { 1 } , e _ { 2 }$ of V. We know that the matrix of T with respect to this basis has the form given by (b), with $b \neq 0$ . If $b > 0 ;$ , then (c) holds and we have proved that (b) implies (c). If $b < 0 .$ , then, as you should verify, the matrix of T with respect to the orthonormal basis $e _ { 1 } , - e _ { 2 }$ equals $\textstyle { \left( \begin{array} { l } { a } \\ { - b } \end{array} \right) }$ where $- b > 0 ;$ thus in this case we also see that (b) implies (c).
+现在假设 (b) 成立。我们要证明 (c) 成立。选取 V 的一个标准正交基 $e _ { 1 } , e _ { 2 }$。我们知道 T 关于这个基的矩阵具有 (b) 所给出的形式，其中 $b \neq 0$。如果 $b > 0 ;$，那么 (c) 成立，并且我们已经证明了 (b) 蕴含 (c)。如果 $b < 0 .$，那么，正如你应该验证的，T 关于标准正交基 $e _ { 1 } , - e _ { 2 }$ 的矩阵等于 $\textstyle { \left( \begin{array} { l } { a } \\ { - b } \end{array} \right) }$，其中 $- b > 0 ;$，因此在这种情况下我们也看到 (b) 蕴含 (c)。
 
-Now suppose (c) holds, so that the matrix of T with respect to some orthonormal basis has the form given in (c) with $b > 0$ . Clearly the matrix of $T$ is not equal to its transpose (because $b \neq 0 )$ . Hence T is not self-adjoint. Now use matrix multiplication to verify that the matrices of $T T ^ { * }$ and $T ^ { * } T$ are equal. We conclude that $T T ^ { * } = T ^ { * } T$ . Hence $T$ is normal. Thus (c) implies (a), completing the proof. ■
+现在假设 (c) 成立，于是 T 关于某个标准正交基的矩阵具有 (c) 所给出的形式，其中 $b > 0$。显然 $T$ 的矩阵不等于它的转置（因为 $b \neq 0 )$）。因此 T 不是自伴的。现在用矩阵乘法验证 $T T ^ { * }$ 和 $T ^ { * } T$ 的矩阵相等。我们得出 $T T ^ { * } = T ^ { * } T$。因此 $T$ 是正规的。于是 (c) 蕴含 (a)，证明完毕。■
 
-The next result tells us that a normal operator restricted to an invariant subspace is normal. This will allow us to use induction on dim $V$ when we prove our description of normal operators (9.34).
+下一个结果告诉我们，限制在不变子空间上的正规算子是正规的。这将使我们能够在证明我们对正规算子的描述 (9.34) 时对 dim $V$ 使用归纳法。
 
-## 9.30 Normal operators and invariant subspaces
+## 9.30 正规算子与不变子空间
 
-Suppose V is an inner product space, $T \in { \mathcal { L } } ( V )$ is normal, and $U$ is a subspace of V that is invariant under T. Then
+假设 V 是内积空间，$T \in { \mathcal { L } } ( V )$ 是正规的，且 $U$ 是 V 的一个在 T 下不变的子空间。那么
 
-(a) $U ^ { \perp }$ is invariant under $T$
+(a) $U ^ { \perp }$ 在 $T$ 下不变
 
-(b) U is invariant under $T ^ { * }$ ;
+(b) U 在 $T ^ { * }$ 下不变；
 
-(c) $( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { U }$ ;
+(c) $( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { U }$；
 
-(d) $T | _ { U } \in { \mathcal { L } } ( U )$ and $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ are normal operators.
+(d) $T | _ { U } \in { \mathcal { L } } ( U )$ 和 $T | _ { U ^ { \perp } } \in \mathcal { L } ( U ^ { \perp } )$ 是正规算子。
 
-Proof First we will prove (a). Let $e _ { 1 } , \ldots , e _ { m }$ be an orthonormal basis of $U .$ Extend to an orthonormal basis $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$ of $V$ (this is possible by 6.35). Because $U$ is invariant under $T ,$ each $T e _ { j }$ is a linear combination of $e _ { 1 } , \ldots , e _ { m }$ . Thus the matrix of $T$ with respect to the basis $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$ is of the form
+证明 首先我们将证明 (a)。设 $e _ { 1 } , \ldots , e _ { m }$ 是 $U .$ 的一个标准正交基。将其扩充为 $V$ 的一个标准正交基 $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$（由 6.35 这是可能的）。因为 $U$ 在 $T ,$ 下不变，所以每个 $T e _ { j }$ 都是 $e _ { 1 } , \ldots , e _ { m }$ 的线性组合。因此 $T$ 关于基 $e _ { 1 } , \ldots , e _ { m } , f _ { 1 } , \ldots , f _ { n }$ 的矩阵具有形式
 
 $$
 \begin{array}{l} e _ {1} \quad \ldots \quad e _ {m} \quad f _ {1} \quad \ldots \quad f _ {n} \end{array}
@@ -488,9 +488,9 @@ $$
 \mathcal {M} (T) = \begin{array}{c} e _ {1} \\ \vdots \\ e _ {m} \\ f _ {1} \\ \vdots \\ f _ {n} \end{array} \left( \begin{array}{c c c c c} & & & & \\ & A & & B \\ & & & \\ & 0 & & C \end{array} \right);
 $$
 
-here A denotes an $m { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } m$ matrix, 0 denotes the $n { \mathrm { - } } \mathbf { b y } { \mathrm { - } } m$ matrix of all $0 ^ { \circ } \mathrm { s }$ $B$ denotes an $m { \mathrm { - b y } } { \mathrm { - } } n$ matrix, C denotes an $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ matrix, and for convenience the basis has been listed along the top and left sides of the matrix.
+这里 A 表示一个 $m { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } m$ 矩阵，0 表示所有元素均为 $0 ^ { \circ } \mathrm { s }$ 的 $n { \mathrm { - } } \mathbf { b y } { \mathrm { - } } m$ 矩阵，$B$ 表示一个 $m { \mathrm { - b y } } { \mathrm { - } } n$ 矩阵，C 表示一个 $n { \mathrm { - } } \mathbf { b } \mathbf { y } { \mathrm { - } } n$ 矩阵，并且为方便起见，基已列在矩阵的上方和左侧。
 
-For each $j \in \{ 1 , \dots , m \} , \| T e _ { j } \| ^ { 2 }$ equals the sum of the squares of the absolute values of the entries in the $j ^ { \mathrm { t h } }$ column of A (see 6.25). Hence
+对每个 $j \in \{ 1 , \dots , m \} , \| T e _ { j } \| ^ { 2 }$，它等于 A 的第 $j ^ { \mathrm { t h } }$ 列中各元素绝对值平方之和（见 6.25）。因此
 
 9.31
 
@@ -502,49 +502,49 @@ $$
 A
 $$
 
-For each $j ~ \in ~ \{ 1 , \dots , m \} , ~ \| T ^ { * } e _ { j } \| ^ { 2 }$ equals the sum of the squares of the absolute values of the entries in the $j ^ { \mathrm { t h } }$ rows of A and B. Hence
+对每个 $j ~ \in ~ \{ 1 , \dots , m \} , ~ \| T ^ { * } e _ { j } \| ^ { 2 }$，它等于 A 和 B 的第 $j ^ { \mathrm { t h } }$ 行中各元素绝对值平方之和。因此
 
-$\sum _ { j = 1 } ^ { m } \| T ^ { * } e _ { j } \| ^ { 2 } =$ the sum of the squares of the absolute 9.32 values of the entries of A and $B$ .
+$\sum _ { j = 1 } ^ { m } \| T ^ { * } e _ { j } \| ^ { 2 } =$ 的绝对值平方和 9.32 以及 $B$ 。
 
-Because $T$ is normal, $\| T e _ { j } \| = \| T ^ { * } e _ { j } \|$ for each $j$ (see 7.20); thus
+因为 $T$ 是正规的，所以对每个 $j$ 有 $\| T e _ { j } \| = \| T ^ { * } e _ { j } \|$ （见 7.20）；因此
 
 $$
 \sum_ {j = 1} ^ {m} \| T e _ {j} \| ^ {2} = \sum_ {j = 1} ^ {m} \| T ^ {*} e _ {j} \| ^ {2}.
 $$
 
-This equation, along with 9.31 and 9.32, implies that the sum of the squares of the absolute values of the entries of B equals 0. In other words, $B$ is the matrix of all $0 \mathrm { { ^ , } s }$ . Thus
+这个等式连同 9.31 和 9.32 表明，B 的元素的绝对值平方和等于 0。换言之，$B$ 是全 $0 \mathrm { { ^ , } s }$ 的矩阵。因此
 
 $$
 \mathcal {M} (T) = \begin{array}{c} e _ {1} \\ \vdots \\ e _ {m} \\ f _ {1} \\ \vdots \\ f _ {n} \end{array} \left( \begin{array}{c c c c c c} & e _ {1} & \ldots & e _ {m} & f _ {1} & \ldots & f _ {n} \\ & A & & & 0 \\ & & & & \\ & 0 & & C \end{array} \right).\tag{9.33}
 $$
 
-This representation shows that $T f _ { k }$ is in the span of $f _ { 1 } , \ldots , f _ { n }$ for each $k$ . Because $f _ { 1 } , \ldots , f _ { n }$ is a basis of $U ^ { \perp }$ , this implies that $T \nu \in U ^ { \perp }$ whenever $\nu \in U ^ { \perp }$ . In other words, $U ^ { \perp }$ is invariant under $T ,$ completing the proof of (a).
+这个表示表明，对每个 $k$ ，$T f _ { k }$ 属于 $f _ { 1 } , \ldots , f _ { n }$ 的张成。因为 $f _ { 1 } , \ldots , f _ { n }$ 是 $U ^ { \perp }$ 的基，所以这意味着只要 $\nu \in U ^ { \perp }$ 就有 $T \nu \in U ^ { \perp }$ 。换言之，$U ^ { \perp }$ 在 $T ,$ 下不变，从而完成了 (a) 的证明。
 
-To prove (b), note that $\mathcal { M } ( T ^ { * } )$ , which is the conjugate transpose of ${ \mathcal { M } } ( T )$ has a block of $0 ^ { \circ } \mathrm { s }$ in the lower left corner (because ${ \mathcal { M } } ( T )$ , as given above, has a block of $0 \mathrm { { ^ , } s }$ in the upper right corner). In other words, each $T ^ { * } e _ { j }$ can be written as a linear combination of $e _ { 1 } , \ldots , e _ { m }$ . Thus $U$ is invariant under $T ^ { * }$ completing the proof of (b).
+为证明 (b)，注意 $\mathcal { M } ( T ^ { * } )$ ，即 ${ \mathcal { M } } ( T )$ 的共轭转置，在左下角有一个 $0 ^ { \circ } \mathrm { s }$ 块（因为如上给出的 ${ \mathcal { M } } ( T )$ 在右上角有一个 $0 \mathrm { { ^ , } s }$ 块）。换言之，每个 $T ^ { * } e _ { j }$ 都可以写成 $e _ { 1 } , \ldots , e _ { m }$ 的线性组合。因此 $U$ 在 $T ^ { * }$ 下不变，从而完成了 (b) 的证明。
 
-To prove (c), let $S = T | _ { U } \in { \mathcal { L } } ( U )$ . Fix $\nu \in U .$ . Then
+为证明 (c)，令 $S = T | _ { U } \in { \mathcal { L } } ( U )$ 。固定 $\nu \in U .$ 。那么
 
 $$
 \begin{array}{c} \langle S u, v \rangle = \langle T u, v \rangle \\ = \langle u, T ^ {*} v \rangle \end{array}
 $$
 
-for all $u \in U .$ Because $T ^ { * } \nu \in U$ [by (b)], the equation above shows that $S ^ { * } \nu = T ^ { * } \nu$ . In other words, $( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { v } ,$ , completing the proof of (c).
+对所有 $u \in U .$ 成立。因为 $T ^ { * } \nu \in U$ [由 (b)]，上述等式表明 $S ^ { * } \nu = T ^ { * } \nu$。换言之，$( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { v } ,$，这就完成了 (c) 的证明。
 
-To prove (d), note that $T$ commutes with $T ^ { * }$ (because $T$ is normal) and that $( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { U }$ [by (c)]. Thus $T | _ { U }$ commutes with its adjoint and hence is normal. Interchanging the roles of $U$ and $U ^ { \perp }$ , which is justified by (a), shows that $T | _ { U ^ { \perp } }$ is also normal, completing the proof of (d). ■
+为证明 (d)，注意 $T$ 与 $T ^ { * }$ 可交换（因为 $T$ 是正规的），并且 $( T | \boldsymbol { v } ) ^ { * } = ( T ^ { * } ) | \boldsymbol { U }$ [由 (c)]。因此 $T | _ { U }$ 与其伴随可交换，从而是正规的。交换 $U$ 与 $U ^ { \perp }$ 的角色（这由 (a) 保证其合理性），表明 $T | _ { U ^ { \perp } }$ 也是正规的，这就完成了 (d) 的证明。■
 
-Note that if an operator T has a block diagonal matrix with respect to some basis, then the entry in each 1-by-1 block on the diagonal ofthis matrix is an eigenvalue of T.
+注意，如果算子 T 关于某个基具有分块对角矩阵，那么该矩阵对角线上每个 1 乘 1 块中的元素都是 T 的一个特征值。
 
-Our next result shows that normal operators on real inner product spaces come close to having diagonal matrices. Specifically, we get block diagonal matrices, with each block having size at most 2-by-2.
+我们的下一个结果表明，实内积空间上的正规算子接近于具有对角矩阵。具体地说，我们得到分块对角矩阵，其中每个块的大小至多为 2 乘 2。
 
-We cannot expect to do better than the next result, because on a real inner product space there exist normal operators that do not have a diagonal matrix with respect to any basis. For example, the operator $T \in \mathcal { L } ( \mathbf { R } ^ { 2 } )$ defined by $T ( x , y ) = ( - y , x )$ is normal (as you should verify) but has no eigenvalues; thus this particular $T$ does not have even an upper-triangular matrix with respect to any basis of ${ \bf R } ^ { 2 }$
+我们不能期望比下一个结果做得更好，因为在实内积空间上存在正规算子，它关于任何基都不具有对角矩阵。例如，由 $T ( x , y ) = ( - y , x )$ 定义的算子 $T \in \mathcal { L } ( \mathbf { R } ^ { 2 } )$ 是正规的（你应该验证这一点），但没有特征值；因此这个特定的 $T$ 关于 ${ \bf R } ^ { 2 }$ 的任何基甚至不具有上三角矩阵。
 
-## 9.34 Characterization of normal operators when $\mathbf { F } = \mathbf { R }$
+## 9.34 $\mathbf { F } = \mathbf { R }$ 时正规算子的刻画
 
-Suppose V is a real inner product space and $T \in { \mathcal { L } } ( V )$ . Then the following are equivalent:
+设 V 是实内积空间且 $T \in { \mathcal { L } } ( V )$ 。则下列命题等价：
 
-(a) T is normal.
+(a) T 是正规的。
 
-(b) There is an orthonormal basis of V with respect to which $T$ has a block diagonal matrix such that each block is a 1-by-1 matrix or a 2-by-2 matrix of the form
+(b) 存在 V 的一个标准正交基，使得 $T$ 关于该基具有分块对角矩阵，其中每个分块都是 1×1 矩阵，或是形如下式的 2×2 矩阵：
 
 $$
 \left( \begin{array}{c c} a & - b \\ b & a \end{array} \right),
@@ -554,45 +554,45 @@ $$
 \mathrm{with} b > 0.
 $$
 
-Proof First suppose (b) holds. With respect to the basis given by (b), the matrix of T commutes with the matrix of $T ^ { * }$ (which is the transpose of the matrix of T), as you should verify (use Exercise 9 in Section 8.B for the product of two block diagonal matrices). Thus $T$ commutes with $T ^ { * }$ , which means that $T$ is normal, completing the proof that (b) implies (a).
+证明 首先假设 (b) 成立。关于 (b) 给出的基，T 的矩阵与 $T ^ { * }$ 的矩阵（即 T 的矩阵的转置）可交换，这一点你应该验证（利用 8.B 节习题 9 中关于两个分块对角矩阵乘积的结论）。因此 $T$ 与 $T ^ { * }$ 可交换，这意味着 $T$ 是正规的，从而完成了 (b) 蕴含 (a) 的证明。
 
-Now suppose (a) holds, so $T$ is normal. We will prove that (b) holds by induction on dim V. To get started, note that our desired result holds if dim V 1 (trivially) or if dim $V = 2 \ [ \mathrm { i f } \ T$ is self-adjoint, use the Real Spectral Theorem (7.29); if T is not self-adjoint, use 9.27].
+现在假设 (a) 成立，即 $T$ 是正规的。我们将通过对 dim V 的归纳来证明 (b) 成立。首先注意，若 dim V 1（平凡地）或若 dim $V = 2 \ [ \mathrm { i f } \ T$ 是自伴的，则所需结论成立，此时使用实谱定理 (7.29)；若 T 不是自伴的，则使用 9.27]。
 
-Now assume that dim $V > 2$ and that the desired result holds on vector spaces of smaller dimension. Let U be a subspace of $V$ of dimension 1 that is invariant under T if such a subspace exists (in other words, if $T$ has an eigenvector, let U be the span of this eigenvector). If no such subspace exists, let U be a subspace of V of dimension 2 that is invariant under $T$ (an invariant subspace of dimension 1 or 2 always exists by 9.8).
+现在假设 dim $V > 2$，且所需结论对维数更小的向量空间成立。设 U 是 $V$ 的一个 1 维子空间，若这样的子空间存在，则它在 T 下不变（换言之，若 $T$ 有特征向量，则令 U 为该特征向量的张成）。若不存在这样的子空间，则令 U 为 V 的一个 2 维子空间，它在 $T$ 下不变（由 9.8，1 维或 2 维的不变子空间总是存在的）。
 
-If dim $U \ = \ 1$ , choose a vector in U with norm 1; this vector will be an orthonormal basis of $U ,$ and of course the matrix of $T | _ { U } \in { \mathcal { L } } ( U )$ is a 1-by-1 matrix. If dim $U = 2$ , then $T | _ { U } \in { \mathcal { L } } ( U )$ is normal (by 9.30) but not self-adjoint (otherwise $T | _ { U }$ , and hence T, would have an eigenvector by 7.27). Thus we can choose an orthonormal basis of U with respect to which the matrix of $T | _ { U } \in { \mathcal { L } } ( U )$ has the required form (see 9.27).
+若 dim $U \ = \ 1$，在 U 中选取一个范数为 1 的向量；该向量将是 $U ,$ 的一个标准正交基，当然 $T | _ { U } \in { \mathcal { L } } ( U )$ 的矩阵是一个 1 乘 1 矩阵。若 dim $U = 2$，则 $T | _ { U } \in { \mathcal { L } } ( U )$ 是正规的（由 9.30），但不是自伴的（否则 $T | _ { U }$，从而 T 由 7.27 会有特征向量）。因此我们可以选取 U 的一个标准正交基，使得 $T | _ { U } \in { \mathcal { L } } ( U )$ 关于该基的矩阵具有所需的形式（见 9.27）。
 
-Now $U ^ { \perp }$ is invariant under $T$ and $T | _ { U ^ { \perp } }$ is a normal operator on $U ^ { \perp }$ (by 9.30). Thus by our induction hypothesis, there is an orthonormal basis of $U ^ { \perp }$ with respect to which the matrix of $T | _ { U }$ ? has the desired form. Adjoining this basis to the basis of $U$ gives an orthonormal basis of V with respect to which the matrix of $T$ has the desired form. Thus (b) holds. ■
+现在 $U ^ { \perp }$ 在 $T$ 下不变，且 $T | _ { U ^ { \perp } }$ 是 $U ^ { \perp }$ 上的正规算子（由 9.30）。因此由归纳假设，存在 $U ^ { \perp }$ 的一个标准正交基，使得 $T | _ { U }$ ? 关于该基的矩阵具有所需的形式。将此基与 $U$ 的基合并，得到 V 的一个标准正交基，使得 $T$ 关于该基的矩阵具有所需的形式。因此 (b) 成立。■
 
-## Isometries on Real Inner Product Spaces
+## 实内积空间上的等距同构
 
-As we will see, the next example is a key building block for isometries on real inner product spaces. Also, note that the next example shows that an isometry on ${ \bf R } ^ { 2 }$ may have no eigenvalues.
+正如我们将看到的，下一个例子是实内积空间上等距同构的关键组成部分。另外，注意下一个例子表明 ${ \bf R } ^ { 2 }$ 上的等距同构可能没有特征值。
 
-9.35 Example Let $\boldsymbol \theta \in \mathbf { R }$ . Then the operator on ${ \bf R } ^ { 2 }$ of counterclockwise rotation (centered at the origin) by an angle of $\theta$ is an isometry, as is geometrically obvious. The matrix of this operator with respect to the standard basis is
+9.35 例 设 $\boldsymbol \theta \in \mathbf { R }$。则 ${ \bf R } ^ { 2 }$ 上逆时针旋转（以原点为中心）角度 $\theta$ 的算子是等距同构，这在几何上是显然的。该算子关于标准基的矩阵是
 
 $$
 \left( \begin{array}{c c} \cos \theta & - \sin \theta \\ \sin \theta & \cos \theta \end{array} \right).
 $$
 
-If  is not an integer multiple of $\pi$ , then no nonzero vector of ${ \bf R } ^ { 2 }$ gets mapped to a scalar multiple of itself, and hence the operator has no eigenvalues.
+若 θ 不是 $\pi$ 的整数倍，则 ${ \bf R } ^ { 2 }$ 中没有非零向量被映射到自身的标量倍，因此该算子没有特征值。
 
-The next result shows that every isometry on a real inner product space is composed of pieces that are rotations on 2-dimensional subspaces, pieces that equal the identity operator, and pieces that equal multiplication by 1.
+下一个结果表明，实内积空间上的每个等距同构都由以下部分组成：在 2 维子空间上的旋转、等于恒等算子的部分，以及等于乘以 1 的部分。
 
-## 9.36 Description of isometries when F <sub>D</sub> R
+## 9.36 当 F = R 时等距同构的描述
 
-Suppose V is a real inner product space and $S \in { \mathcal { L } } ( V )$ . Then the following are equivalent:
+设 V 是实内积空间且 $S \in { \mathcal { L } } ( V )$。则以下条件等价：
 
-(a) S is an isometry.
+(a) S 是等距同构。
 
-(b) There is an orthonormal basis of V with respect to which S has a block diagonal matrix such that each block on the diagonal is a 1-by-1 matrix containing 1 or 1 or is a 2-by-2 matrix of the form
+(b) V 存在一个标准正交基，使得 S 关于该基具有分块对角矩阵，其中对角线上的每个分块要么是包含 1 或 1 的 1×1 矩阵，要么是形如
 
 $$
 \left( \begin{array}{c c} \cos \theta & - \sin \theta \\ \sin \theta & \cos \theta \end{array} \right),
 $$
 
-with  2 .0; /.
+的 2×2 矩阵，其中 θ 2 .0; /。
 
-Proof First suppose (a) holds, so S is an isometry. Because S is normal, there is an orthonormal basis of V with respect to which S has a block diagonal matrix such that each block is a 1-by-1 matrix or a 2-by-2 matrix of the form
+证明 首先假设 (a) 成立，即 S 是等距同构。因为 S 是正规算子，所以 V 存在一个标准正交基，使得 S 关于该基具有分块对角矩阵，其中每个分块要么是 1×1 矩阵，要么是形如
 
 ## 9.37
 
@@ -600,80 +600,80 @@ $$
 \left( \begin{array}{c c} a & - b \\ b & a \end{array} \right),
 $$
 
-with $b > 0$ (by 9.34).
+的 2×2 矩阵，其中 $b > 0$（由 9.34）。
 
-If - is an entry in a 1-by-1 matrix along the diagonal of the matrix of S (with respect to the basis mentioned above), then there is a basis vector $e _ { j }$ such that $S e _ { j } = \lambda e _ { j }$ . Because $S$ is an isometry, this implies that $| \lambda | = 1$ Thus $\lambda = 1 \mathrm { o r } \lambda = - 1$ , because these are the only real numbers with absolute value 1.
+如果 - 是 S 的矩阵（关于上述基）的对角线上某个 1×1 矩阵中的元素，则存在基向量 $e _ { j }$ 使得 $S e _ { j } = \lambda e _ { j }$。因为 $S$ 是等距同构，这意味着 $| \lambda | = 1$。因此 $\lambda = 1 \mathrm { o r } \lambda = - 1$，因为这是仅有的绝对值为 1 的实数。
 
-Now consider a 2-by-2 matrix of the form 9.37 along the diagonal of the matrix of $S$ . There are basis vectors $e _ { j } , e _ { j + 1 }$ such that
+现在考虑 $S$ 的矩阵对角线上形如 9.37 的 2×2 矩阵。存在基向量 $e _ { j } , e _ { j + 1 }$ 使得
 
 $$
 S e _ {j} = a e _ {j} + b e _ {j + 1}.
 $$
 
-Thus
+因此
 
 $$
 1 = \| e _ {j} \| ^ {2} = \| S e _ {j} \| ^ {2} = a ^ {2} + b ^ {2}.
 $$
 
-The equation above, along with the condition $b > 0$ , implies that there exists a number $\theta \in ( 0 , \pi )$ such that $a = \cos \theta$ and $b = \sin \theta$ . Thus the matrix 9.37 has the required form, completing the proof in this direction.
+上述方程连同条件 $b > 0$ 蕴含存在一个数 $\theta \in ( 0 , \pi )$，使得 $a = \cos \theta$ 且 $b = \sin \theta$。因此矩阵 9.37 具有所需的形式，从而完成了这一方向的证明。
 
-Conversely, now suppose (b) holds, so there is an orthonormal basis of V with respect to which the matrix of S has the form required by the theorem. Thus there is a direct sum decomposition
+反之，现在假设 (b) 成立，于是存在 V 的一个标准正交基，使得 S 关于该基的矩阵具有定理所要求的形式。因此存在直和分解
 
 $$
 V = U _ {1} \oplus \dots \oplus U _ {m},
 $$
 
-where each $U _ { j }$ is a subspace of V of dimension 1 or 2. Furthermore, any two vectors belonging to distinct $U ^ { \star } \mathrm { s }$ are orthogonal, and each $S | _ { U _ { j } }$ is an isometry mapping $U _ { j }$ into $U _ { j \cdot } { \mathrm { I f } } \nu \in V ,$ we can write
+其中每个 $U _ { j }$ 是 V 的维数为 1 或 2 的子空间。此外，属于不同 $U ^ { \star } \mathrm { s }$ 的任意两个向量都是正交的，并且每个 $S | _ { U _ { j } }$ 都是将 $U _ { j }$ 映入 $U _ { j \cdot } { \mathrm { I f } } \nu \in V ,$ 的等距同构，我们可以写成
 
 $$
 v = u _ {1} + \dots + u _ {m},
 $$
 
-where each $u _ { j }$ is in $U _ { j }$ . Applying $S$ to the equation above and then taking norms gives
+其中每个 $u _ { j }$ 都在 $U _ { j }$ 中。将 $S$ 作用于上述方程，然后取范数，得到
 
 $$
 \begin{array}{r l} & {\| S v \| ^ {2} = \| S u _ {1} + \dots + S u _ {m} \| ^ {2}} \\ & {\qquad = \| S u _ {1} \| ^ {2} + \dots + \| S u _ {m} \| ^ {2}} \\ & {\qquad = \| u _ {1} \| ^ {2} + \dots + \| u _ {m} \| ^ {2}} \\ & {\qquad = \| v \| ^ {2}.} \end{array}
 $$
 
-Thus $S$ is an isometry, and hence (a) holds.
+因此 $S$ 是等距同构，从而 (a) 成立。
 
-## EXERCISES 9.B
+## 习题 9.B
 
-1 Suppose $S \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ is an isometry. Prove that there exists a nonzero vector $\boldsymbol { x } \in \mathbf { R } ^ { 3 }$ such that $S ^ { 2 } x = x$
+1 假设 $S \in \mathcal { L } ( \mathbf { R } ^ { 3 } )$ 是等距同构。证明存在一个非零向量 $\boldsymbol { x } \in \mathbf { R } ^ { 3 }$，使得 $S ^ { 2 } x = x$
 
-2 Prove that every isometry on an odd-dimensional real inner product space has 1 or 1 as an eigenvalue.
+2 证明奇数维实内积空间上的每个等距同构都以 1 或 1 为特征值。
 
-3 Suppose V is a real inner product space. Show that
+3 假设 V 是实内积空间。证明
 
 $$
 \langle u + i v, x + i y \rangle = \langle u, x \rangle + \langle v, y \rangle + (\langle v, x \rangle - \langle u, y \rangle) i
 $$
 
-for $u , \nu , x , y \in V$ defines a complex inner product on $V _ { \mathbf { C } }$
+对于 $u , \nu , x , y \in V$ 在 $V _ { \mathbf { C } }$ 上定义了一个复内积。
 
-4 Suppose V is a real inner product space and $T \in { \mathcal { L } } ( V )$ is self-adjoint. Show that $T _ { \mathbf { C } }$ is a self-adjoint operator on the inner product space $V _ { \mathbf { C } }$ defined by the previous exercise.
+4 设 V 是实内积空间，且 $T \in { \mathcal { L } } ( V )$ 是自伴的。证明 $T _ { \mathbf { C } }$ 是在上一习题所定义的内积空间 $V _ { \mathbf { C } }$ 上的自伴算子。
 
-5 Use the previous exercise to give a proof of the Real Spectral Theorem (7.29) via complexification and the Complex Spectral Theorem (7.24).
+5 利用上一习题，通过复化与复谱定理（7.24）给出实谱定理（7.29）的一个证明。
 
-6 Give an example of an operator T on an inner product space such that T has an invariant subspace whose orthogonal complement is not invariant under T.
+6 给出内积空间上一个算子 T 的例子，使得 T 有一个不变子空间，但其正交补在 T 下不是不变的。
 
-[The exercise above shows that 9.30 canfail without the hypothesis that T is normal.]
+[上面的习题表明，如果没有 T 是正规的这条假设，9.30 可能不成立。]
 
-7 Suppose $T \in { \mathcal { L } } ( V )$ and T has a block diagonal matrix
+7 设 $T \in { \mathcal { L } } ( V )$，且 T 有分块对角矩阵
 
 $$
 \left( \begin{array}{c c c} A _ {1} & & 0 \\ & \ddots & \\ 0 & & A _ {m} \end{array} \right)
 $$
 
-with respect to some basis of V. For $j = 1 , \dots , m$ , let $T _ { j }$ be the operator on V whose matrix with respect to the same basis is a block diagonal matrix with blocks the same size as in the matrix above, with $A _ { j }$ in the $j ^ { \mathrm { t h } }$ block, and with all the other blocks on the diagonal equal to identity matrices (of the appropriate size). Prove that $T = T _ { 1 } \cdots T _ { m }$
+关于 V 的某个基。对于 $j = 1 , \dots , m$，令 $T _ { j }$ 为 V 上的算子，其关于同一基的矩阵是一个分块对角矩阵，各块的大小与上面矩阵中的相同，其中 $A _ { j }$ 位于第 $j ^ { \mathrm { t h } }$ 块，而对角线上的所有其他块都等于单位矩阵（大小适当）。证明 $T = T _ { 1 } \cdots T _ { m }$
 
-Suppose D is the differentiation operator on the vector space $V$ in Exercise 21 in Section 7.A. Find an orthonormal basis of V such that the matrix of the normal operator D has the form promised by 9.34.
+设 D 是第 7.A 节习题 21 中向量空间 $V$ 上的微分算子。求 V 的一个标准正交基，使得正规算子 D 的矩阵具有 9.34 所保证的形式。
 
 ![](/images/d93c90e34c7198d6cd067d402ad8c42dd510a7ba7c040101b4cee395d548b589.jpg)
 
-CHAPTER
+第
 
 10
 
-British mathematician and pioneer computer scientist Ada Lovelace (1815–1852), as painted by Alfred Chalon in this 1840 portrait.
+英国数学家、计算机科学先驱 Ada Lovelace（1815–1852），由 Alfred Chalon 绘于这幅 1840 年的肖像画中。

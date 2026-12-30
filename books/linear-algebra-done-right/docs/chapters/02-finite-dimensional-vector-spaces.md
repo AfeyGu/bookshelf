@@ -1,62 +1,62 @@
-# Finite-Dimensional Vector Spaces
+# 第 2 章 有限维向量空间
 
-Let’s review our standing assumptions:
+让我们回顾一下一直以来的约定：
 
-## 2.1 Notation F, V
+## 2.1 记号 F，V
 
-F denotes R or C.
+F 表示 R 或 C。
 
-\- V denotes a vector space over F.
+- V 表示 F 上的向量空间。
 
-In the last chapter we learned about vector spaces. Linear algebra focuses not on arbitrary vector spaces, but on finite-dimensional vector spaces, which we introduce in this chapter.
+上一章我们学习了向量空间。线性代数关注的不是任意的向量空间，而是有限维向量空间，我们将在本章引入它。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-span
+张成
 
-linear independence
+线性无关
 
-bases
+基
 
-dimension
+维数
 
-## 2.A Span and Linear Independence
+## 2.A 张成与线性无关
 
-We have been writing lists of numbers surrounded by parentheses, and we will continue to do so for elements of $\mathbf { F } ^ { n }$ ; for example, $( 2 , - 7 , 8 ) \in \mathbf { F } ^ { 3 }$ . However, now we need to consider lists of vectors (which may be elements of $\mathbf { F } ^ { n }$ or of other vector spaces). To avoid confusion, we will usually write lists of vectors without surrounding parentheses. For example, .4; 1; 6/; .9; 5; 7/ is a list of length 2 of vectors in $\mathbf { R } ^ { 3 }$
+我们一直用圆括号括起数字列表，对于 $\mathbf { F } ^ { n }$ 中的元素我们也将继续这样做；例如 $( 2 , - 7 , 8 ) \in \mathbf { F } ^ { 3 }$。然而，现在我们需要考虑向量列表（它们可能是 $\mathbf { F } ^ { n }$ 中的元素，也可能是其他向量空间中的元素）。为避免混淆，我们通常写向量列表时不加圆括号。例如，.4; 1; 6/; .9; 5; 7/ 是 $\mathbf { R } ^ { 3 }$ 中长度为 2 的向量列表。
 
-## 2.2 Notation list of vectors
+## 2.2 记号 向量列表
 
-We will usually write lists of vectors without surrounding parentheses.
+我们通常写向量列表时不加圆括号。
 
-## Linear Combinations and Span
+## 线性组合与张成
 
-Adding up scalar multiples of vectors in a list gives what is called a linear combination of the list. Here is the formal definition:
+将列表中向量的标量倍数相加，得到的就是该列表的线性组合。下面是正式定义：
 
-## 2.3 Definition linear combination
+## 2.3 定义 线性组合
 
-A linear combination of a list $\nu _ { 1 } , \ldots , \nu _ { m }$ of vectors in V is a vector of the form
+V 中向量列表 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的线性组合是形如
 
 $$
 a _ {1} v _ {1} + \dots + a _ {m} v _ {m},
 $$
 
-where $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ .
+的向量，其中 $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$。
 
-## 2.4 Example In $\mathbf { F } ^ { 3 }$ ,
+## 2.4 例 在 $\mathbf { F } ^ { 3 }$ 中，
 
-.17; 4; 2/ is a linear combination of .2; 1; 3/; .1; 2; 4/ because
+.17; 4; 2/ 是 .2; 1; 3/; .1; 2; 4/ 的线性组合，因为
 
 $$
 (1 7, - 4, 2) = 6 (2, 1, - 3) + 5 (1, - 2, 4).
 $$
 
-\- .17; 4; 5/ is not a linear combination of .2; 1; 3/; .1; 2; 4/ because there do not exist numbers $a _ { 1 } , a _ { 2 } \in \mathbf { F }$ such that
+- .17; 4; 5/ 不是 .2; 1; 3/、.1; 2; 4/ 的线性组合，因为不存在数 $a _ { 1 } , a _ { 2 } \in \mathbf { F }$ 使得
 
 $$
 (1 7, - 4, 5) = a _ {1} (2, 1, - 3) + a _ {2} (1, - 2, 4).
 $$
 
-In other words, the system of equations
+换言之，方程组
 
 $$
 1 7 = 2 a _ {1} + a _ {2}
@@ -70,211 +70,211 @@ $$
 5 = - 3 a _ {1} + 4 a _ {2}
 $$
 
-has no solutions (as you should verify).
+无解（你应该验证这一点）。
 
-## 2.5 Definition span
+## 2.5 定义 张成
 
-The set of all linear combinations of a list of vectors $\nu _ { 1 } , \ldots , \nu _ { m }$ in V is called the span of $\nu _ { 1 } , \ldots , \nu _ { m }$ , denoted span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ . In other words,
+V 中一个向量列表 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的所有线性组合构成的集合称为 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的张成，记作 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$。换言之，
 
 $$
 \operatorname{span} \left(v _ {1}, \dots , v _ {m}\right) = \left\{a _ {1} v _ {1} + \dots + a _ {m} v _ {m}: a _ {1}, \dots , a _ {m} \in \mathbf {F} \right\}.
 $$
 
-The span of the empty list . / is defined to be f0g.
+空列表 . / 的张成定义为 f0g。
 
-2.6 Example The previous example shows that in $\mathbf { F } ^ { 3 }$ ,
+2.6 例 上一个例子表明，在 $\mathbf { F } ^ { 3 }$ 中，
 
 $( 1 7 , - 4 , 2 ) \in \mathrm { s p a n } \big ( ( 2 , 1 , - 3 ) , ( 1 , - 2 , 4 ) \big )$
 
 $( 1 7 , - 4 , 5 ) \not \in \mathrm { s p a n } \big ( ( 2 , 1 , - 3 ) , ( 1 , - 2 , 4 ) \big )$
 
-Some mathematicians use the term linear span, which means the same as span.
+有些数学家使用术语线性张成，其含义与张成相同。
 
-## 2.7 Span is the smallest containing subspace
+## 2.7 张成是包含该列表的最小包含子空间
 
-The span of a list of vectors in V is the smallest subspace of V containing all the vectors in the list.
+V 中一个向量列表的张成是 V 中包含该列表中所有向量的最小子空间。
 
-Proof Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is a list of vectors in V.
+证明 设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 V 中的一个向量列表。
 
-First we show that span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ is a subspace of V. The additive identity is in span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ , because
+首先我们证明 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ 是 V 的子空间。加法单位元属于 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$，因为
 
 $$
 0 = 0 v _ {1} + \dots + 0 v _ {m}.
 $$
 
-Also, span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ is closed under addition, because
+此外，span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ 对加法封闭，因为
 
 $$
 (a _ {1} v _ {1} + \dots + a _ {m} v _ {m}) + (c _ {1} v _ {1} + \dots + c _ {m} v _ {m}) = (a _ {1} + c _ {1}) v _ {1} + \dots + (a _ {m} + c _ {m}) v _ {m}.
 $$
 
-Furthermore, span $( \nu _ { 1 } , \dots , \nu _ { m } )$ is closed under scalar multiplication, because
+此外，span $( \nu _ { 1 } , \dots , \nu _ { m } )$ 对标量乘法封闭，因为
 
 $$
 \lambda (a _ {1} v _ {1} + \dots + a _ {m} v _ {m}) = \lambda a _ {1} v _ {1} + \dots + \lambda a _ {m} v _ {m}.
 $$
 
-Thus span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ is a subspace of $V \ ( \mathrm { b y } \ 1 . 3 4 )$
+因此 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ 是 $V \ ( \mathrm { b y } \ 1 . 3 4 )$ 的子空间。
 
-Each $\nu _ { j }$ is a linear combination of $\nu _ { 1 } , \ldots , \nu _ { m }$ (to show this, set $a _ { j } = 1$ and let the other $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ in 2.3 equal 0). Thus $\operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { m } )$ contains each $\nu _ { j }$ Conversely, because subspaces are closed under scalar multiplication and addition, every subspace of V containing each $\nu _ { j }$ contains span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ Thus span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ is the smallest subspace of V containing all the vectors $\nu _ { 1 } , \ldots , \nu _ { m }$
+每个 $\nu _ { j }$ 都是 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的线性组合（要证明这一点，令 $a _ { j } = 1$，并让 2.3 中的其他 $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ 等于 0）。因此 $\operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { m } )$ 包含每个 $\nu _ { j }$。反之，由于子空间对标量乘法和加法封闭，V 的每个包含每个 $\nu _ { j }$ 的子空间都包含 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$。因此 span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ 是 V 的包含所有向量 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的最小子空间。
 
-## 2.8 Definition spans
+## 2.8 定义 张成
 
-If $\operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { m } )$ equals V, we say that $\nu _ { 1 } , \ldots , \nu _ { m }$ spans V.
+如果 $\operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { m } )$ 等于 V，我们就说 $\nu _ { 1 } , \ldots , \nu _ { m }$ 张成 V。
 
-2.9 Example Suppose n is a positive integer. Show that
+2.9 例 设 n 是正整数。证明
 
 $$
 (1, 0, \dots , 0), (0, 1, 0, \dots , 0), \dots , (0, \dots , 0, 1)
 $$
 
-spans $\mathbf { F } ^ { n }$ . Here the $j ^ { \mathrm { t h } }$ vector in the list above is the n-tuple with 1 in the $j ^ { \mathrm { t h } }$ slot and 0 in all other slots.
+张成 $\mathbf { F } ^ { n }$。这里上述列表中的第 $j ^ { \mathrm { t h } }$ 个向量是在第 $j ^ { \mathrm { t h } }$ 个位置为 1、其余位置均为 0 的 n 元组。
 
-Solution Suppose $( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { F } ^ { n }$ . Then
+解 设 $( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { F } ^ { n }$。那么
 
 $$
 (x _ {1}, \dots , x _ {n}) = x _ {1} (1, 0, \dots , 0) + x _ {2} (0, 1, 0, \dots , 0) + \dots + x _ {n} (0, \dots , 0, 1).
 $$
 
-Thus $( x _ { 1 } , \ldots , x _ { n } ) \in \operatorname { s p a n } \bigl ( ( 1 , 0 , \ldots , 0 ) , ( 0 , 1 , 0 , \ldots , 0 ) , \ldots , ( 0 , \ldots , 0 , 1 ) \bigr )$ , as desired.
+因此 $( x _ { 1 } , \ldots , x _ { n } ) \in \operatorname { s p a n } \bigl ( ( 1 , 0 , \ldots , 0 ) , ( 0 , 1 , 0 , \ldots , 0 ) , \ldots , ( 0 , \ldots , 0 , 1 ) \bigr )$，正如所愿。
 
-Now we can make one of the key definitions in linear algebra.
+现在我们可以给出线性代数中一个关键的定义。
 
-## 2.10 Definition finite-dimensional vector space
+## 2.10 定义 有限维向量空间
 
-A vector space is called finite-dimensional if some list of vectors in it spans the space.
+如果一个向量空间中的某个向量列表张成该空间，则称该向量空间是有限维的。
 
-Recall that by definition every list hasfinite length.
+回想一下，根据定义，每个列表都具有有限长度。
 
-Example 2.9 above shows that $\mathbf { F } ^ { n }$ is a finite-dimensional vector space for every positive integer n.
+上面的例 2.9 表明，对每个正整数 n，$\mathbf { F } ^ { n }$ 都是有限维向量空间。
 
-The definition of a polynomial is no doubt already familiar to you.
+多项式的定义无疑对你来说已经熟悉了。
 
-## 2.11 Definition polynomial, ${ \mathcal { P } } ( \mathbf { F } )$
+## 2.11 定义 多项式，${ \mathcal { P } } ( \mathbf { F } )$
 
-A function $p \colon \mathbf { F }  \mathbf { F }$ is called a polynomial with coefficients in F if there exist $a _ { 0 } , \ldots , a _ { m } \in \mathbf { F }$ such that
+如果存在 $a _ { 0 } , \ldots , a _ { m } \in \mathbf { F }$ 使得
 
 $$
 p (z) = a _ {0} + a _ {1} z + a _ {2} z ^ {2} + \dots + a _ {m} z ^ {m}
 $$
 
-for all $z \in \mathbf { F }$
+对所有 $z \in \mathbf { F }$ 成立，则称函数 $p \colon \mathbf { F }  \mathbf { F }$ 为系数在 F 中的多项式。
 
-\- ${ \mathcal { P } } ( \mathbf { F } )$ is the set of all polynomials with coefficients in F.
+- ${ \mathcal { P } } ( \mathbf { F } )$ 是系数在 F 中的所有多项式的集合。
 
-With the usual operations of addition and scalar multiplication, ${ \mathcal { P } } ( \mathbf { F } )$ is a vector space over F, as you should verify. In other words, ${ \mathcal { P } } ( \mathbf { F } )$ is a subspace of $\mathbf { F ^ { F } }$ , the vector space of functions from F to F.
+在通常的加法和标量乘法运算下，${ \mathcal { P } } ( \mathbf { F } )$ 是 F 上的向量空间，这一点你应该验证。换言之，${ \mathcal { P } } ( \mathbf { F } )$ 是 $\mathbf { F ^ { F } }$ 的子空间，而后者是从 F 到 F 的函数的向量空间。
 
-If a polynomial (thought of as a function from F to F) is represented by two sets of coefficients, then subtracting one representation of the polynomial from the other produces a polynomial that is identically zero as a function on F and hence has all zero coefficients (if you are unfamiliar with this fact, just believe it for now; we will prove it later—see 4.7). Conclusion: the coefficients of a polynomial are uniquely determined by the polynomial. Thus the next definition uniquely defines the degree of a polynomial.
+如果一个多项式（视为从 F 到 F 的函数）由两组系数表示，那么将多项式的一种表示减去另一种表示，会得到一个在 F 上恒等于零的函数，因此其所有系数均为零（如果你不熟悉这一事实，暂时相信它即可；我们稍后会证明——见 4.7）。结论：多项式的系数由该多项式唯一确定。因此，下面的定义唯一地定义了多项式的次数。
 
-## 2.12 Definition degree of a polynomial, deg p
+## 2.12 定义 多项式的次数，deg p
 
-\- A polynomial $p \in { \mathcal { P } } ( \mathbf { F } )$ is said to have degree m if there exist scalars $a _ { 0 } , a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ with $a _ { m } \neq 0$ such that
+- 称多项式 $p \in { \mathcal { P } } ( \mathbf { F } )$ 的次数为 m，如果存在标量 $a _ { 0 } , a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ 满足 $a _ { m } \neq 0$，使得
 
 $$
 p (z) = a _ {0} + a _ {1} z + \dots + a _ {m} z ^ {m}
 $$
 
-for all $z \in \mathbf { F }$ . If p has degree m, we write deg $p = m$
+对所有 $z \in \mathbf { F }$ 成立。如果 p 的次数为 m，我们记作 deg $p = m$
 
-\- The polynomial that is identically 0 is said to have degree $- \infty$
+- 恒等于 0 的多项式称为次数为 $- \infty$
 
-In the next definition, we use the convention that $- \infty < m$ , which means that the polynomial 0 is in ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
+在下一个定义中，我们采用约定 $- \infty < m$，这意味着多项式 0 属于 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
 
-## 2.13 Definition ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
+## 2.13 定义 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
 
-For m a nonnegative integer, ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ denotes the set of all polynomials with coefficients in F and degree at most m.
+对于非负整数 m，${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 表示系数在 F 中且次数至多为 m 的所有多项式构成的集合。
 
-To verify the next example, note that $\mathcal { P } _ { m } ( \mathbf { F } ) = \operatorname { s p a n } ( 1 , z , \ldots , z ^ { m } )$ ; here we are slightly abusing notation by letting $z ^ { k }$ denote a function.
+为验证下一个例子，注意 $\mathcal { P } _ { m } ( \mathbf { F } ) = \operatorname { s p a n } ( 1 , z , \ldots , z ^ { m } )$；这里我们稍微滥用了记号，用 $z ^ { k }$ 表示一个函数。
 
-2.14 Example ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ is a finite-dimensional vector space for each nonnegative integer m.
+2.14 例 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 对每个非负整数 m 都是有限维向量空间。
 
-## 2.15 Definition infinite-dimensional vector space
+## 2.15 定义 无限维向量空间
 
-A vector space is called infinite-dimensional if it is not finite-dimensional.
+如果一个向量空间不是有限维的，则称它为无限维的。
 
-## 2.16 Example Show that ${ \mathcal { P } } ( \mathbf { F } )$ is infinite-dimensional.
+## 2.16 例 证明 ${ \mathcal { P } } ( \mathbf { F } )$ 是无限维的。
 
-Solution Consider any list of elements of ${ \mathcal { P } } ( \mathbf { F } )$ . Let m denote the highest degree of the polynomials in this list. Then every polynomial in the span of this list has degree at most m. Thus $z ^ { m + 1 }$ is not in the span of our list. Hence no list spans ${ \mathcal { P } } ( \mathbf { F } )$ . Thus ${ \mathcal { P } } ( \mathbf { F } )$ is infinite-dimensional.
+解 考虑 ${ \mathcal { P } } ( \mathbf { F } )$ 中元素的任意一个列表。令 m 表示该列表中多项式的最高次数。那么这个列表的张成中的每个多项式的次数至多为 m。因此 $z ^ { m + 1 }$ 不在我们列表的张成中。于是没有任何列表张成 ${ \mathcal { P } } ( \mathbf { F } )$ 。因此 ${ \mathcal { P } } ( \mathbf { F } )$ 是无限维的。
 
-## Linear Independence
+## 线性无关
 
-Suppose $\nu _ { 1 } , \dots , \nu _ { m } \in V$ and $\nu \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$ . By the definition of span, there exist $a _ { 1 } , \ldots , a _ { m } \in \mathbf { F }$ such that
+假设 $\nu _ { 1 } , \dots , \nu _ { m } \in V$ 且 $\nu \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$ 。由张成的定义，存在 $a _ { 1 } , \ldots , a _ { m } \in \mathbf { F }$ 使得
 
 $$
 v = a _ {1} v _ {1} + \dots + a _ {m} v _ {m}.
 $$
 
-Consider the question of whether the choice of scalars in the equation above is unique. Suppose $c _ { 1 } , \ldots , c _ { m }$ is another set of scalars such that
+考虑上述方程中标量的选取是否唯一的问题。假设 $c _ { 1 } , \ldots , c _ { m }$ 是另一组标量，使得
 
 $$
 v = c _ {1} v _ {1} + \dots + c _ {m} v _ {m}.
 $$
 
-Subtracting the last two equations, we have
+将最后两个方程相减，我们得到
 
 $$
 0 = (a _ {1} - c _ {1}) v _ {1} + \dots + (a _ {m} - c _ {m}) v _ {m}.
 $$
 
-Thus we have written 0 as a linear combination of $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ . If the only way to do this is the obvious way (using 0 for all scalars), then each $a _ { j } - c _ { j }$ equals 0, which means that each $a _ { j }$ equals $c _ { j }$ (and thus the choice of scalars was indeed unique). This situation is so important that we give it a special name—linear independence—which we now define.
+这样我们就把 0 写成了 $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$ 的线性组合。如果做到这一点的唯一方式是显然的方式（对所有标量都取 0），那么每个 $a _ { j } - c _ { j }$ 都等于 0，这意味着每个 $a _ { j }$ 都等于 $c _ { j }$ （从而标量的选取确实是唯一的）。这种情况如此重要，以至于我们给它一个特殊的名称——线性无关——我们现在就来定义它。
 
-## 2.17 Definition linearly independent
+## 2.17 定义 线性无关
 
-\- A list $\nu _ { 1 } , \ldots , \nu _ { m }$ of vectors in V is called linearly independent if the only choice of $a _ { 1 } , \ldots , a _ { m } \in \mathbf { F }$ that makes $a _ { 1 } \nu _ { 1 } + \cdots + a _ { m } \nu _ { m }$ equal 0 is $a _ { 1 } = \cdots = a _ { m } = 0$
+- 向量空间 $\nu _ { 1 } , \ldots , \nu _ { m }$ 中的一个向量列表称为线性无关的，如果使 $a _ { 1 } \nu _ { 1 } + \cdots + a _ { m } \nu _ { m }$ 等于 0 的唯一选择 $a _ { 1 } , \ldots , a _ { m } \in \mathbf { F }$ 是 $a _ { 1 } = \cdots = a _ { m } = 0$
 
-\- The empty list . / is also declared to be linearly independent.
+- 空列表 . / 也被规定为线性无关的。
 
-The reasoning above shows that $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent if and only if each vector in span $( \nu _ { 1 } , \ldots , \nu _ { m } )$ has only one representation as a linear combination of $\nu _ { 1 } , \ldots , \nu _ { m }$
+上述推理表明，$\nu _ { 1 } , \ldots , \nu _ { m }$ 线性无关当且仅当 span $( \nu _ { 1 } , \ldots , \nu _ { m } )$ 中的每个向量作为 $\nu _ { 1 } , \ldots , \nu _ { m }$ 的线性组合只有一种表示。
 
-## 2.18 Example linearly independent lists
+## 2.18 例 线性无关列表
 
-(a) A list v of one vector $\nu \in V$ is linearly independent if and only if $\nu \neq 0$
+(a) 单个向量 $\nu \in V$ 的列表 v 线性无关当且仅当 $\nu \neq 0$
 
-(b) A list of two vectors in V is linearly independent if and only if neither vector is a scalar multiple of the other.
+(b) V 中两个向量的列表线性无关当且仅当两个向量都不是另一个的标量倍。
 
-(c) .1; 0; 0; 0/; .0; 1; 0; 0/; .0; 0; 1; 0/ is linearly independent in $\mathbf { F } ^ { 4 }$
+(c) .1; 0; 0; 0/; .0; 1; 0; 0/; .0; 0; 1; 0/ 在 $\mathbf { F } ^ { 4 }$ 中线性无关。
 
-(d) The list 1; $z , \ldots , z ^ { m }$ is linearly independent in ${ \mathcal { P } } ( \mathbf { F } )$ for each nonnegative integer m.
+(d) 对每个非负整数 m，列表 1; $z , \ldots , z ^ { m }$ 在 ${ \mathcal { P } } ( \mathbf { F } )$ 中线性无关。
 
-If some vectors are removed from a linearly independent list, the remaining list is also linearly independent, as you should verify.
+如果从一个线性无关列表中移除一些向量，剩余的列表也是线性无关的，这一点你应该验证。
 
-## 2.19 Definition linearly dependent
+## 2.19 定义 线性相关
 
-\- A list of vectors in V is called linearly dependent if it is not linearly independent.
+- V 中的一个向量列表称为线性相关的，如果它不是线性无关的。
 
-\- In other words, a list $\nu _ { 1 } , \ldots , \nu _ { m }$ of vectors in V is linearly dependent if there exist $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ not all 0, such that $a _ { 1 } \nu _ { 1 } + \cdots + a _ { m } \nu _ { m } = 0 \nonumber$
+- 换言之，V 中的一个向量列表 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是线性相关的，如果存在不全为 0 的 $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$，使得 $a _ { 1 } \nu _ { 1 } + \cdots + a _ { m } \nu _ { m } = 0 \nonumber$
 
-## 2.20 Example linearly dependent lists
+## 2.20 例 线性相关列表
 
-\- .2; 3; 1/; .1; <sub></sub>1; 2/; .7; 3; 8/ is linearly dependent in $\mathbf { F } ^ { 3 }$ because
+- .2; 3; 1/; .1; −1; 2/; .7; 3; 8/ 在 $\mathbf { F } ^ { 3 }$ 中线性相关，因为
 
 $$
 2 (2, 3, 1) + 3 (1, - 1, 2) + (- 1) (7, 3, 8) = (0, 0, 0).
 $$
 
-\- The list .2; 3; 1/; .1; 1; 2/; .7; 3; c/ is linearly dependent in $\mathbf { F } ^ { 3 }$ if and only if $c = 8$ , as you should verify.
+- 列表 .2; 3; 1/; .1; 1; 2/; .7; 3; c/ 在 $\mathbf { F } ^ { 3 }$ 中线性相关当且仅当 $c = 8$ ，你应该验证这一点。
 
-If some vector in a list of vectors in V is a linear combination of the other vectors, then the list is linearly dependent. (Proof: After writing one vector in the list as equal to a linear combination of the other vectors, move that vector to the other side of the equation, where it will be multiplied by 1.)
+如果 V 中某个向量列表中的某个向量是其他向量的线性组合，那么这个列表线性相关。（证明：把列表中的一个向量写成等于其他向量的线性组合之后，把该向量移到等式的另一边，在那里它将被乘以 1。）
 
-Every list of vectors in V containing the 0 vector is linearly dependent. (This is a special case of the previous bullet point.)
+V 中每个包含 0 向量的向量列表都线性相关。（这是上一条的特殊情形。）
 
-The lemma below will often be useful. It states that given a linearly dependent list of vectors, one of the vectors is in the span of the previous ones and furthermore we can throw out that vector without changing the span of the original list.
+下面的引理常常很有用。它说的是，给定一个线性相关的向量列表，其中某个向量在前面的向量的张成中，并且我们可以扔掉这个向量而不改变原列表的张成。
 
-## 2.21 Linear Dependence Lemma
+## 2.21 线性相关引理
 
-Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is a linearly dependent list in V. Then there exists $j \in \{ 1 , 2 , \dots , m \}$ such that the following hold:
+设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 是 V 中一个线性相关的列表。则存在 $j \in \{ 1 , 2 , \dots , m \}$ 使得以下成立：
 
-(a) $\nu _ { j } \in \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$ ;
+(a) $\nu _ { j } \in \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$ ；
 
-(b) if the $j ^ { \mathrm { t h } }$ term is removed from $\nu _ { 1 } , \ldots , \nu _ { m }$ , the span of the remaining list equals span $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$
+(b) 如果从 $\nu _ { 1 } , \ldots , \nu _ { m }$ 中去掉第 $j ^ { \mathrm { t h } }$ 项，剩余列表的张成等于张成 $\left( \nu _ { 1 } , \ldots , \nu _ { m } \right)$
 
-Proof Because the list $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly dependent, there exist numbers $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ , not all 0, such that
+证明 因为列表 $\nu _ { 1 } , \ldots , \nu _ { m }$ 线性相关，所以存在不全为 0 的数 $a _ { 1 } , \dotsc , a _ { m } \in \mathbf { F }$ ，使得
 
 $$
 a _ {1} v _ {1} + \dots + a _ {m} v _ {m} = 0.
 $$
 
-Let j be the largest element of $\{ 1 , \ldots , m \}$ such that $a _ { j } \neq 0$ . Then
+设 j 是 $\{ 1 , \ldots , m \}$ 中使得 $a _ { j } \neq 0$ 的最大元素。则
 
 ## 2.22
 
@@ -282,175 +282,175 @@ $$
 v _ {j} = - \frac {a _ {1}}{a _ {j}} v _ {1} - \dots - \frac {a _ {j - 1}}{a _ {j}} v _ {j - 1},
 $$
 
-proving (a).
+证明 (a)。
 
-To prove (b), suppose $u \in \mathfrak { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$ . Then there exist numbers $c _ { 1 } , \ldots , c _ { m } \in \mathbf { F }$ such that
+为证明 (b)，假设 $u \in \mathfrak { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$。则存在数 $c _ { 1 } , \ldots , c _ { m } \in \mathbf { F }$ 使得
 
 $$
 u = c _ {1} v _ {1} + \dots + c _ {m} v _ {m}.
 $$
 
-In the equation above, we can replace $\nu _ { j }$ with the right side of 2.22, which shows that u is in the span of the list obtained by removing the $j ^ { \mathrm { t h } }$ term from $\nu _ { 1 } , \ldots , \nu _ { m }$ . Thus (b) holds. ■
+在上面的等式中，我们可以用 2.22 的右侧替换 $\nu _ { j }$，这表明 u 属于从 $\nu _ { 1 } , \ldots , \nu _ { m }$ 中删去 $j ^ { \mathrm { t h } }$ 项后所得列表的张成。因此 (b) 成立。■
 
-Choosing $j = 1$ in the Linear Dependence Lemma above means that $\nu _ { 1 } = 0$ , because if $j = 1$ then condition (a) above is interpreted to mean that $\nu _ { 1 } \in \mathrm { s p a n ( \Sigma ) }$ ; recall that $\operatorname { s p a n } ( ~ ) = \{ 0 \}$ . Note also that the proof of part (b) above needs to be modified in an obvious way if $\nu _ { 1 } = 0$ and $j = 1$
+在上面的线性相关引理中选取 $j = 1$ 意味着 $\nu _ { 1 } = 0$，因为若 $j = 1$，则上面的条件 (a) 被解释为 $\nu _ { 1 } \in \mathrm { s p a n ( \Sigma ) }$；回忆 $\operatorname { s p a n } ( ~ ) = \{ 0 \}$。另请注意，若 $\nu _ { 1 } = 0$ 且 $j = 1$，则上面 (b) 部分的证明需要以明显的方式加以修改。
 
-In general, the proofs in the rest of the book will not call attention to special cases that must be considered involving empty lists, lists of length 1, the subspace $\{ 0 \}$ , or other trivial cases for which the result is clearly true but needs a slightly different proof. Be sure to check these special cases yourself.
+一般而言，本书其余部分的证明不会特别指出必须考虑的特殊情形，这些情形涉及空列表、长度为 1 的列表、子空间 $\{ 0 \}$，或其他结果显然成立但需要略微不同证明的平凡情形。请务必自行检查这些特殊情形。
 
-Now we come to a key result. It says that no linearly independent list in V is longer than a spanning list in V.
+现在我们得到一个关键结果。它表明，V 中任何线性无关列表的长度都不超过 V 中任何张成列表的长度。
 
-## 2.23 Length of linearly independent list  length of spanning list
+## 2.23 线性无关列表的长度 ≤ 张成列表的长度
 
-In a finite-dimensional vector space, the length of every linearly independent list of vectors is less than or equal to the length of every spanning list of vectors.
+在有限维向量空间中，每个线性无关向量列表的长度都小于或等于每个张成向量列表的长度。
 
-Proof Suppose $u _ { 1 } , \ldots , u _ { m }$ is linearly independent in V. Suppose also that $w _ { 1 } , \ldots , w _ { n }$ spans V. We need to prove that $m \leq n$ . We do so through the multi-step process described below; note that in each step we add one of the $u ^ { \prime } \mathrm { s }$ and remove one of the $w \mathbf { \bar { s } }$
+证明 假设 $u _ { 1 } , \ldots , u _ { m }$ 在 V 中线性无关。还假设 $w _ { 1 } , \ldots , w _ { n }$ 张成 V。我们需要证明 $m \leq n$。我们通过下面描述的多步过程来做到这一点；注意在每一步中，我们添加 $u ^ { \prime } \mathrm { s }$ 中的一个并移除 $w \mathbf { \bar { s } }$ 中的一个。
 
-## Step 1
+## 第 1 步
 
-Let B be the list $w _ { 1 } , \ldots , w _ { n }$ , which spans V. Thus adjoining any vector in V to this list produces a linearly dependent list (because the newly adjoined vector can be written as a linear combination of the other vectors). In particular, the list
+令 B 为列表 $w _ { 1 } , \ldots , w _ { n }$，它张成 V。因此，将 V 中的任何向量添加到这个列表都会产生一个线性相关的列表（因为新添加的向量可以写成其他向量的线性组合）。特别地，列表
 
 $$
 u _ {1}, w _ {1}, \ldots , w _ {n}
 $$
 
-is linearly dependent. Thus by the Linear Dependence Lemma (2.21), we can remove one of the $w \mathbf { \bar { s } }$ so that the new list B (of length n) consisting of $u _ { 1 }$ and the remaining $w \mathbf { \bar { s } }$ spans V.
+是线性相关的。因此，根据线性相关引理（2.21），我们可以移除 $w \mathbf { \bar { s } }$ 中的一个，使得由 $u _ { 1 }$ 和剩余的 $w \mathbf { \bar { s } }$ 组成的新列表 B（长度为 n）张成 V。
 
-## Step j
+## 第 j 步
 
-The list B (of length n) from step $j - 1$ spans V. Thus adjoining any vector to this list produces a linearly dependent list. In particular, the list of length $( n + 1 )$ obtained by adjoining $u _ { j }$ to B, placing it just after $u _ { 1 } , \dotsc , u _ { j - 1 }$ , is linearly dependent. By the Linear Dependence Lemma (2.21), one of the vectors in this list is in the span of the previous ones, and because $\boldsymbol { u } _ { 1 } , \ldots , \boldsymbol { u } _ { j }$ is linearly independent, this vector is one of the $w ^ { \prime } \mathbf { s } .$ , not one of the $u ^ { \prime } \mathrm { s }$ . We can remove that w from B so that the new list B (of length n) consisting of $\boldsymbol { u } _ { 1 } , \ldots , \boldsymbol { u } _ { j }$ and the remaining $w \mathbf { \bar { s } }$ spans V.
+来自第 $j - 1$ 步的列表 B（长度为 n）张成 V。因此，将任何向量添加到这个列表都会产生一个线性相关的列表。特别地，通过将 $u _ { j }$ 添加到 B 中、将其放在 $u _ { 1 } , \dotsc , u _ { j - 1 }$ 之后而得到的长度为 $( n + 1 )$ 的列表是线性相关的。根据线性相关引理（2.21），这个列表中的一个向量位于前面向量的张成中，并且由于 $\boldsymbol { u } _ { 1 } , \ldots , \boldsymbol { u } _ { j }$ 是线性无关的，这个向量是 $w ^ { \prime } \mathbf { s } .$ 中的一个，而不是 $u ^ { \prime } \mathrm { s }$ 中的一个。我们可以从 B 中移除那个 w，使得由 $\boldsymbol { u } _ { 1 } , \ldots , \boldsymbol { u } _ { j }$ 和剩余的 $w \mathbf { \bar { s } }$ 组成的新列表 B（长度为 n）张成 V。
 
-After step m, we have added all the $u ^ { \prime } \mathrm { s }$ and the process stops. At each step as we add a u to $B$ , the Linear Dependence Lemma implies that there is some w to remove. Thus there are at least as many $w \mathbf { \bar { s } }$ as $u ^ { \prime } \mathrm { s }$ ■
+经过第 m 步后，我们已经添加了所有的 $u ^ { \prime } \mathrm { s }$，过程停止。在每一步中，当我们向 $B$ 添加一个 u 时，线性相关引理意味着存在某个 w 需要移除。因此，$w \mathbf { \bar { s } }$ 的数量至少与 $u ^ { \prime } \mathrm { s }$ 一样多 ■
 
-The next two examples show how the result above can be used to show, without any computations, that certain lists are not linearly independent and that certain lists do not span a given vector space.
+接下来的两个例子展示了如何利用上述结果，无需任何计算即可证明某些列表不是线性无关的，以及某些列表不能张成给定的向量空间。
 
-2.24 Example Show that the list .1; 2; 3/; .4; 5; 8/; .9; 6; 7/; . 3; 2; 8/ is not linearly independent in $\mathbf { R } ^ { 3 }$
+2.24 例 证明列表 .1; 2; 3/; .4; 5; 8/; .9; 6; 7/; . 3; 2; 8/ 在 $\mathbf { R } ^ { 3 }$ 中不是线性无关的
 
-Solution The list .1; 0; 0/; .0; 1; 0/; .0; 0; 1/ spans $\mathbf { R } ^ { 3 }$ . Thus no list of length larger than 3 is linearly independent in ${ \mathbf { R } } ^ { 3 }$
+解 列表 .1; 0; 0/; .0; 1; 0/; .0; 0; 1/ 张成 $\mathbf { R } ^ { 3 }$。因此，在 ${ \mathbf { R } } ^ { 3 }$ 中不存在长度大于 3 的线性无关列表。
 
-2.25 Example Show that the list .1; 2; 3; 5/; .4; 5; 8; 3/; .9; 6; 7; 1/ does not span ${ \mathbf { R } } ^ { 4 }$
+2.25 例 证明列表 .1; 2; 3; 5/; .4; 5; 8; 3/; .9; 6; 7; 1/ 不能张成 ${ \mathbf { R } } ^ { 4 }$
 
-Solution The list $( 1 , 0 , 0 , 0 ) , ( 0 , 1 , 0 , 0 ) , ( 0 , 0 , 1 , 0 ) , ( 0 , 0 , 0 , 1 )$ is linearly independent in ${ \mathbf { R } } ^ { 4 }$ . Thus no list of length less than 4 spans ${ \mathbf { R } } ^ { 4 }$
+解 列表 $( 1 , 0 , 0 , 0 ) , ( 0 , 1 , 0 , 0 ) , ( 0 , 0 , 1 , 0 ) , ( 0 , 0 , 0 , 1 )$ 在 ${ \mathbf { R } } ^ { 4 }$ 中是线性无关的。因此，不存在长度小于 4 的列表能张成 ${ \mathbf { R } } ^ { 4 }$。
 
-Our intuition suggests that every subspace of a finite-dimensional vector space should also be finite-dimensional. We now prove that this intuition is correct.
+我们的直觉表明，有限维向量空间的每个子空间也应该是有限维的。我们现在证明这个直觉是正确的。
 
-## 2.26 Finite-dimensional subspaces
+## 2.26 有限维子空间
 
-Every subspace of a finite-dimensional vector space is finite-dimensional.
+有限维向量空间的每个子空间都是有限维的。
 
-Proof Suppose V is finite-dimensional and U is a subspace of V. We need to prove that U is finite-dimensional. We do this through the following multi-step construction.
+证明 假设 V 是有限维的，U 是 V 的子空间。我们需要证明 U 是有限维的。我们通过以下多步构造来完成证明。
 
-## Step 1
+## 第 1 步
 
-If $U = \{ 0 \}$ , then U is finite-dimensional and we are done. If $U \neq \{ 0 \}$ then choose a nonzero vector $\nu _ { 1 } \in U .$
+如果 $U = \{ 0 \}$，那么 U 是有限维的，证明完毕。如果 $U \neq \{ 0 \}$，则选择一个非零向量 $\nu _ { 1 } \in U .$
 
-## Step j
+## 第 j 步
 
-If $U = \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$ , then U is finite-dimensional and we are done. If $U \neq \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$ , then choose a vector $\nu _ { j } \in U$ such that
+若 $U = \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$，则 U 是有限维的，命题得证。若 $U \neq \operatorname { s p a n } ( \nu _ { 1 } , \dots , \nu _ { j - 1 } )$，则选取向量 $\nu _ { j } \in U$ 使得
 
 $$
 v _ {j} \notin \operatorname{span} (v _ {1}, \dots , v _ {j - 1}).
 $$
 
-After each step, as long as the process continues, we have constructed a list of vectors such that no vector in this list is in the span of the previous vectors. Thus after each step we have constructed a linearly independent list, by the Linear Dependence Lemma (2.21). This linearly independent list cannot be longer than any spanning list of V (by 2.23). Thus the process eventually terminates, which means that U is finite-dimensional. ■
+每一步之后，只要过程继续，我们就构造了一个向量列表，使得该列表中没有一个向量位于前面向量的张成中。因此，由线性相关引理（2.21），每一步之后我们都构造了一个线性无关列表。这个线性无关列表的长度不能超过 V 的任意张成列表的长度（由 2.23）。因此该过程最终终止，这意味着 U 是有限维的。■
 
-1 Suppose v1; v2; v3; v4 spans V. Prove that the list
+1 设 v1; v2; v3; v4 张成 V。证明列表
 
 $$
 v _ {1} - v _ {2}, v _ {2} - v _ {3}, v _ {3} - v _ {4}, v _ {4}
 $$
 
-also spans V.
+也张成 V。
 
-2 Verify the assertions in Example 2.18.
+2 验证例 2.18 中的断言。
 
-3 Find a number t such that
+3 求一个数 t，使得
 
 $$
 (3, 1, 4), (2, - 3, 5), (5, 9, t)
 $$
 
-is not linearly independent in $\mathbf { R } ^ { 3 }$
+在 $\mathbf { R } ^ { 3 }$ 中不是线性无关的。
 
-4 Verify the assertion in the second bullet point in Example 2.20.
+4 验证例 2.20 中第二个要点里的断言。
 
-5 (a) Show that if we think of C as a vector space over R, then the list $( 1 + i , 1 - i )$ is linearly independent.
+5 (a) 证明：若把 C 视为 R 上的向量空间，则列表 $( 1 + i , 1 - i )$ 是线性无关的。
 
-(b) Show that if we think of C as a vector space over C, then the list $( 1 + i , 1 - i )$ is linearly dependent.
+(b) 证明：若把 C 视为 C 上的向量空间，则列表 $( 1 + i , 1 - i )$ 是线性相关的。
 
-Suppose $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ is linearly independent in V. Prove that the list
+设 $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ 在 V 中线性无关。证明列表
 
 $$
 \nu_ {1} - \nu_ {2}, \nu_ {2} - \nu_ {3}, \nu_ {3} - \nu_ {4}, \nu_ {4}
 $$
 
-is also linearly independent.
+也线性无关。
 
-Prove or give a counterexample: If $\nu _ { 1 } , \nu _ { 2 } , \ldots , \nu _ { m }$ is a linearly independent list of vectors in V, then
+证明或给出反例：若 $\nu _ { 1 } , \nu _ { 2 } , \ldots , \nu _ { m }$ 是 V 中的线性无关向量列表，则
 
 $$
 5 v _ {1} - 4 v _ {2}, v _ {2}, v _ {3}, \dots , v _ {m}
 $$
 
-is linearly independent.
+是线性无关的。
 
-Prove or give a counterexample: If $\nu _ { 1 } , \nu _ { 2 } , \ldots , \nu _ { m }$ is a linearly independent list of vectors in V and $\lambda \in \mathbf { F }$ with $\lambda \neq 0$ , then $\lambda \nu _ { 1 } , \lambda \nu _ { 2 } , \ldots , \lambda \nu _ { m }$ is linearly independent.
+证明或给出反例：如果 $\nu _ { 1 } , \nu _ { 2 } , \ldots , \nu _ { m }$ 是 V 中一个线性无关的向量列表，且 $\lambda \in \mathbf { F }$ 满足 $\lambda \neq 0$ ，那么 $\lambda \nu _ { 1 } , \lambda \nu _ { 2 } , \ldots , \lambda \nu _ { m }$ 是线性无关的。
 
-Prove or give a counterexample: If $\nu _ { 1 } , \ldots , \nu _ { m }$ and $w _ { 1 } , \ldots , w _ { m }$ are linearly independent lists of vectors in V, then $\nu _ { 1 } + w _ { 1 } , \ldots , \nu _ { m } + w _ { m }$ is linearly independent.
+证明或给出反例：如果 $\nu _ { 1 } , \ldots , \nu _ { m }$ 和 $w _ { 1 } , \ldots , w _ { m }$ 是 V 中线性无关的向量列表，那么 $\nu _ { 1 } + w _ { 1 } , \ldots , \nu _ { m } + w _ { m }$ 是线性无关的。
 
-Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent in V and $w \in V .$ . Prove that if $\nu _ { 1 } + w , \ldots , \nu _ { m } + w$ is linearly dependent, then $w \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$
+假设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 在 V 中线性无关，且 $w \in V .$ 。证明：如果 $\nu _ { 1 } + w , \ldots , \nu _ { m } + w$ 线性相关，那么 $w \in \operatorname { s p a n } ( \nu _ { 1 } , \ldots , \nu _ { m } )$
 
-Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent in V and $w \in V .$ Show that $\nu _ { 1 } , \ldots , \nu _ { m }$ ; w is linearly independent if and only if
+假设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 在 V 中线性无关，且 $w \in V .$ 证明 $\nu _ { 1 } , \ldots , \nu _ { m }$ ；w 线性无关当且仅当
 
 $$
 w \notin \operatorname{span} (v _ {1}, \dots , v _ {m}).
 $$
 
-12 Explain why there does not exist a list of six polynomials that is linearly independent in $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+12 解释为什么不存在在 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 中线性无关的六个多项式的列表。
 
-13 Explain why no list of four polynomials spans $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+13 解释为什么没有四个多项式的列表能张成 $\mathcal { P } _ { 4 } ( \mathbf { F } )$
 
-14 Prove that V is infinite-dimensional if and only if there is a sequence $\nu _ { 1 } , \nu _ { 2 } , \ldots$ : of vectors in V such that $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent for every positive integer m.
+14 证明 V 是无限维的当且仅当存在 V 中的向量序列 $\nu _ { 1 } , \nu _ { 2 } , \ldots$ ：使得对每个正整数 m，$\nu _ { 1 } , \ldots , \nu _ { m }$ 都是线性无关的。
 
-15 Prove that $\mathbf { F } ^ { \infty }$ is infinite-dimensional.
+15 证明 $\mathbf { F } ^ { \infty }$ 是无限维的。
 
-16 Prove that the real vector space of all continuous real-valued functions on the interval Œ0; 1 is infinite-dimensional.
+16 证明区间 [0; 1] 上所有连续实值函数构成的实向量空间是无限维的。
 
-17 Suppose $p _ { 0 } , p _ { 1 } , \ldots , p _ { m }$ are polynomials in ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ such that $p _ { j } ( 2 ) = 0$ for each j . Prove that $p _ { 0 } , p _ { 1 } , \ldots , p _ { m }$ is not linearly independent in ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
+17 设 $p _ { 0 } , p _ { 1 } , \ldots , p _ { m }$ 是 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 中的多项式，使得对每个 j 都有 $p _ { j } ( 2 ) = 0$。证明 $p _ { 0 } , p _ { 1 } , \ldots , p _ { m }$ 在 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 中不是线性无关的。
 
-## 2.B Bases
+## 2.B 基
 
-In the last section, we discussed linearly independent lists and spanning lists. Now we bring these concepts together.
+在上一节中，我们讨论了线性无关列表和张成列表。现在我们将这些概念结合起来。
 
-## 2.27 Definition basis
+## 2.27 定义 基
 
-A basis of V is a list of vectors in V that is linearly independent and spans V.
+V 的基是 V 中的一个向量列表，它线性无关且张成 V。
 
-## 2.28 Example bases
+## 2.28 例 基
 
-(a) The list $( 1 , 0 , \ldots , 0 ) , ( 0 , 1 , 0 , \ldots , 0 ) , \ldots , ( 0 , \ldots , 0 , 1 )$ is a basis of $\mathbf { F } ^ { n }$ , called the standard basis of $\mathbf { F } ^ { n }$
+(a) 列表 $( 1 , 0 , \ldots , 0 ) , ( 0 , 1 , 0 , \ldots , 0 ) , \ldots , ( 0 , \ldots , 0 , 1 )$ 是 $\mathbf { F } ^ { n }$ 的一个基，称为 $\mathbf { F } ^ { n }$ 的标准基。
 
-(b) The list .1; 2/; .3; 5/ is a basis of $\mathbf { F } ^ { 2 }$
+(b) 列表 .1; 2/; .3; 5/ 是 $\mathbf { F } ^ { 2 }$ 的一个基。
 
-(c) The list .1; 2; 4/; .7; 5; 6/ is linearly independent in $\mathbf { F } ^ { 3 }$ but is not a basis of $\mathbf { F } ^ { 3 }$ because it does not span $\mathbf { F } ^ { 3 }$
+(c) 列表 .1; 2; 4/; .7; 5; 6/ 在 $\mathbf { F } ^ { 3 }$ 中线性无关，但不是 $\mathbf { F } ^ { 3 }$ 的基，因为它不张成 $\mathbf { F } ^ { 3 }$。
 
-(d) The list .1; 2/; .3; 5/; .4; 13/ spans $\mathbf { F } ^ { 2 }$ but is not a basis of $\mathbf { F } ^ { 2 }$ because it is not linearly independent.
+(d) 列表 .1; 2/; .3; 5/; .4; 13/ 张成 $\mathbf { F } ^ { 2 }$，但不是 $\mathbf { F } ^ { 2 }$ 的基，因为它不是线性无关的。
 
-(e) The list .1; 1; 0/; .0; 0; 1/ is a basis of $\{ ( x , x , y ) \in \mathbf { F } ^ { 3 } \colon x , y \in \mathbf { F } \}$
+(e) 列表 .1; 1; 0/; .0; 0; 1/ 是 $\{ ( x , x , y ) \in \mathbf { F } ^ { 3 } \colon x , y \in \mathbf { F } \}$ 的一个基。
 
-(f) The list $( 1 , - 1 , 0 ) , ( 1 , 0 , - 1 )$ is a basis of
+(f) 列表 $( 1 , - 1 , 0 ) , ( 1 , 0 , - 1 )$ 是下列集合的一个基：
 
 $$
 \{(x, y, z) \in \mathbf {F} ^ {3}: x + y + z = 0 \}.
 $$
 
-(g) The list 1; $z , \ldots , z ^ { m }$ is a basis of ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
+(g) 列表 1; $z , \ldots , z ^ { m }$ 是 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 的一个基。
 
-In addition to the standard basis, $\mathbf { F } ^ { n }$ has many other bases. For example, .7; 5/; . 4; 9/ and .1; 2/; .3; 5/ are both bases of $\mathbf { F } ^ { 2 }$
+除了标准基之外，$\mathbf { F } ^ { n }$ 还有许多其他的基。例如，.7; 5/; . 4; 9/ 和 .1; 2/; .3; 5/ 都是 $\mathbf { F } ^ { 2 }$ 的基。
 
-The next result helps explain why bases are useful. Recall that “uniquely” means “in only one way”.
+下一个结果有助于解释为什么基是有用的。回忆一下，「唯一地」意味着「只有一种方式」。
 
-## 2.29 Criterion for basis
+## 2.29 基的判定准则
 
-A list $\nu _ { 1 } , \ldots , \nu _ { n }$ of vectors in V is a basis of V if and only if every $\nu \in V$ can be written uniquely in the form
+V 中向量列表 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的基，当且仅当每个 $\nu \in V$ 都能唯一地写成
 
 2.30
 
@@ -458,377 +458,377 @@ $$
 v = a _ {1} v _ {1} + \dots + a _ {n} v _ {n},
 $$
 
-where $a _ { 1 } , \ldots , a _ { n } \in \mathbf { F }$
+的形式，其中 $a _ { 1 } , \ldots , a _ { n } \in \mathbf { F }$
 
-Proof First suppose that $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V. Let $\nu \in V .$ Because $\nu _ { 1 } , \ldots , \nu _ { n }$ spans V, there exist $a _ { 1 } , \dotsc , a _ { n } \in \textbf { F }$ such that 2.30 holds. To
+证明 首先假设 $\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的基。设 $\nu \in V .$ 因为 $\nu _ { 1 } , \ldots , \nu _ { n }$ 张成 V，所以存在 $a _ { 1 } , \dotsc , a _ { n } \in \textbf { F }$ 使得 2.30 成立。为了
 
-This proof is essentially a repetition of the ideas that led us to the definition oflinear independence.
+这个证明本质上是对引导我们得出线性无关定义的那些思想的重复。
 
-show that the representation in 2.30 is unique, suppose $c _ { 1 } , \ldots , c _ { n }$ are scalars such that we also have
+证明 2.30 中的表示是唯一的，假设 $c _ { 1 } , \ldots , c _ { n }$ 是标量，使得我们也有
 
 $$
 v = c _ {1} v _ {1} + \dots + c _ {n} v _ {n}.
 $$
 
-Subtracting the last equation from 2.30, we get
+从 2.30 中减去最后一个等式，得到
 
 $$
 0 = (a _ {1} - c _ {1}) v _ {1} + \dots + (a _ {n} - c _ {n}) v _ {n}.
 $$
 
-This implies that each $a _ { j } - c _ { j }$ equals 0 (because $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent). Hence $a _ { 1 } = c _ { 1 } , \ldots , a _ { n } = c _ { n }$ . We have the desired uniqueness, completing the proof in one direction.
+这意味着每个 $a _ { j } - c _ { j }$ 都等于 0（因为 $\nu _ { 1 } , \ldots , \nu _ { n }$ 线性无关）。因此 $a _ { 1 } = c _ { 1 } , \ldots , a _ { n } = c _ { n }$。我们得到了所需的唯一性，从而完成了这一个方向的证明。
 
-For the other direction, suppose every $\nu \in V$ can be written uniquely in the form given by 2.30. Clearly this implies that $\nu _ { 1 } , \ldots , \nu _ { n }$ spans V. To show that $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent, suppose $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$ are such that
+对于另一个方向，假设每个 $\nu \in V$ 都能唯一地写成由 2.30 给出的形式。显然这意味着 $\nu _ { 1 } , \ldots , \nu _ { n }$ 张成 V。为了证明 $\nu _ { 1 } , \ldots , \nu _ { n }$ 线性无关，假设 $a _ { 1 } , \dotsc , a _ { n } \in \mathbf { F }$ 满足
 
 $$
 0 = a _ {1} v _ {1} + \dots + a _ {n} v _ {n}.
 $$
 
-The uniqueness of the representation 2.30 (taking $\nu = 0 )$ now implies that $a _ { 1 } = \cdots = a _ { n } = 0$ . Thus $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent and hence is a basis of V. ■
+表示 2.30 的唯一性（现在取 $\nu = 0 )$）意味着 $a _ { 1 } = \cdots = a _ { n } = 0$。因此 $\nu _ { 1 } , \ldots , \nu _ { n }$ 线性无关，从而是 V 的基。■
 
-A spanning list in a vector space may not be a basis because it is not linearly independent. Our next result says that given any spanning list, some (possibly none) of the vectors in it can be discarded so that the remaining list is linearly independent and still spans the vector space.
+向量空间中的张成列表可能不是基，因为它不是线性无关的。我们的下一个结果表明，给定任意张成列表，可以丢弃其中的某些（也可能没有）向量，使得剩余的列表线性无关并且仍然张成该向量空间。
 
-As an example in the vector space $\mathbf { F } ^ { 2 }$ , if the procedure in the proof below is applied to the list .1; 2/; .3; 6/; .4; 7/; .5; 9/, then the second and fourth vectors will be removed. This leaves .1; 2/; .4; 7/, which is a basis of $\mathbf { F } ^ { 2 }$
+作为向量空间 $\mathbf { F } ^ { 2 }$ 中的一个例子，如果将下面证明中的过程应用于列表 .1; 2/; .3; 6/; .4; 7/; .5; 9/，那么第二个和第四个向量将被移除。这样就剩下 .1; 2/; .4; 7/，它是 $\mathbf { F } ^ { 2 }$ 的一个基
 
-## 2.31 Spanning list contains a basis
+## 2.31 张成列表包含一个基
 
-Every spanning list in a vector space can be reduced to a basis of the vector space.
+向量空间中的每个张成列表都可以缩减为该向量空间的一个基。
 
-Proof Suppose $\nu _ { 1 } , \ldots , \nu _ { n }$ spans V. We want to remove some of the vectors from $\nu _ { 1 } , \ldots , \nu _ { n }$ so that the remaining vectors form a basis of V. We do this through the multi-step process described below.
+证明 假设 $\nu _ { 1 } , \ldots , \nu _ { n }$ 张成 V。我们希望从 $\nu _ { 1 } , \ldots , \nu _ { n }$ 中移除一些向量，使得剩余的向量构成 V 的一个基。我们通过下面描述的多步过程来完成这件事。
 
-Start with B equal to the list $\nu _ { 1 } , \ldots , \nu _ { n }$
+从 B 等于列表 $\nu _ { 1 } , \ldots , \nu _ { n }$ 开始
 
-Step 1
+第 1 步
 
-If $\nu _ { 1 } = 0$ , delete $\nu _ { 1 }$ from B. If $\nu _ { 1 } \neq 0$ , leave B unchanged.
+如果 $\nu _ { 1 } = 0$ ，从 B 中删除 $\nu _ { 1 }$ 。如果 $\nu _ { 1 } \neq 0$ ，保持 B 不变。
 
-Step j
+第 j 步
 
-If $\nu _ { j }$ is in span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ , delete $\nu _ { j }$ from B. If $\nu _ { j }$ is not in span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ , leave B unchanged.
+如果 $\nu _ { j }$ 在 span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ 中，从 B 中删除 $\nu _ { j }$ 。如果 $\nu _ { j }$ 不在 span $\left( \nu _ { 1 } , \ldots , \nu _ { j - 1 } \right)$ 中，保持 B 不变。
 
-Stop the process after step n, getting a list B. This list B spans V because our original list spanned V and we have discarded only vectors that were already in the span of the previous vectors. The process ensures that no vector in B is in the span of the previous ones. Thus B is linearly independent, by the Linear Dependence Lemma (2.21). Hence B is a basis of V. ■
+在第 n 步之后停止该过程，得到一个列表 B。这个列表 B 张成 V，因为我们原来的列表张成 V，而且我们只丢弃了已经在前面的向量的张成中的向量。该过程确保 B 中没有向量在前面的向量的张成中。因此，由线性相关引理 (2.21)，B 是线性无关的。因此 B 是 V 的一个基。■
 
-Our next result, an easy corollary of the previous result, tells us that every finite-dimensional vector space has a basis.
+我们的下一个结果作为上一个结果的简单推论，告诉我们每个有限维向量空间都有基。
 
-## 2.32 Basis of finite-dimensional vector space
+## 2.32 有限维向量空间的基
 
-Every finite-dimensional vector space has a basis.
+每个有限维向量空间都有基。
 
-Proof By definition, a finite-dimensional vector space has a spanning list. The previous result tells us that each spanning list can be reduced to a basis.
+证明 根据定义，有限维向量空间有一个张成列表。上一个结果告诉我们，每个张成列表都可以缩减为基。
 
-Our next result is in some sense a dual of 2.31, which said that every spanning list can be reduced to a basis. Now we show that given any linearly independent list, we can adjoin some additional vectors (this includes the possibility of adjoining no additional vectors) so that the extended list is still linearly independent but also spans the space.
+我们的下一个结果在某种意义上与 2.31 对偶，2.31 说的是每个张成列表都可以缩减为基。现在我们要证明，给定任意线性无关列表，我们可以添加一些额外的向量（这包括不添加任何额外向量的可能情形），使得扩充后的列表仍然线性无关，并且张成该空间。
 
-## 2.33 Linearly independent list extends to a basis
+## 2.33 线性无关列表可扩充为基
 
-Every linearly independent list of vectors in a finite-dimensional vector space can be extended to a basis of the vector space.
+有限维向量空间中的每个线性无关向量列表都可以扩充为该向量空间的基。
 
-Proof Suppose $u _ { 1 } , \ldots , u _ { m }$ is linearly independent in a finite-dimensional vector space V. Let $w _ { 1 } , \ldots , w _ { n }$ be a basis of V. Thus the list
+证明 设 $u _ { 1 } , \ldots , u _ { m }$ 在有限维向量空间 V 中线性无关。设 $w _ { 1 } , \ldots , w _ { n }$ 是 V 的基。于是列表
 
 $$
 u _ {1}, \ldots , u _ {m}, w _ {1}, \ldots , w _ {n}
 $$
 
-spans V. Applying the procedure of the proof of 2.31 to reduce this list to a basis of V produces a basis consisting of the vectors $u _ { 1 } , \ldots , u _ { m }$ (none of the $u ^ { \prime } \mathrm { s }$ get deleted in this procedure because $u _ { 1 } , \ldots , u _ { m }$ is linearly independent) and some of the $w ^ { \prime } \mathbf { s }$ ■
+张成 V。应用 2.31 证明中的过程将该列表缩减为 V 的基，得到一个由向量 $u _ { 1 } , \ldots , u _ { m }$（在此过程中 $u ^ { \prime } \mathrm { s }$ 中没有一个被删除，因为 $u _ { 1 } , \ldots , u _ { m }$ 线性无关）以及 $w ^ { \prime } \mathbf { s }$ 中的某些向量组成的基 ■
 
-As an example in $\mathbf { F } ^ { 3 }$ , suppose we start with the linearly independent list $( 2 , 3 , 4 ) , ( 9 , 6 , 8 )$ . If we take $w _ { 1 } , w _ { 2 } , w _ { 3 }$ in the proof above to be the standard basis of $\mathbf { F } ^ { 3 }$ , then the procedure in the proof above produces the list $( 2 , 3 , 4 ) , ( 9 , 6 , 8 ) , ( 0 , 1 , 0 )$ , which is a basis of $\mathbf { F } ^ { 3 }$
+作为 $\mathbf { F } ^ { 3 }$ 中的一个例子，假设我们从线性无关列表 $( 2 , 3 , 4 ) , ( 9 , 6 , 8 )$ 开始。如果我们在上面的证明中取 $w _ { 1 } , w _ { 2 } , w _ { 3 }$ 为 $\mathbf { F } ^ { 3 }$ 的标准基，那么上面证明中的过程产生列表 $( 2 , 3 , 4 ) , ( 9 , 6 , 8 ) , ( 0 , 1 , 0 )$，它是 $\mathbf { F } ^ { 3 }$ 的一个基。
 
 ```txt
-Using the same basic ideas but considerably more advanced tools, the next result can be proved without the hypothesis that V is finite-dimensional.
+使用相同的基本思想但更为先进的工具，下一个结果可以在不假设 V 是有限维的情况下得到证明。
 ```
 
-As an application of the result above, we now show that every subspace of a finite-dimensional vector space can be paired with another subspace to form a direct sum of the whole space.
+作为上述结果的一个应用，我们现在证明有限维向量空间的每个子空间都可以与另一个子空间配对，以构成整个空间的直和。
 
-## 2.34 Every subspace of V is part of a direct sum equal to V
+## 2.34 V 的每个子空间都是等于 V 的直和的一部分
 
-Suppose V is finite-dimensional and U is a subspace of V. Then there is a subspace W of V such that $V = U \oplus W .$
+假设 V 是有限维的，且 U 是 V 的子空间。那么存在 V 的子空间 W，使得 $V = U \oplus W .$
 
-Proof Because V is finite-dimensional, so is U (see 2.26). Thus there is a basis $u _ { 1 } , \ldots , u _ { m }$ of $U$ (see 2.32). Of course $u _ { 1 } , \ldots , u _ { m }$ is a linearly independent list of vectors in V. Hence this list can be extended to a basis $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$ of V (see 2.33). Let $W = \operatorname { s p a n } ( w _ { 1 } , . . . , w _ { n } )$
+证明 因为 V 是有限维的，所以 U 也是有限维的（见 2.26）。因此存在 $U$ 的一个基 $u _ { 1 } , \ldots , u _ { m }$（见 2.32）。当然，$u _ { 1 } , \ldots , u _ { m }$ 是 V 中的线性无关向量列表。因此，这个列表可以扩展为 V 的一个基 $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$（见 2.33）。令 $W = \operatorname { s p a n } ( w _ { 1 } , . . . , w _ { n } )$
 
-To prove that $V = U \oplus W ,$ by 1.45 we need only show that
+为了证明 $V = U \oplus W ,$，根据 1.45，我们只需证明
 
 $$
 V = U + W \quad \text { and } \quad U \cap W = \{0 \}.
 $$
 
-To prove the first equation above, suppose $\nu \in V .$ Then, because the list $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$ spans V, there exist $a _ { 1 } , \hdots , a _ { m } , b _ { 1 } , \hdots , b _ { n } \in \mathbf { F }$ such that
+为了证明上面的第一个等式，假设 $\nu \in V .$ 那么，因为列表 $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$ 张成 V，存在 $a _ { 1 } , \hdots , a _ { m } , b _ { 1 } , \hdots , b _ { n } \in \mathbf { F }$ 使得
 
 $$
 v = \underbrace {a _ {1} u _ {1} + \cdots + a _ {m} u _ {m}} _ {u} + \underbrace {b _ {1} w _ {1} + \cdots + b _ {n} w _ {n}} _ {w}.
 $$
 
-In other words, we have $\nu = u + w _ { \mathrm { { } } }$ , where $u \in U$ and $w \in W$ are defined as above. Thus $\nu \in U + W ,$ completing the proof that $V = U + W .$
+换言之，我们有 $\nu = u + w _ { \mathrm { { } } }$，其中 $u \in U$ 和 $w \in W$ 如上所定义。因此 $\nu \in U + W ,$，从而完成了 $V = U + W .$ 的证明。
 
-To show that $U \cap W = \{ 0 \}$ , suppose $\nu \in U \cap W .$ . Then there exist scalars $a _ { 1 } , \hdots , a _ { m } , b _ { 1 } , \hdots , b _ { n } \in \mathbf { F }$ such that
+为证明 $U \cap W = \{ 0 \}$，假设 $\nu \in U \cap W .$。则存在标量 $a _ { 1 } , \hdots , a _ { m } , b _ { 1 } , \hdots , b _ { n } \in \mathbf { F }$ 使得
 
 $$
 v = a _ {1} u _ {1} + \dots + a _ {m} u _ {m} = b _ {1} w _ {1} + \dots + b _ {n} w _ {n}.
 $$
 
-Thus
+因此
 
 $$
 a _ {1} u _ {1} + \dots + a _ {m} u _ {m} - b _ {1} w _ {1} - \dots - b _ {n} w _ {n} = 0.
 $$
 
-Because $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$ is linearly independent, this implies that $a _ { 1 } = \cdots = a _ { m } = b _ { 1 } = \cdots = b _ { n } = 0$ . Thus $\nu = 0$ , completing the proof that $U \cap W = \{ 0 \}$ ■
+由于 $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { n }$ 线性无关，这意味着 $a _ { 1 } = \cdots = a _ { m } = b _ { 1 } = \cdots = b _ { n } = 0$。因此 $\nu = 0$，从而完成了 $U \cap W = \{ 0 \}$ 的证明。■
 
-1 Find all vector spaces that have exactly one basis.
+1 找出所有恰好有一个基的向量空间。
 
-2 Verify all the assertions in Example 2.28.
+2 验证例 2.28 中的所有断言。
 
-3 (a) Let U be the subspace of $\mathbf { R } ^ { 5 }$ defined by
+3 (a) 设 U 是 $\mathbf { R } ^ { 5 }$ 中由
 
 $$
 U = \left\{\left(x _ {1}, x _ {2}, x _ {3}, x _ {4}, x _ {5}\right) \in \mathbf {R} ^ {5}: x _ {1} = 3 x _ {2} \text {   and   } x _ {3} = 7 x _ {4} \right\}.
 $$
 
-Find a basis of U.
+定义的子空间。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of $\mathbf { R } ^ { 5 }$
+(b) 将 (a) 中的基扩充为 $\mathbf { R } ^ { 5 }$ 的一个基。
 
-(c) Find a subspace W of $\mathbf { R } ^ { 5 }$ such that $\mathbf { R } ^ { 5 } = U \oplus W .$
+(c) 求 $\mathbf { R } ^ { 5 }$ 的一个子空间 W，使得 $\mathbf { R } ^ { 5 } = U \oplus W .$。
 
-4 (a) Let U be the subspace of $\mathbf { C } ^ { 5 }$ defined by
+4 (a) 设 U 是 $\mathbf { C } ^ { 5 }$ 中由
 
 $$
 U = \left\{\left(z _ {1}, z _ {2}, z _ {3}, z _ {4}, z _ {5}\right) \in \mathbf {C} ^ {5}: 6 z _ {1} = z _ {2} \text {   and   } z _ {3} + 2 z _ {4} + 3 z _ {5} = 0 \right\}.
 $$
 
-Find a basis of U.
+定义的子空间。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of $\mathbf { C } ^ { 5 }$
+(b) 将 (a) 中的基扩充为 $\mathbf { C } ^ { 5 }$ 的一组基
 
-(c) Find a subspace W of $\mathbf { C } ^ { 5 }$ such that $\mathbf { C } ^ { 5 } = U \oplus W .$
+(c) 求 $\mathbf { C } ^ { 5 }$ 的一个子空间 W，使得 $\mathbf { C } ^ { 5 } = U \oplus W .$
 
-Prove or disprove: there exists a basis $p _ { 0 } , p _ { 1 } , p _ { 2 } , p _ { 3 }$ of ${ \mathcal { P } } _ { 3 } ( \mathbf { F } )$ such that none of the polynomials $p _ { 0 } , p _ { 1 } , p _ { 2 } , p _ { 3 }$ has degree 2.
+证明或证伪：存在 ${ \mathcal { P } } _ { 3 } ( \mathbf { F } )$ 的一组基 $p _ { 0 } , p _ { 1 } , p _ { 2 } , p _ { 3 }$，使得多项式 $p _ { 0 } , p _ { 1 } , p _ { 2 } , p _ { 3 }$ 中没有次数为 2 的。
 
-6 Suppose $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ is a basis of V. Prove that
+6 设 $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ 是 V 的一组基。证明
 
 $$
 v _ {1} + v _ {2}, v _ {2} + v _ {3}, v _ {3} + v _ {4}, v _ {4}
 $$
 
-is also a basis of V.
+也是 V 的一组基。
 
-7 Prove or give a counterexample: If $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ is a basis of V and U is a subspace of V such that $\nu _ { 1 } , \nu _ { 2 } \in U$ and $\nu _ { 3 } \notin U$ and $\nu _ { 4 } \notin U ,$ , then $\nu _ { 1 } , \nu _ { 2 }$ is a basis of U.
+7 证明或给出反例：若 $\nu _ { 1 } , \nu _ { 2 } , \nu _ { 3 } , \nu _ { 4 }$ 是 V 的一组基，U 是 V 的子空间，满足 $\nu _ { 1 } , \nu _ { 2 } \in U$ 且 $\nu _ { 3 } \notin U$ 且 $\nu _ { 4 } \notin U ,$，则 $\nu _ { 1 } , \nu _ { 2 }$ 是 U 的一组基。
 
-8 Suppose U and W are subspaces of V such that $V = U \oplus W .$ Suppose also that $u _ { 1 } , \ldots , u _ { m }$ is a basis of U and $w _ { 1 } , \ldots , w _ { n }$ is a basis of W. Prove that
+8 设 U 和 W 是 V 的子空间，满足 $V = U \oplus W .$。又设 $u _ { 1 } , \ldots , u _ { m }$ 是 U 的一组基，$w _ { 1 } , \ldots , w _ { n }$ 是 W 的一组基。证明
 
 $$
 u _ {1}, \ldots , u _ {m}, w _ {1}, \ldots , w _ {n}
 $$
 
-is a basis of V.
+是 V 的一组基。
 
-## 2.C Dimension
+## 2.C 维数
 
-Although we have been discussing finite-dimensional vector spaces, we have not yet defined the dimension of such an object. How should dimension be defined? A reasonable definition should force the dimension of $\mathbf { F } ^ { n }$ to equal n. Notice that the standard basis
+尽管我们一直在讨论有限维向量空间，但尚未定义这类对象的维数。维数应当如何定义？一个合理的定义应当迫使 $\mathbf { F } ^ { n }$ 的维数等于 n。注意到标准基
 
 $$
 (1, 0, \dots , 0), (0, 1, 0, \dots , 0), \dots , (0, \dots , 0, 1)
 $$
 
-of $\mathbf { F } ^ { n }$ has length n. Thus we are tempted to define the dimension as the length of a basis. However, a finite-dimensional vector space in general has many different bases, and our attempted definition makes sense only if all bases in a given vector space have the same length. Fortunately that turns out to be the case, as we now show.
+$\mathbf { F } ^ { n }$ 的长度为 n。因此我们不禁想把维数定义为基的长度。然而，一般的有限维向量空间有许多不同的基，而我们尝试给出的定义只有在给定向量空间的所有基都具有相同长度时才有意义。幸运的是，情况确实如此，正如我们现在所证明的。
 
-## 2.35 Basis length does not depend on basis
+## 2.35 基的长度不依赖于基
 
-Any two bases of a finite-dimensional vector space have the same length.
+有限维向量空间的任意两个基具有相同的长度。
 
-Proof Suppose V is finite-dimensional. Let $B _ { 1 }$ and $B _ { 2 }$ be two bases of $V .$ Then $B _ { 1 }$ is linearly independent in V and $B _ { 2 }$ spans V, so the length of $B _ { 1 }$ is at most the length of $B _ { 2 }$ (by 2.23). Interchanging the roles of $B _ { 1 }$ and $B _ { 2 }$ , we also see that the length of $B _ { 2 }$ is at most the length of $B _ { 1 }$ . Thus the length of $B _ { 1 }$ equals the length of $B _ { 2 }$ , as desired. ■
+证明 假设 V 是有限维的。设 $B _ { 1 }$ 和 $B _ { 2 }$ 是 $V .$ 的两个基。那么 $B _ { 1 }$ 在 V 中线性无关，且 $B _ { 2 }$ 张成 V，所以 $B _ { 1 }$ 的长度至多为 $B _ { 2 }$ 的长度（由 2.23）。交换 $B _ { 1 }$ 和 $B _ { 2 }$ 的角色，我们同样看出 $B _ { 2 }$ 的长度至多为 $B _ { 1 }$ 的长度。因此 $B _ { 1 }$ 的长度等于 $B _ { 2 }$ 的长度，正如所愿。■
 
-Now that we know that any two bases of a finite-dimensional vector space have the same length, we can formally define the dimension of such spaces.
+既然我们知道有限维向量空间的任意两个基具有相同的长度，我们就可以正式定义这类空间的维数。
 
-## 2.36 Definition dimension, dim V
+## 2.36 定义 维数，dim V
 
-\- The dimension of a finite-dimensional vector space is the length of any basis of the vector space.
+- 有限维向量空间的维数是该向量空间的任意一个基的长度。
 
-The dimension of V (if V is finite-dimensional) is denoted by dim V.
+V 的维数（如果 V 是有限维的）记作 dim V。
 
-## 2.37 Example dimensions
+## 2.37 例 维数
 
-\- dim $\mathbf { F } ^ { n } = n$ because the standard basis of $\mathbf { F } ^ { n }$ has length n.
+- dim $\mathbf { F } ^ { n } = n$，因为 $\mathbf { F } ^ { n }$ 的标准基的长度为 n。
 
-\- dim $\mathscr { P } _ { m } ( { \bf F } ) = m + 1$ because the basis 1; $z , \ldots , z ^ { m }$ of ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ has length $m + 1$
+- dim $\mathscr { P } _ { m } ( { \bf F } ) = m + 1$，因为 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 的基 1; $z , \ldots , z ^ { m }$ 的长度为 $m + 1$
 
-Every subspace of a finite-dimensional vector space is finite-dimensional (by 2.26) and so has a dimension. The next result gives the expected inequality about the dimension of a subspace.
+有限维向量空间的每个子空间都是有限维的（由 2.26），因而具有维数。下一个结果给出了关于子空间维数的预期不等式。
 
-## 2.38 Dimension of a subspace
+## 2.38 子空间的维数
 
-If V is finite-dimensional and U is a subspace of V, then dim $U \leq \dim V .$
+若 V 是有限维的且 U 是 V 的子空间，则 dim $U \leq \dim V .$
 
-Proof Suppose V is finite-dimensional and U is a subspace of V. Think of a basis of U as a linearly independent list in V, and think of a basis of V as a spanning list in V. Now use 2.23 to conclude that dim $U \leq \dim V .$ ■
+证明 假设 V 是有限维的且 U 是 V 的子空间。把 U 的一个基看作 V 中的线性无关列表，把 V 的一个基看作 V 中的张成列表。现在使用 2.23 得出结论：dim $U \leq \dim V .$ ■
 
-To check that a list of vectors in V is a basis of $V ,$ we must, according to the definition, show that the list in question satisfies two properties: it must be linearly independent and it must span V. The next two results show that if the list in question has the right length, then we need only check that it satisfies one of the two required properties. First we prove that every linearly independent list with the right length is a basis.
+要检验 V 中的一个向量列表是 $V ,$ 的基，根据定义，我们必须证明该列表满足两个性质：它必须是线性无关的，并且它必须张成 V。接下来的两个结果表明，如果该列表具有正确的长度，那么我们只需检验它满足两个所需性质中的一个。首先我们证明每个具有正确长度的线性无关列表都是基。
 
-The real vector space $\mathbf { R } ^ { 2 }$ has dimension 2; the complex vector space C has dimension 1. As sets, $\mathbf { R } ^ { 2 }$ can be identified with C (and addition is the same on both spaces, as is scalar multiplication by real numbers). Thus when we talk about the dimension ofa vector space, the role played by the choice of F cannot be neglected.
+实向量空间 $\mathbf { R } ^ { 2 }$ 的维数为 2；复向量空间 C 的维数为 1。作为集合，$\mathbf { R } ^ { 2 }$ 可以与 C 等同（并且两个空间上的加法相同，实数标量乘法也相同）。因此，当我们谈论向量空间的维数时，F 的选择所起的作用不可忽视。
 
-## 2.39 Linearly independent list of the right length is a basis
+## 2.39 具有正确长度的线性无关列表是基
 
-Suppose V is finite-dimensional. Then every linearly independent list of vectors in V with length dim V is a basis of V.
+假设 V 是有限维的。那么 V 中每个长度为 dim V 的线性无关向量列表都是 V 的基。
 
-Proof Suppose dim $V = n$ and $\nu _ { 1 } , \ldots , \nu _ { n }$ is linearly independent in V. The list $\nu _ { 1 } , \ldots , \nu _ { n }$ can be extended to a basis of V (by 2.33). However, every basis of V has length n, so in this case the extension is the trivial one, meaning that no elements are adjoined to $\nu _ { 1 } , \ldots , \nu _ { n }$ . In other words, $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of $V ,$ as desired. ■
+证明 假设 dim $V = n$ 且 $\nu _ { 1 } , \ldots , \nu _ { n }$ 在 V 中线性无关。列表 $\nu _ { 1 } , \ldots , \nu _ { n }$ 可以扩充为 V 的一个基（由 2.33）。然而，V 的每个基的长度都是 n，所以在这种情况下扩充是平凡的，意思是没有任何元素被添加到 $\nu _ { 1 } , \ldots , \nu _ { n }$ 中。换言之，$\nu _ { 1 } , \ldots , \nu _ { n }$ 是 $V ,$ 的基，正如所愿。■
 
-## 2.40 Example Show that the list .5; 7/; .4; 3/ is a basis of $\mathbf { F } ^ { 2 }$ .
+## 2.40 例 证明列表 .5; 7/; .4; 3/ 是 $\mathbf { F } ^ { 2 }$ 的一个基。
 
-Solution This list of two vectors in $\mathbf { F } ^ { 2 }$ is obviously linearly independent (because neither vector is a scalar multiple of the other). Note that $\mathbf { F } ^ { 2 }$ has dimension 2. Thus 2.39 implies that the linearly independent list .5; 7/; .4; 3/ of length 2 is a basis of $\mathbf { F } ^ { 2 }$ (we do not need to bother checking that it spans $\mathbf { F } ^ { 2 } )$ .
+解 $\mathbf { F } ^ { 2 }$ 中这个由两个向量组成的列表显然是线性无关的（因为两个向量都不是另一个的标量倍）。注意 $\mathbf { F } ^ { 2 }$ 的维数为 2。因此 2.39 蕴含长度为 2 的线性无关列表 .5; 7/; .4; 3/ 是 $\mathbf { F } ^ { 2 }$ 的一个基（我们不需要费心检验它张成 $\mathbf { F } ^ { 2 } )$）。
 
-2.41 Example Show that 1; $( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ is a basis of the subspace U of ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ defined by
+2.41 例 证明 1; $( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ 是 ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ 的子空间 U 的一个基，其中 U 定义为
 
 $$
 U = \{p \in \mathcal {P} _ {3} (\mathbf {R}): p ^ {\prime} (5) = 0 \}.
 $$
 
-Solution Clearly each of the polynomials 1, $( x - 5 ) ^ { 2 }$ , and $( x - 5 ) ^ { 3 }$ is in U. Suppose a; $b , c \in \mathbf { R }$ and
+解 显然多项式 1、$( x - 5 ) ^ { 2 }$ 和 $( x - 5 ) ^ { 3 }$ 中的每一个都在 U 中。假设 a; $b , c \in \mathbf { R }$ 且
 
 $$
 a + b (x - 5) ^ {2} + c (x - 5) ^ {3} = 0
 $$
 
-for every $x \in \mathbf { R }$ . Without explicitly expanding the left side of the equation above, we can see that the left side has a $c x ^ { 3 }$ term. Because the right side has no $x ^ { 3 }$ term, this implies that $c = 0$ . Because $c = 0$ , we see that the left side has a $b x ^ { 2 }$ term, which implies that $b = 0$ . Because $b = c = 0$ , we can also conclude that $a = 0$
+对每个 $x \in \mathbf { R }$ 成立。无需显式展开上面等式左侧，我们就能看出左侧有一个 $c x ^ { 3 }$ 项。因为右侧没有 $x ^ { 3 }$ 项，这蕴含 $c = 0$。因为 $c = 0$，我们看到左侧有一个 $b x ^ { 2 }$ 项，这蕴含 $b = 0$。因为 $b = c = 0$，我们还能推出 $a = 0$。
 
-Thus the equation above implies that $a = b = c = 0$ . Hence the list $1 , ( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ is linearly independent in U.
+因此上面的等式蕴含 $a = b = c = 0$。于是列表 $1 , ( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ 在 U 中线性无关。
 
-Thus dim $U \ \geq \ 3$ . Because U is a subspace of ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ , we know that dim $U \le \dim \mathcal { P } _ { 3 } ( \mathbf { R } ) = 4 ( \mathrm { b y } 2 . 3 8 )$ . However, dim U cannot equal 4, because otherwise when we extend a basis of U to a basis of ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ we would get a list with length greater than 4. Hence dim $U = 3$ . Thus 2.39 implies that the linearly independent list 1; $( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ is a basis of U.
+因此 dim $U \ \geq \ 3$ 。因为 U 是 ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ 的子空间，我们知道 dim $U \le \dim \mathcal { P } _ { 3 } ( \mathbf { R } ) = 4 ( \mathrm { b y } 2 . 3 8 )$ 。然而，dim U 不能等于 4，因为否则当我们将 U 的一个基扩充为 ${ \mathcal { P } } _ { 3 } ( \mathbf { R } )$ 的一个基时，我们会得到一个长度大于 4 的列表。因此 dim $U = 3$ 。于是 2.39 表明线性无关列表 1; $( x - 5 ) ^ { 2 } , ( x - 5 ) ^ { 3 }$ 是 U 的一个基。
 
-Now we prove that a spanning list with the right length is a basis.
+现在我们证明，长度合适的张成列表是一个基。
 
-## 2.42 Spanning list of the right length is a basis
+## 2.42 长度合适的张成列表是基
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-Suppose $V$ is finite-dimensional. Then every spanning list of vectors in $V$ with length $\dim V$ is a basis of $V$.
+假设 $V$ 是有限维的。那么 $V$ 中任意长度为 $\dim V$ 的张成向量列表都是 $V$ 的一个基。
 </div>
 
-Proof Suppose dim $V = n$ and $\nu _ { 1 } , \ldots , \nu _ { n }$ spans V. The list $\nu _ { 1 } , \ldots , \nu _ { n }$ can be reduced to a basis of V (by 2.31). However, every basis of V has length n, so in this case the reduction is the trivial one, meaning that no elements are deleted from $\nu _ { 1 } , \ldots , \nu _ { n }$ . In other words, $\nu _ { 1 } , \ldots , \nu _ { n }$ is a basis of V, as desired. ■
+证明 假设 dim $V = n$ 且 $\nu _ { 1 } , \ldots , \nu _ { n }$ 张成 V。列表 $\nu _ { 1 } , \ldots , \nu _ { n }$ 可以约化为 V 的一个基（由 2.31）。然而，V 的每个基的长度都是 n，所以在这种情况下约化是平凡的，这意味着没有从 $\nu _ { 1 } , \ldots , \nu _ { n }$ 中删除任何元素。换句话说，$\nu _ { 1 } , \ldots , \nu _ { n }$ 是 V 的一个基，正如所愿。■
 
-The next result gives a formula for the dimension of the sum of two subspaces of a finite-dimensional vector space. This formula is analogous to a familiar counting formula: the number of elements in the union of two finite sets equals the number of elements in the first set, plus the number of elements in the second set, minus the number of elements in the intersection of the two sets.
+下一个结果给出了有限维向量空间中两个子空间之和的维数公式。这个公式类似于一个熟悉的计数公式：两个有限集合的并集中的元素个数等于第一个集合中的元素个数，加上第二个集合中的元素个数，减去两个集合的交集中的元素个数。
 
-## 2.43 Dimension of a sum
+## 2.43 和的维数
 
-If $U _ { 1 }$ and $U _ { 2 }$ are subspaces of a finite-dimensional vector space, then
+如果 $U _ { 1 }$ 和 $U _ { 2 }$ 是有限维向量空间的子空间，那么
 
 $$
 \dim (U _ {1} + U _ {2}) = \dim U _ {1} + \dim U _ {2} - \dim (U _ {1} \cap U _ {2}).
 $$
 
-Proof Let $u _ { 1 } , \ldots , u _ { m }$ be a basis of $U _ { 1 } \cap U _ { 2 }$ ; thus dim $( U _ { 1 } \cap U _ { 2 } ) = m$ . Because $u _ { 1 } , \ldots , u _ { m }$ is a basis of $U _ { 1 } \cap U _ { 2 }$ , it is linearly independent in $U _ { 1 }$ Hence this list can be extended to a basis $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { j }$ of $U _ { 1 }$ (by 2.33). Thus dim $U _ { 1 } ~ = ~ m + j$ . Also extend $u _ { 1 } , \ldots , u _ { m }$ to a basis $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { k }$ of $U _ { 2 }$ ; thus dim $U _ { 2 } = m + k$
+证明 设 $u _ { 1 } , \ldots , u _ { m }$ 是 $U _ { 1 } \cap U _ { 2 }$ 的一组基；因此 dim $( U _ { 1 } \cap U _ { 2 } ) = m$。因为 $u _ { 1 } , \ldots , u _ { m }$ 是 $U _ { 1 } \cap U _ { 2 }$ 的一组基，所以它在 $U _ { 1 }$ 中线性无关。因此这个列表可以扩充为 $U _ { 1 }$ 的一组基 $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { j }$（由 2.33）。于是 dim $U _ { 1 } ~ = ~ m + j$。同样，将 $u _ { 1 } , \ldots , u _ { m }$ 扩充为 $U _ { 2 }$ 的一组基 $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { k }$；因此 dim $U _ { 2 } = m + k$
 
-We will show that
+我们将证明
 
 $$
 u _ {1}, \ldots , u _ {m}, v _ {1}, \ldots , v _ {j}, w _ {1}, \ldots , w _ {k}
 $$
 
-is a basis of $U _ { 1 } + U _ { 2 }$ . This will complete the proof, because then we will have
+是 $U _ { 1 } + U _ { 2 }$ 的一组基。这将完成证明，因为届时我们将有
 
 $$
 \begin{array}{r l} \dim (U _ {1} + U _ {2}) & = m + j + k \\ & = (m + j) + (m + k) - m \\ & = \dim U _ {1} + \dim U _ {2} - \dim (U _ {1} \cap U _ {2}). \end{array}
 $$
 
-Clearly $\operatorname { s p a n } ( u _ { 1 } , \dots , u _ { m } , \nu _ { 1 } , \dots , \nu _ { j } , w _ { 1 } , \dots , w _ { k } )$ contains $U _ { 1 }$ and $U _ { 2 }$ and hence equals $U _ { 1 } + U _ { 2 }$ . So to show that this list is a basis of $U _ { 1 } + U _ { 2 }$ we need only show that it is linearly independent. To prove this, suppose
+显然 $\operatorname { s p a n } ( u _ { 1 } , \dots , u _ { m } , \nu _ { 1 } , \dots , \nu _ { j } , w _ { 1 } , \dots , w _ { k } )$ 包含 $U _ { 1 }$ 和 $U _ { 2 }$，因而等于 $U _ { 1 } + U _ { 2 }$。所以，为了证明这个列表是 $U _ { 1 } + U _ { 2 }$ 的一组基，我们只需证明它线性无关。为此，假设
 
 $$
 a _ {1} u _ {1} + \dots + a _ {m} u _ {m} + b _ {1} v _ {1} + \dots + b _ {j} v _ {j} + c _ {1} w _ {1} + \dots + c _ {k} w _ {k} = 0,
 $$
 
-where all the $a ^ { \prime } \mathrm { s } , b ^ { \prime } \mathrm { s }$ , and $c \mathrm { { ' s } }$ are scalars. We need to prove that all the $\boldsymbol { a } ^ { \prime } \mathbf { s } ,$ , $b ^ { \prime } \mathbf { s }$ , and $c \mathrm { { ' s } }$ equal 0. The equation above can be rewritten as
+其中所有 $a ^ { \prime } \mathrm { s } , b ^ { \prime } \mathrm { s }$ 和 $c \mathrm { { ' s } }$ 都是标量。我们需要证明所有 $\boldsymbol { a } ^ { \prime } \mathbf { s } ,$、$b ^ { \prime } \mathbf { s }$ 和 $c \mathrm { { ' s } }$ 都等于 0。上面的等式可以改写为
 
 $$
 c _ {1} w _ {1} + \dots + c _ {k} w _ {k} = - a _ {1} u _ {1} - \dots - a _ {m} u _ {m} - b _ {1} v _ {1} - \dots - b _ {j} v _ {j},
 $$
 
-which shows that $c _ { 1 } w _ { 1 } + \cdots + c _ { k } w _ { k } \in U _ { 1 }$ . All the $w \mathbf { \bar { s } }$ are in $U _ { 2 }$ , so this implies that $c _ { 1 } w _ { 1 } + \cdots + c _ { k } w _ { k } \in U _ { 1 } \cap U _ { 2 }$ . Because $u _ { 1 } , \ldots , u _ { m }$ is a basis of $U _ { 1 } \cap U _ { 2 }$ , we can write
+这表明 $c _ { 1 } w _ { 1 } + \cdots + c _ { k } w _ { k } \in U _ { 1 }$。所有 $w \mathbf { \bar { s } }$ 都在 $U _ { 2 }$ 中，因此这意味着 $c _ { 1 } w _ { 1 } + \cdots + c _ { k } w _ { k } \in U _ { 1 } \cap U _ { 2 }$。因为 $u _ { 1 } , \ldots , u _ { m }$ 是 $U _ { 1 } \cap U _ { 2 }$ 的一组基，我们可以写成
 
 $$
 c _ {1} w _ {1} + \dots + c _ {k} w _ {k} = d _ {1} u _ {1} + \dots + d _ {m} u _ {m}
 $$
 
-for some choice of scalars $d _ { 1 } , \ldots , d _ { m }$ . But $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { k }$ is linearly independent, so the last equation implies that all the $c \mathrm { { ' s } }$ (and $d \mathbf { \hat { s } } )$ equal 0. Thus our original equation involving the $a ^ { \prime } \mathbf { s } , b ^ { \prime } \mathbf { s } .$ , and $c \mathrm { { ' s } }$ becomes
+其中标量 $d _ { 1 } , \ldots , d _ { m }$ 的选取是任意的。但 $u _ { 1 } , \ldots , u _ { m } , w _ { 1 } , \ldots , w _ { k }$ 是线性无关的，所以最后一个等式意味着所有 $c \mathrm { { ' s } }$（以及 $d \mathbf { \hat { s } } )$ 都等于 0。于是我们原先涉及 $a ^ { \prime } \mathbf { s } , b ^ { \prime } \mathbf { s } .$ 和 $c \mathrm { { ' s } }$ 的等式变为
 
 $$
 a _ {1} u _ {1} + \dots + a _ {m} u _ {m} + b _ {1} v _ {1} + \dots + b _ {j} v _ {j} = 0.
 $$
 
-Because the list $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { j }$ is linearly independent, this equation implies that all the $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ and $b '$ s are 0. We now know that all the $a ^ { \prime } \mathrm { s } , b ^ { \prime } \mathrm { s }$ , and $_ { c } \mathrm { { ' } }$ s equal $0 ,$ as desired. ■
+因为列表 $u _ { 1 } , \ldots , u _ { m } , \nu _ { 1 } , \ldots , \nu _ { j }$ 是线性无关的，这个等式意味着所有 $\boldsymbol { a } ^ { \prime } \boldsymbol { \mathrm { s } }$ 和 $b '$ 都等于 0。我们现在知道所有 $a ^ { \prime } \mathrm { s } , b ^ { \prime } \mathrm { s }$ 和 $_ { c } \mathrm { { ' } }$ 都等于 $0 ,$，正如所要求的那样。■
 
-## EXERCISES 2.C
+## 习题 2.C
 
-1 Suppose V is finite-dimensional and U is a subspace of V such that dim $U = \dim V .$ Prove that $U = V .$
+1 设 V 是有限维的，U 是 V 的子空间，且 dim $U = \dim V .$。证明 $U = V .$
 
-2 Show that the subspaces of $\mathbf { R } ^ { 2 }$ are precisely f0g, ${ \bf R } ^ { 2 }$ , and all lines in ${ \bf R } ^ { 2 }$ through the origin.
+2 证明 $\mathbf { R } ^ { 2 }$ 的子空间恰为 f0g、${ \bf R } ^ { 2 }$ 以及 ${ \bf R } ^ { 2 }$ 中所有过原点的直线。
 
-3 Show that the subspaces of $\mathbf { R } ^ { 3 }$ are precisely f0g, ${ \mathbf { R } } ^ { 3 }$ , all lines in $\mathbf { R } ^ { 3 }$ through the origin, and all planes in $\mathbf { R } ^ { 3 }$ through the origin.
+3 证明 $\mathbf { R } ^ { 3 }$ 的子空间恰为 f0g、${ \mathbf { R } } ^ { 3 }$、$\mathbf { R } ^ { 3 }$ 中所有过原点的直线以及 $\mathbf { R } ^ { 3 }$ 中所有过原点的平面。
 
-4 (a) Let $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { F } ) : p ( 6 ) = 0 \}$ . Find a basis of U.
+4 (a) 设 $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { F } ) : p ( 6 ) = 0 \}$。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+(b) 把 (a) 中的基扩充为 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个基。
 
-(c) Find a subspace W of $\mathcal { P } _ { 4 } ( \mathbf { F } )$ such that ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
+(c) 求 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个子空间 W，使得 ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
 
-5 (a) Let $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { R } ) : p ^ { \prime \prime } ( 6 ) = 0 \}$ . Find a basis of U.
+5 (a) 设 $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { R } ) : p ^ { \prime \prime } ( 6 ) = 0 \}$。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$
+(b) 把 (a) 中的基扩充为 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ 的一个基。
 
-(c) Find a subspace W of ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ such that ${ \mathcal { P } } _ { 4 } ( \mathbf { R } ) = U \oplus W .$
+(c) 求 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ 的一个子空间 W，使得 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } ) = U \oplus W .$
 
-6 (a) Let $U = \{ p \in \mathcal { P } _ { 4 } ( \mathbf { F } ) : p ( 2 ) = p ( 5 ) \}$ . Find a basis of U.
+6 (a) 设 $U = \{ p \in \mathcal { P } _ { 4 } ( \mathbf { F } ) : p ( 2 ) = p ( 5 ) \}$。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+(b) 把 (a) 中的基扩充为 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个基。
 
-(c) Find a subspace W of $\mathcal { P } _ { 4 } ( \mathbf { F } )$ such that ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
+(c) 求 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个子空间 W，使得 ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
 
-7 (a) Let $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { F } ) : p ( 2 ) = p ( 5 ) = p ( 6 ) \}$ . Find a basis of U.
+7 (a) 设 $U = \{ p \in { \mathcal { P } } _ { 4 } ( \mathbf { F } ) : p ( 2 ) = p ( 5 ) = p ( 6 ) \}$。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of $\mathcal { P } _ { 4 } ( \mathbf { F } )$
+(b) 把 (a) 中的基扩充为 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个基。
 
-(c) Find a subspace W of $\mathcal { P } _ { 4 } ( \mathbf { F } )$ such that ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
+(c) 求 $\mathcal { P } _ { 4 } ( \mathbf { F } )$ 的一个子空间 W，使得 ${ \mathcal { P } } _ { 4 } ( \mathbf { F } ) = U \oplus W .$
 
-8 (a) Let $U = \{ p \in \mathcal { P } _ { 4 } ( \mathbf { R } ) : \textstyle \int _ { - 1 } ^ { 1 } p = 0 \}$ . Find a basis of U.
+8 (a) 设 $U = \{ p \in \mathcal { P } _ { 4 } ( \mathbf { R } ) : \textstyle \int _ { - 1 } ^ { 1 } p = 0 \}$。求 U 的一个基。
 
-(b) Extend the basis in part (a) to a basis of ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$
+(b) 将 (a) 中的基扩充为 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ 的一个基。
 
-(c) Find a subspace W of ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ such that ${ \mathcal { P } } _ { 4 } ( \mathbf { R } ) = U \oplus W .$
+(c) 求 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } )$ 的一个子空间 W，使得 ${ \mathcal { P } } _ { 4 } ( \mathbf { R } ) = U \oplus W .$
 
-9 Suppose $\nu _ { 1 } , \ldots , \nu _ { m }$ is linearly independent in V and $w \in V .$ . Prove that
+9 设 $\nu _ { 1 } , \ldots , \nu _ { m }$ 在 V 中线性无关，且 $w \in V .$。证明
 
-dim span.v1 C w; : : : ; vm C w/  m <sub></sub> 1:
+dim span.v1 C w; : : : ; vm C w/  m − 1:
 
-10 Suppose $p _ { 0 } , p _ { 1 } , \dotsc , p _ { m } \in { \mathcal { P } } ( \mathbf { F } )$ are such that each $p _ { j }$ has degree j . Prove that $p _ { 0 } , p _ { 1 } , \dotsc , p _ { m }$ is a basis of ${ \mathcal { P } } _ { m } ( \mathbf { F } )$
+10 设 $p _ { 0 } , p _ { 1 } , \dotsc , p _ { m } \in { \mathcal { P } } ( \mathbf { F } )$ 满足每个 $p _ { j }$ 的次数为 j。证明 $p _ { 0 } , p _ { 1 } , \dotsc , p _ { m }$ 是 ${ \mathcal { P } } _ { m } ( \mathbf { F } )$ 的一个基。
 
-11 Suppose that U and W are subspaces of $\mathbf { R } ^ { 8 }$ such that dim $U \ = \ 3$ dim $W = 5$ , and $U + W = \mathbf { R } ^ { 8 }$ . Prove that $\mathbf { R } ^ { 8 } = U \oplus W .$
+11 设 U 和 W 是 $\mathbf { R } ^ { 8 }$ 的子空间，满足 dim $U \ = \ 3$ dim $W = 5$，且 $U + W = \mathbf { R } ^ { 8 }$。证明 $\mathbf { R } ^ { 8 } = U \oplus W .$
 
-Suppose U and W are both five-dimensional subspaces of $\mathbf { R } ^ { 9 }$ . Prove that $U \cap W \neq \{ 0 \}$
+设 U 和 W 都是 $\mathbf { R } ^ { 9 }$ 的五维子空间。证明 $U \cap W \neq \{ 0 \}$
 
-Suppose U and W are both 4-dimensional subspaces of $\mathbf { C } ^ { 6 }$ . Prove that there exist two vectors in $U \cap W$ such that neither of these vectors is a scalar multiple of the other.
+设 U 和 W 都是 $\mathbf { C } ^ { 6 }$ 的四维子空间。证明存在 $U \cap W$ 中的两个向量，使得这两个向量中任何一个都不是另一个的标量倍。
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are finite-dimensional subspaces of V. Prove that $U _ { 1 } + \cdots + U _ { m }$ is finite-dimensional and
+设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的有限维子空间。证明 $U _ { 1 } + \cdots + U _ { m }$ 是有限维的，且
 
 $$
 \dim (U _ {1} + \dots + U _ {m}) \leq \dim U _ {1} + \dots + \dim U _ {m}.
 $$
 
-Suppose V is finite-dimensional, with dim $V = n \geq 1$ . Prove that there exist 1-dimensional subspaces $U _ { 1 } , \dots , U _ { n }$ of V such that
+设 V 是有限维的，且 dim $V = n \geq 1$ 。证明存在 V 的 1 维子空间 $U _ { 1 } , \dots , U _ { n }$ 使得
 
 $$
 V = U _ {1} \oplus \dots \oplus U _ {n}.
 $$
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are finite-dimensional subspaces of V such that $U _ { 1 } + \cdots + U _ { m }$ is a direct sum. Prove that $U _ { 1 } \oplus \cdots \oplus U _ { m }$ is finitedimensional and
+设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的有限维子空间，使得 $U _ { 1 } + \cdots + U _ { m }$ 是直和。证明 $U _ { 1 } \oplus \cdots \oplus U _ { m }$ 是有限维的，并且
 
 $$
 \dim U _ {1} \oplus \dots \oplus U _ {m} = \dim U _ {1} + \dots + \dim U _ {m}.
 $$
 
-[The exercise above deepens the analogy between direct sums of subspaces and disjoint unions ofsubsets. Specifically, compare this exercise to thefollowing obvious statement: ifa set is written as a disjoint union offinite subsets, then the number ofelements in the set equals the sum of the numbers ofelements in the disjoint subsets.]
+[上面的练习加深了子空间的直和与子集的不交并之间的类比。具体来说，把这个练习与下面这个显然的陈述作比较：如果一个集合被写成有限个子集的不交并，那么这个集合中元素的个数等于各个不交子集中元素个数之和。]
 
-17 You might guess, by analogy with the formula for the number of elements in the union of three subsets of a finite set, that if $U _ { 1 } , U _ { 2 } , U _ { 3 }$ are subspaces of a finite-dimensional vector space, then
+17 你可能会类比有限集合的三个子集的并的元素个数公式，猜测如果 $U _ { 1 } , U _ { 2 } , U _ { 3 }$ 是有限维向量空间的子空间，那么
 
 $$
 \begin{array}{l} \dim (U _ {1} + U _ {2} + U _ {3}) \\ \qquad = \dim U _ {1} + \dim U _ {2} + \dim U _ {3} \\ \qquad - \dim (U _ {1} \cap U _ {2}) - \dim (U _ {1} \cap U _ {3}) - \dim (U _ {2} \cap U _ {3}) \\ \qquad + \dim (U _ {1} \cap U _ {2} \cap U _ {3}). \end{array}
 $$
 
-Prove this or give a counterexample.
+证明这一点，或者给出一个反例。
 
 ![](/images/a5d9b96980ea7ca97f7606a24945cf782c70ab64b1000f1fe841800f50329d21.jpg)
 
 ![](/images/eed98070e235f4d89188a23e520f882da6cd8f600c08d22d9c1c858f1bcd740d.jpg)  
-German mathematician Carl Friedrich Gauss (1777–1855), who in 1809 published a methodfor solving systems oflinear equations. This method, now called Gaussian elimination, was also used in a Chinese book published over 1600 years earlier.
+德国数学家卡尔·弗里德里希·高斯（1777–1855）于 1809 年发表了一种解线性方程组的方法。这个方法现在称为高斯消元法，在早于 1600 多年前出版的一本中文书中也使用过。

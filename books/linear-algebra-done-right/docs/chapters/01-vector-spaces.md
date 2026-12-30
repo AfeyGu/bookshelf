@@ -1,629 +1,630 @@
-# Vector Spaces
+# 第 1 章 向量空间
 
-Linear algebra is the study of linear maps on finite-dimensional vector spaces. Eventually we will learn what all these terms mean. In this chapter we will define vector spaces and discuss their elementary properties.
+线性代数是研究有限维向量空间上的线性映射的学科。最终我们将了解所有这些术语的含义。在本章中，我们将定义向量空间并讨论它们的基本性质。
 
-In linear algebra, better theorems and more insight emerge if complex numbers are investigated along with real numbers. Thus we will begin by introducing the complex numbers and their basic properties.
+在线性代数中，如果与实数一起研究复数，就会产生更好的定理和更深刻的洞见。因此，我们将首先介绍复数及其基本性质。
 
-We will generalize the examples of a plane and ordinary space to R<sup>n</sup> and C<sup>n</sup>, which we then will generalize to the notion of a vector space. The elementary properties of a vector space will already seem familiar to you.
+我们将把平面和普通空间的例子推广到 R<sup>n</sup> 和 C<sup>n</sup>，然后再将其推广到向量空间的概念。向量空间的基本性质对你来说应该已经显得熟悉了。
 
-Then our next topic will be subspaces, which play a role for vector spaces analogous to the role played by subsets for sets. Finally, we will look at sums of subspaces (analogous to unions of subsets) and direct sums of subspaces (analogous to unions of disjoint sets).
+接下来我们的主题将是子空间，它在向量空间中所起的作用类似于子集对集合所起的作用。最后，我们将考察子空间的和（类似于子集的并）以及子空间的直和（类似于不相交集合的并）。
 
-## LEARNING OBJECTIVES FOR THIS CHAPTER
+## 本章学习目标
 
-basic properties of the complex numbers
+复数的基本性质
 
-R<sup>n</sup> and C<sup>n</sup>
+R<sup>n</sup> 和 C<sup>n</sup>
 
-vector spaces
+向量空间
 
-subspaces
+子空间
 
-sums and direct sums of subspaces
+子空间的和与直和
 
-## 1.A R<sup>n</sup> and C<sup>n</sup>
+## 1.A R<sup>n</sup> 和 C<sup>n</sup>
 
-## Complex Numbers
+## 复数
 
-You should already be familiar with basic properties of the set R of real numbers. Complex numbers were invented so that we can take square roots of negative numbers. The idea is to assume we have a square root of 1, denoted i, that obeys the usual rules of arithmetic. Here are the formal definitions:
+你应该已经熟悉实数集 R 的基本性质。复数是为了能够对负数开平方而发明的。其想法是假设我们有一个 1 的平方根，记作 i，它服从通常的算术规则。以下是形式化定义：
 
-## 1.1 Definition complex numbers
+## 1.1 定义 复数
 
-A complex number is an ordered pair $( a , b )$ , where $a , b \in \mathbf { R }$ , but we will write this as $a + b i$
+复数是一个有序对 $( a , b )$，其中 $a , b \in \mathbf { R }$，但我们将把它写作 $a + b i$
 
-\- The set of all complex numbers is denoted by C:
+- 所有复数的集合记作 C：
 
 $$
 \mathbf {C} = \{a + b i: a, b \in \mathbf {R} \}.
 $$
 
-<sub>-</sub> Addition and multiplication on C are defined by
+- C 上的加法和乘法定义为
 
 $$
 \begin{array}{c} (a + b i) + (c + d i) = (a + c) + (b + d) i, \\ (a + b i) (c + d i) = (a c - b d) + (a d + b c) i; \end{array}
 $$
 
-here $a , b , c , d \in \mathbf { R }$
+这里 $a , b , c , d \in \mathbf { R }$
 
-If $a \in \mathbf { R }$ , we identify $a + 0 i$ with the real number a. Thus we can think of R as a subset of C. We also usually write $0 + b i$ as just bi, and we usually write $0 + 1 i$ as just i .
+如果 $a \in \mathbf { R }$，我们将 $a + 0 i$ 与实数 a 等同。因此我们可以把 R 看作 C 的子集。我们也通常将 $0 + b i$ 简写为 bi，并且通常将 $0 + 1 i$ 简写为 i。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-The symbol $i$ was first used to denote $\sqrt{-1}$ by Swiss mathematician Leonhard Euler in 1777.
+符号 $i$ 最早由瑞士数学家 Leonhard Euler 于 1777 年用来表示 $\sqrt{-1}$。
 </div>
 
-Using multiplication as defined above, you should verify that $i ^ { 2 } = - 1$ Do not memorize the formula for the product of two complex numbers; you can always rederive it by recalling that $i ^ { 2 } = - 1$ and then using the usual rules of arithmetic (as given by 1.3).
+使用上面定义的乘法，你应该验证 $i ^ { 2 } = - 1$ 不要死记两个复数乘积的公式；你总可以通过回忆 $i ^ { 2 } = - 1$ 然后使用通常的算术规则（如 1.3 所给出的）来重新推导它。
 
-## 1.2 Example Evaluate $( 2 + 3 i ) ( 4 + 5 i )$
+## 1.2 例 计算 $( 2 + 3 i ) ( 4 + 5 i )$
 
-Solution
+解
 
 $$
 \begin{array}{r l} (2 + 3 i) (4 + 5 i) & = 2 \cdot 4 + 2 \cdot (5 i) + (3 i) \cdot 4 + (3 i) (5 i) \\ & = 8 + 1 0 i + 1 2 i - 1 5 \\ & = - 7 + 2 2 i \end{array}
 $$
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-1.3 Properties of complex arithmetic
+1.3 复数算术的性质
 
-commutativity
-    $\alpha + \beta = \beta + \alpha$  and  $\alpha\beta = \beta\alpha$  for all  $\alpha, \beta \in C$ ;
+交换律
+    $\alpha + \beta = \beta + \alpha$ 和 $\alpha\beta = \beta\alpha$ 对所有 $\alpha, \beta \in C$；
 
-associativity
-    $(\alpha + \beta) + \lambda = \alpha + (\beta + \lambda)$  and  $(\alpha\beta)\lambda = \alpha(\beta\lambda)$  for all  $\alpha, \beta, \lambda \in C$ ;
+结合律
+    $(\alpha + \beta) + \lambda = \alpha + (\beta + \lambda)$ 和 $(\alpha\beta)\lambda = \alpha(\beta\lambda)$ 对所有 $\alpha, \beta, \lambda \in C$；
 
-identities
-    $\lambda + 0 = \lambda$  and  $\lambda1 = \lambda$  for all  $\lambda \in C$ ;
+单位元
+    $\lambda + 0 = \lambda$ 和 $\lambda1 = \lambda$ 对所有 $\lambda \in C$；
 
-additive inverse
-    for every  $\alpha \in C$ , there exists a unique  $\beta \in C$  such that  $\alpha + \beta = 0$ ;
+加法逆元
+    对每个 $\alpha \in C$，存在唯一的 $\beta \in C$ 使得 $\alpha + \beta = 0$；
 
-multiplicative inverse
-    for every  $\alpha \in C$  with  $\alpha \neq 0$ , there exists a unique  $\beta \in C$  such that  $\alpha\beta = 1$ ;
+乘法逆元
+    对每个满足 $\alpha \in C$ 的 $\alpha \neq 0$，存在唯一的 $\beta \in C$ 使得 $\alpha\beta = 1$；
 
-distributive property
-    $\lambda(\alpha + \beta) = \lambda\alpha + \lambda\beta$  for all  $\lambda, \alpha, \beta \in C$ .
+分配律
+    对所有 $\lambda, \alpha, \beta \in C$，有 $\lambda(\alpha + \beta) = \lambda\alpha + \lambda\beta$。
 </div>
 
-The properties above are proved using the familiar properties of real numbers and the definitions of complex addition and multiplication. The next example shows how commutativity of complex multiplication is proved. Proofs of the other properties above are left as exercises.
+上述性质利用实数的熟知性质以及复数加法与乘法的定义来证明。下一个例子展示如何证明复数乘法的交换性。上述其他性质的证明留作习题。
 
-## 1.4 Example Show that $\alpha \beta = \beta c$ ˛ for all ˛; $\beta , \lambda \in \mathbf { C }$
+## 1.4 例 证明对所有 α 有 $\alpha \beta = \beta c$ α；$\beta , \lambda \in \mathbf { C }$
 
-Solution Suppose $\alpha = a + b i$ and $\beta = c + d i$ , where $a , b , c , d \in \mathbf { R }$ . Then the definition of multiplication of complex numbers shows that
+解 设 $\alpha = a + b i$ 且 $\beta = c + d i$，其中 $a , b , c , d \in \mathbf { R }$。于是复数乘法的定义表明
 
 $$
 \begin{array}{r} \alpha \beta = (a + b i) (c + d i) \\ = (a c - b d) + (a d + b c) i \end{array}
 $$
 
-and
+以及
 
 $$
 \begin{array}{r l} \beta \alpha & = (c + d i) (a + b i) \\ & = (c a - d b) + (c b + d a) i. \end{array}
 $$
 
-The equations above and the commutativity of multiplication and addition of real numbers show that $\alpha \beta = \beta \alpha$
+上述等式以及实数乘法与加法的交换性表明 $\alpha \beta = \beta \alpha$
 
-## 1.5 Definition ˛, subtraction, $1 / \alpha ,$ division
+## 1.5 定义 α、减法、$1 / \alpha ,$ 除法
 
-Let ˛; $\beta \in \mathbf { C }$
+设 α；$\beta \in \mathbf { C }$
 
-\- Let ˛ denote the additive inverse of ˛. Thus ˛ is the unique complex number such that
+- 用 α 表示 α 的加法逆元。于是 α 是满足
 
 $$
 \alpha + (- \alpha) = 0.
 $$
 
-Subtraction on C is defined by
+的唯一复数。C 上的减法定义为
 
 $$
 \beta - \alpha = \beta + (- \alpha).
 $$
 
-\- For $\alpha \neq 0 ,$ , let $1 / \alpha$ denote the multiplicative inverse of ˛. Thus $1 / \alpha$ is the unique complex number such that
+- 对 $\alpha \neq 0 ,$，用 $1 / \alpha$ 表示 α 的乘法逆元。于是 $1 / \alpha$ 是满足
 
 $$
 \alpha (1 / \alpha) = 1.
 $$
 
-\- Division on C is defined by
+的唯一复数。
+- C 上的除法定义为
 
 $$
 \beta / \alpha = \beta (1 / \alpha).
 $$
 
-So that we can conveniently make definitions and prove theorems that apply to both real and complex numbers, we adopt the following notation:
+为了能够方便地给出同时适用于实数和复数的定义并证明定理，我们采用如下记号：
 
-## 1.6 Notation F
+## 1.6 记号 F
 
-Throughout this book, F stands for either R or C.
+在本书中，F 表示 R 或 C。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-The letter $\mathbf{F}$ is used because $\mathbf{R}$ and $\mathbf{C}$ are examples of what are called fields.
+使用字母 $\mathbf{F}$ 是因为 $\mathbf{R}$ 和 $\mathbf{C}$ 是所谓的域的例子。
 </div>
 
-Thus if we prove a theorem involving F, we will know that it holds when F is replaced with R and when F is replaced with C.
+因此，如果我们证明了一个涉及 F 的定理，我们就知道当 F 替换为 R 以及当 F 替换为 C 时该定理都成立。
 
-Elements of F are called scalars. The word “scalar”, a fancy word for “number”, is often used when we want to emphasize that an object is a number, as opposed to a vector (vectors will be defined soon).
+F 中的元素称为标量。「标量」一词是「数」的一种花哨说法，当我们想要强调某个对象是数而不是向量（向量很快将定义）时，常常使用它。
 
-For $\alpha \in \mathbf { F }$ and m a positive integer, we define $\alpha ^ { m }$ to denote the product of ˛ with itself m times:
+对于 $\alpha \in \mathbf { F }$ 和正整数 m，我们定义 $\alpha ^ { m }$ 表示 α 与自身相乘 m 次：
 
 $$
 \alpha^ {m} = \underbrace {\alpha \cdots \alpha} _ {m \text {times}}.
 $$
 
-Clearly $( \alpha ^ { m } ) ^ { n } = \alpha ^ { m n }$ and $( \alpha \beta ) ^ { m } = \alpha ^ { m } \beta ^ { m }$ for all ˛; $\boldsymbol { \beta } \in \mathbf { F }$ and all positive integers m; n.
+显然，对所有 α 有 $( \alpha ^ { m } ) ^ { n } = \alpha ^ { m n }$ 和 $( \alpha \beta ) ^ { m } = \alpha ^ { m } \beta ^ { m }$；对所有正整数 m、n 有 $\boldsymbol { \beta } \in \mathbf { F }$。
 
-## Lists
+## 列表
 
-Before defining $\mathbf { R } ^ { n }$ and $\mathbf { C } ^ { n }$ , we look at two important examples.
+在定义 $\mathbf { R } ^ { n }$ 和 $\mathbf { C } ^ { n }$ 之前，我们来看两个重要的例子。
 
-## 1.7 Example ${ \bf R } ^ { 2 }$ and $\mathbf { R } ^ { 3 }$
+## 1.7 例 ${ \bf R } ^ { 2 }$ 和 $\mathbf { R } ^ { 3 }$
 
-\- The set $\mathbf { R } ^ { 2 }$ , which you can think of as a plane, is the set of all ordered pairs of real numbers:
+- 集合 $\mathbf { R } ^ { 2 }$ 可以看作一个平面，它是所有实数有序对的集合：
 
 $$
 \mathbf {R} ^ {2} = \{(x, y): x, y \in \mathbf {R} \}.
 $$
 
-\- The set $\mathbf { R } ^ { 3 }$ , which you can think of as ordinary space, is the set of all ordered triples of real numbers:
+- 集合 $\mathbf { R } ^ { 3 }$ 可以看作通常的空间，它是所有实数有序三元组的集合：
 
 $$
 \mathbf {R} ^ {3} = \{(x, y, z): x, y, z \in \mathbf {R} \}.
 $$
 
-To generalize ${ \bf R } ^ { 2 }$ and $\mathbf { R } ^ { 3 }$ to higher dimensions, we first need to discuss the concept of lists.
+为了将 ${ \bf R } ^ { 2 }$ 和 $\mathbf { R } ^ { 3 }$ 推广到更高维的情形，我们首先需要讨论列表的概念。
 
-## 1.8 Definition list, length
+## 1.8 定义 列表，长度
 
-Suppose n is a nonnegative integer. A list of length n is an ordered collection of n elements (which might be numbers, other lists, or more abstract entities) separated by commas and surrounded by parentheses. A list of length n looks like this:
+假设 n 是非负整数。长度为 n 的列表是由 n 个元素（这些元素可能是数、其他列表或更抽象的对象）组成的有序集合，元素之间用逗号分隔，并用圆括号括起来。长度为 n 的列表形如：
 
 $$
 (x _ {1}, \dots , x _ {n}).
 $$
 
-Two lists are equal if and only if they have the same length and the same elements in the same order.
+两个列表相等当且仅当它们具有相同的长度，并且相同位置上的元素相同。
 
-Thus a list of length 2 is an ordered Many mathematicians call a list of pair, and a list of length 3 is an ordered length n an n-tuple. triple.
+因此，长度为 2 的列表是有序对，长度为 3 的列表是有序三元组。许多数学家把长度为 n 的列表称为 n 元组。
 
-Sometimes we will use the word list without specifying its length. Remember, however, that by definition each list has a finite length that is a nonnegative integer. Thus an object that looks like
+有时我们会使用「列表」一词而不指明其长度。然而请记住，根据定义，每个列表都具有有限的长度，且该长度是非负整数。因此，形如
 
 $$
 (x _ {1}, x _ {2}, \ldots),
 $$
 
-which might be said to have infinite length, is not a list.
+的对象——它可能被称为具有无限长度——并不是列表。
 
-A list of length 0 looks like this: . /. We consider such an object to be a list so that some of our theorems will not have trivial exceptions.
+长度为 0 的列表形如：. /。我们把这样的对象视为列表，以便我们的一些定理不会出现平凡的反例。
 
-Lists differ from sets in two ways: in lists, order matters and repetitions have meaning; in sets, order and repetitions are irrelevant.
+列表与集合有两点不同：在列表中，顺序有意义且重复有意义；在集合中，顺序和重复都无关紧要。
 
-## 1.9 Example lists versus sets
+## 1.9 例 列表与集合
 
-\- The lists .3; 5/ and .5; 3/ are not equal, but the sets $\{ 3 , 5 \}$ and $\{ 5 , 3 \}$ are equal.
+- 列表 .3; 5/ 和 .5; 3/ 不相等，但集合 $\{ 3 , 5 \}$ 和 $\{ 5 , 3 \}$ 相等。
 
-\- The lists .4; 4/ and .4; 4; 4/ are not equal (they do not have the same length), although the sets f4; 4g and f4; 4; 4g both equal the set f4g.
+- 列表 .4; 4/ 和 .4; 4; 4/ 不相等（它们的长度不同），尽管集合 f4; 4g 和 f4; 4; 4g 都等于集合 f4g。
 
 ## F<sup>n</sup>
 
-To define the higher-dimensional analogues of ${ \bf R } ^ { 2 }$ and $\mathbf { R } ^ { 3 }$ , we will simply replace R with F (which equals R or C) and replace theFana 2 or 3 with an arbitrary positive integer. Specifically, fix a positive integer n for the rest of this section.
+为了定义 ${ \bf R } ^ { 2 }$ 和 $\mathbf { R } ^ { 3 }$ 的高维类似物，我们只需将 R 替换为 F（它等于 R 或 C），并将 2 或 3 替换为任意正整数。具体来说，在本节余下部分中固定一个正整数 n。
 
-## 1.10 Definition $\mathbf { F } ^ { n }$
+## 1.10 定义 $\mathbf { F } ^ { n }$
 
-$\mathbf { F } ^ { n }$ is the set of all lists of length n of elements of $\mathbf { F }$
+$\mathbf { F } ^ { n }$ 是 $\mathbf { F }$ 中元素的所有长度为 n 的列表构成的集合
 
 $$
 \mathbf {F} ^ {n} = \left\{\left(x _ {1}, \dots , x _ {n}\right): x _ {j} \in \mathbf {F} \text {   for   } j = 1, \dots , n \right\}.
 $$
 
-For $( x _ { 1 } , \ldots , x _ { n } ) \ \in \ \mathbf { F } ^ { n }$ and $j ~ \in ~ \{ 1 , \ldots , n \}$ we say that $x _ { j }$ is the $j ^ { \mathrm { t h } }$ coordinate of $( x _ { 1 } , \ldots , x _ { n } )$
+对于 $( x _ { 1 } , \ldots , x _ { n } ) \ \in \ \mathbf { F } ^ { n }$ 和 $j ~ \in ~ \{ 1 , \ldots , n \}$，我们称 $x _ { j }$ 是 $( x _ { 1 } , \ldots , x _ { n } )$ 的第 $j ^ { \mathrm { t h } }$ 个坐标
 
-If F R and n equals 2 or 3, then this definition of $\mathbf { F } ^ { n }$ agrees with our previous notions of ${ \bf R } ^ { 2 }$ and ${ \mathbf { R } } ^ { 3 }$
+如果 F 为 R 且 n 等于 2 或 3，那么 $\mathbf { F } ^ { n }$ 的这个定义与我们之前关于 ${ \bf R } ^ { 2 }$ 和 ${ \mathbf { R } } ^ { 3 }$ 的概念一致
 
-1.11 Example $\mathbf { C } ^ { 4 }$ is the set of all lists of four complex numbers:
+1.11 例 $\mathbf { C } ^ { 4 }$ 是所有四个复数构成的列表的集合：
 
 $$
 \mathbf {C} ^ {4} = \left\{\left(z _ {1}, z _ {2}, z _ {3}, z _ {4}\right): z _ {1}, z _ {2}, z _ {3}, z _ {4} \in \mathbf {C} \right\}.
 $$
 
-For an amusing account of how $\mathbf { R } ^ { 3 }$ would be perceived by creatures living in $\mathbf { \bar { R } } ^ { 2 }$ , read Flatland: A Romance ofMany Dimensions, by Edwin A. Abbott. This novel, published in 1884, may help you imagine a physical space offour or more dimensions.
+关于生活在 $\mathbf { \bar { R } } ^ { 2 }$ 中的生物会如何看待 $\mathbf { R } ^ { 3 }$ 的有趣描述，请阅读 Edwin A. Abbott 所著的 Flatland: A Romance of Many Dimensions。这部出版于 1884 年的小说或许能帮助你想象四维或更高维的物理空间。
 
-If $n \ \geq 4 .$ , we cannot visualize $\mathbf { R } ^ { n }$ as a physical object. Similarly, $\mathbf { C } ^ { 1 }$ can be thought of as a plane, but for $n \geq 2$ the human brain cannot provide a full image of $\mathbf { C } ^ { n }$ . However, even if n is large, we can perform algebraic manipulations in $\mathbf { F } ^ { n }$ as easily as in ${ \bf R } ^ { 2 }$ or $\mathbf { R } ^ { 3 }$ For example, addition in $\mathbf { F } ^ { n }$ is defined as follows:
+如果 $n \ \geq 4 .$，我们无法将 $\mathbf { R } ^ { n }$ 想象为一个物理对象。类似地，$\mathbf { C } ^ { 1 }$ 可以被看作一个平面，但对于 $n \geq 2$，人脑无法提供 $\mathbf { C } ^ { n }$ 的完整图像。然而，即使 n 很大，我们在 $\mathbf { F } ^ { n }$ 中进行代数运算也和在 ${ \bf R } ^ { 2 }$ 或 $\mathbf { R } ^ { 3 }$ 中一样容易。例如，$\mathbf { F } ^ { n }$ 中的加法定义如下：
 
-## 1.12 Definition addition in $\mathbf { F } ^ { n }$
+## 1.12 定义 $\mathbf { F } ^ { n }$ 中的加法
 
-Addition in $\mathbf { F } ^ { n }$ is defined by adding corresponding coordinates:
+$\mathbf { F } ^ { n }$ 中的加法定义为将对应坐标相加：
 
 $$
 (x _ {1}, \dots , x _ {n}) + (y _ {1}, \dots , y _ {n}) = (x _ {1} + y _ {1}, \dots , x _ {n} + y _ {n}).
 $$
 
-Often the mathematics of $\mathbf { F } ^ { n }$ becomes cleaner if we use a single letter to denote a list of n numbers, without explicitly writing the coordinates. For example, the result below is stated with x and y in $\mathbf { F } ^ { n }$ even though the proof requires the more cumbersome notation of $( x _ { 1 } , \ldots , x _ { n } )$ and $( y _ { 1 } , \ldots , y _ { n } )$
+通常，如果我们用单个字母表示 n 个数的列表而不显式写出坐标，$\mathbf { F } ^ { n }$ 的数学会变得更简洁。例如，下面的结果用 $\mathbf { F } ^ { n }$ 中的 x 和 y 来陈述，尽管其证明需要更繁琐的记号 $( x _ { 1 } , \ldots , x _ { n } )$ 和 $( y _ { 1 } , \ldots , y _ { n } )$
 
-## 1.13 Commutativity of addition in $\mathbf { F } ^ { n }$
+## 1.13 $\mathbf { F } ^ { n }$ 中加法的交换性
 
-If $x , y \in \mathbf { F } ^ { n }$ , then $x + y = y + x $
+如果 $x , y \in \mathbf { F } ^ { n }$，那么 $x + y = y + x $
 
-Proof Suppose $x = ( x _ { 1 } , \ldots , x _ { n } )$ and $y = ( y _ { 1 } , \dots , y _ { n } )$ . Then
+证明 假设 $x = ( x _ { 1 } , \ldots , x _ { n } )$ 且 $y = ( y _ { 1 } , \dots , y _ { n } )$。那么
 
 $$
 \begin{array}{r l} x + y & = (x _ {1}, \ldots , x _ {n}) + (y _ {1}, \ldots , y _ {n}) \\ & = (x _ {1} + y _ {1}, \ldots , x _ {n} + y _ {n}) \\ & = (y _ {1} + x _ {1}, \ldots , y _ {n} + x _ {n}) \\ & = (y _ {1}, \ldots , y _ {n}) + (x _ {1}, \ldots , x _ {n}) \\ & = y + x, \end{array}
 $$
 
-where the second and fourth equalities above hold because of the definition of addition in $\mathbf { F } ^ { n }$ and the third equality holds because of the usual commutativity of addition in F. ■
+其中上面第二个和第四个等号成立是因为$\mathbf { F } ^ { n }$中加法的定义，第三个等号成立是因为F中加法的通常交换性。■
 
-If a single letter is used to denote an element of $\mathbf { F } ^ { n }$ , then the same letter with appropriate subscripts is often used
+如果用单个字母表示$\mathbf { F } ^ { n }$中的一个元素，那么通常使用带有适当下标的同一字母
 
-The symbol means “end of the $p r o o f ^ { \prime \prime } .$
+该符号表示“$p r o o f ^ { \prime \prime } .$的结束”
 
-when coordinates must be displayed. For example, if $x \in \mathbf { F } ^ { n }$ , then letting x equal $( x _ { 1 } , \ldots , x _ { n } )$ is good notation, as shown in the proof above. Even better, work with just x and avoid explicit coordinates when possible.
+当坐标必须显示时。例如，如果$x \in \mathbf { F } ^ { n }$，那么令x等于$( x _ { 1 } , \ldots , x _ { n } )$是很好的记号，如上文证明所示。更好的做法是，尽可能只使用x而避免显式坐标。
 
-## 1.14 Definition 0
+## 1.14 定义 0
 
-Let 0 denote the list of length n whose coordinates are all 0:
+令0表示长度为n且坐标全为0的列表：
 
 $$
 0 = (0, \dots , 0).
 $$
 
-Here we are using the symbol 0 in two different ways—on the left side of the equation in 1.14, the symbol 0 denotes a list of length n, whereas on the right side, each 0 denotes a number. This potentially confusing practice actually causes no problems because the context always makes clear what is intended.
+这里我们以两种不同方式使用符号0——在1.14中等式的左侧，符号0表示长度为n的列表，而在右侧，每个0表示一个数。这种可能令人困惑的做法实际上不会造成问题，因为上下文总能清楚地表明其意图。
 
-1.15 Example Consider the statement that 0 is an additive identity for $\mathbf { F } ^ { n }$ :
+1.15 例 考虑0是$\mathbf { F } ^ { n }$的加法单位元的陈述：
 
 $$
 x + 0 = x \quad \text { for   all } x \in \mathbf {F} ^ {n}.
 $$
 
-Is the 0 above the number 0 or the list 0?
+上面的0是数0还是列表0？
 
-Solution Here 0 is a list, because we have not defined the sum of an element of $\mathbf { F } ^ { n }$ (namely, x) and the number 0.
+解 这里的0是列表，因为我们尚未定义$\mathbf { F } ^ { n }$中的元素（即x）与数0的和。
 
 ![](/images/84024fe5f135b8ee381b3bbb0d8410ee9dd7628bbc42f06c6c7aa2cfeb169c4f.jpg)  
-Elements of $\mathbf { R } ^ { 2 }$ can be thought ofas points or as vectors.
+$\mathbf { R } ^ { 2 }$中的元素可以看作点或向量。
 
 ![](/images/6a7623deb5b4981a725979309321fa9d5ed59c638a29017f066ec91d75809eb7.jpg)  
-A vector.
+一个向量。
 
-Mathematical models of the economy can have thousands of variables, say x ; : : : ; x , which means that we must operate in ${ \mathbf { R } ^ { 5 0 0 0 } }$ . Such a space cannot be dealt with geometrically. However, the algebraic approach works well. Thus our subject is called linear algebra.
+经济数学模型可能有成千上万个变量，比如 x₁, …, xₙ，这意味着我们必须在 ${ \mathbf { R } ^ { 5 0 0 0 } }$ 中进行运算。这样的空间无法用几何方式处理。然而，代数方法却很有效。因此，我们的这门学科被称为线性代数。
 
-A picture can aid our intuition. We will draw pictures in ${ \bf R } ^ { 2 }$ because we can sketch this space on 2-dimensional surfaces such as paper and blackboards. A typical element of ${ \bf R } ^ { 2 }$ is a point $x =$ $( x _ { 1 } , x _ { 2 } )$ . Sometimes we think of x not as a point but as an arrow starting at the origin and ending at $( x _ { 1 } , x _ { 2 } )$ , as shown here. When we think of x as an arrow, we refer to it as a vector.
+图画可以帮助我们建立直观。我们会在 ${ \bf R } ^ { 2 }$ 中画图，因为我们可以把这个空间画在纸和黑板这样的二维平面上。${ \bf R } ^ { 2 }$ 中的一个典型元素是一个点 $x =$ $( x _ { 1 } , x _ { 2 } )$。有时我们不把 x 看作一个点，而是看作从原点出发、终点为 $( x _ { 1 } , x _ { 2 } )$ 的箭头，如图所示。当我们把 x 看作箭头时，就称它为向量。
 
-When we think of vectors in ${ \bf R } ^ { 2 }$ as arrows, we can move an arrow parallel to itself (not changing its length or direction) and still think of it as the same vector. With that viewpoint, you will often gain better understanding by dispensing with the coordinate axes and the explicit coordinates and just thinking of the vector, as shown here.
+当我们把 ${ \bf R } ^ { 2 }$ 中的向量看作箭头时，可以让一个箭头平行移动（不改变其长度或方向），并且仍然把它看作同一个向量。有了这种观点，你常常可以抛开坐标轴和显式坐标，只考虑向量本身，从而获得更好的理解，如图所示。
 
-Whenever we use pictures in ${ \bf R } ^ { 2 }$ or use the somewhat vague language of points and vectors, remember that these are just aids to our understanding, not substitutes for the actual mathematics that we will develop. Although we cannot draw good pictures in highdimensional spaces, the elements of these spaces are as rigorously defined as elements of ${ \bf R } ^ { 2 }$
+每当我们在 ${ \bf R } ^ { 2 }$ 中使用图画，或者使用点和向量这种略显模糊的语言时，请记住，这些都只是帮助我们理解的辅助手段，而不是我们即将建立的实际数学的替代品。虽然我们无法在高维空间中画出好的图画，但这些空间中的元素与 ${ \bf R } ^ { 2 }$ 中的元素一样，都有严格的定义。
 
-For example, $( 2 , - 3 , 1 7 , \pi , \sqrt { 2 } )$ is an element of $\mathbf { R } ^ { 5 }$ , and we may casually refer to it as a point in $\mathbf { R } ^ { 5 }$ or a vector in $\mathbf { R } ^ { 5 }$ without worrying about whether the geometry of $\mathbf { R } ^ { 5 }$ has any physical meaning.
+例如，$( 2 , - 3 , 1 7 , \pi , \sqrt { 2 } )$ 是 $\mathbf { R } ^ { 5 }$ 中的一个元素，我们可以随意地把它称为 $\mathbf { R } ^ { 5 }$ 中的一个点或 $\mathbf { R } ^ { 5 }$ 中的一个向量，而不必担心 $\mathbf { R } ^ { 5 }$ 的几何是否有任何物理意义。
 
-Recall that we defined the sum of two elements of $\mathbf { F } ^ { n }$ to be the element of $\mathbf { F } ^ { n }$ obtained by adding corresponding coordinates; see 1.12. As we will now see, addition has a simple geometric interpretation in the special case of $\mathbf { R } ^ { 2 }$
+回忆一下，我们把 $\mathbf { F } ^ { n }$ 中两个元素的和定义为 $\mathbf { F } ^ { n }$ 中通过将对应坐标相加得到的元素；见 1.12。正如我们现在将看到的，在 $\mathbf { R } ^ { 2 }$ 的特殊情形下，加法有一个简单的几何解释。
 
-Suppose we have two vectors x and y in $\mathbf { R } ^ { 2 }$ that we want to add. Move the vector y parallel to itself so that its initial point coincides with the end point of the vector x, as shown here. The sum $x + y$ then equals the vector whose initial point equals the initial point of x and whose end point equals the end point of the vector y, as shown here.
+假设我们有两个向量 x 和 y 在 $\mathbf { R } ^ { 2 }$ 中，我们想把它们相加。将向量 y 平行于自身移动，使其起点与向量 x 的终点重合，如图所示。那么和 $x + y$ 就等于这样一个向量，其起点等于 x 的起点，其终点等于向量 y 的终点，如图所示。
 
 ![](/images/971b88e65b7dfed253ff03375618d520bb4096da624e6034460564b99f6bc4e7.jpg)  
-The sum oftwo vectors.
+两个向量的和。
 
-In the next definition, the 0 on the right side of the displayed equation below is the list $0 \in \mathbf { F } ^ { n }$
+在下面的定义中，下方所示等式右侧的 0 是列表 $0 \in \mathbf { F } ^ { n }$。
 
-## 1.16 Definition additive inverse in $\mathbf { F } ^ { n }$
+## 1.16 定义 $\mathbf { F } ^ { n }$ 中的加法逆元
 
-For $x \in \mathbf { F } ^ { n }$ , the additive inverse of x, denoted $- x$ , is the vector $- x \in \mathbf { F } ^ { n }$ such that
+对于 $x \in \mathbf { F } ^ { n }$，x 的加法逆元，记作 $- x$，是满足下式的向量 $- x \in \mathbf { F } ^ { n }$：
 
 $$
 x + (- x) = 0.
 $$
 
-In other words, if $x = ( x _ { 1 } , \ldots , x _ { n } )$ , then $- x = ( - x _ { 1 } , \ldots , - x _ { n } )$ .
+换句话说，如果 $x = ( x _ { 1 } , \ldots , x _ { n } )$，那么 $- x = ( - x _ { 1 } , \ldots , - x _ { n } )$。
 
-For a vector $\boldsymbol { x } \in \mathbf { R } ^ { 2 }$ , the additive inverse x is the vector parallel to x and with the same length as x but pointing in the opposite direction. The figure here illustrates this way of thinking about the additive inverse in ${ \bf R } ^ { 2 }$
+对于向量 $\boldsymbol { x } \in \mathbf { R } ^ { 2 }$，加法逆元 x 是与 x 平行、长度与 x 相同但方向相反的向量。这里的图说明了在 ${ \bf R } ^ { 2 }$ 中思考加法逆元的这种方式。
 
 ![](/images/6e735b6b595d1e4b408f7503f70f20c5deac5fb049238a7db2bd0aaadfd005ce.jpg)  
-A vector and its additive inverse.
+一个向量及其加法逆元。
 
-Having dealt with addition in $\mathbf { F } ^ { n }$ , we now turn to multiplication. We could
+处理完 $\mathbf { F } ^ { n }$ 中的加法之后，我们现在转向乘法。我们可以
 
-define a multiplication in $\mathbf { F } ^ { n }$ in a similar fashion, starting with two elements of $\mathbf { F } ^ { n }$ and getting another element of $\mathbf { F } ^ { n }$ by multiplying corresponding coordinates. Experience shows that this definition is not useful for our purposes. Another type of multiplication, called scalar multiplication, will be central to our subject. Specifically, we need to define what it means to multiply an element of $\mathbf { F } ^ { n }$ by an element of F.
+以类似的方式在 $\mathbf { F } ^ { n }$ 中定义乘法，从 $\mathbf { F } ^ { n }$ 的两个元素出发，通过将对应坐标相乘得到 $\mathbf { F } ^ { n }$ 的另一个元素。经验表明，这个定义对我们的目的没有用处。另一种类型的乘法，称为标量乘法，将是本学科的核心。具体来说，我们需要定义用 F 中的一个元素乘以 $\mathbf { F } ^ { n }$ 中的一个元素意味着什么。
 
-## 1.17 Definition scalar multiplication in $\mathbf { F } ^ { n }$
+## 1.17 定义 $\mathbf { F } ^ { n }$ 中的标量乘法
 
-Theproduct of a number - and a vector in $\mathbf { F } ^ { n }$ is computed by multiplying each coordinate of the vector by -:
+一个数 - 与 $\mathbf { F } ^ { n }$ 中的一个向量的乘积，是通过将该向量的每个坐标乘以 - 来计算的：
 
 $$
 \lambda (x _ {1}, \ldots , x _ {n}) = (\lambda x _ {1}, \ldots , \lambda x _ {n});
 $$
 
-here $\lambda \in \mathbf { F }$ and $( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { F } ^ { n }$ .
+这里 $\lambda \in \mathbf { F }$ 且 $( x _ { 1 } , \ldots , x _ { n } ) \in \mathbf { F } ^ { n }$。
 
-In scalar multiplication, we multiply together a scalar and a vector, getting a vector. You may befamiliar with the dot product in $\mathbf { R } ^ { 2 }$ or $\mathbf { R } ^ { 3 }$ , in which we multiply together two vectors and get a scalar. Generalizations ofthe dot product will become important when we study inner products in Chapter 6.
+在标量乘法中，我们将一个标量与一个向量相乘，得到一个向量。你可能熟悉 $\mathbf { R } ^ { 2 }$ 或 $\mathbf { R } ^ { 3 }$ 中的点积，其中我们将两个向量相乘得到一个标量。点积的推广将在第 6 章研究内积时变得重要。
 
 ![](/images/c2456981bfa70f9188befbffcacf4e2e26913ae6f1277ff515595370499c103e.jpg)  
-Scalar multiplication.
+标量乘法。
 
-Scalar multiplication has a nice geometric interpretation in ${ \bf R } ^ { 2 }$ . If - is a positive number and x is a vector in ${ \bf R } ^ { 2 }$ , then -x is the vector that points in the same direction as x and whose length is - times the length of x. In other words, to get -x, we shrink or stretch x by a factor of -, depending on whether $\lambda < 1$ or $\lambda > 1$
+标量乘法在 ${ \bf R } ^ { 2 }$ 中有一个很好的几何解释。如果 - 是一个正数且 x 是 ${ \bf R } ^ { 2 }$ 中的一个向量，那么 -x 是指向与 x 相同方向、长度为 x 的长度的 - 倍的向量。换句话说，要得到 -x，我们根据 $\lambda < 1$ 还是 $\lambda > 1$ 将 x 缩小或拉伸 - 倍。
 
-If - is a negative number and x is a vector in $\mathbf { R } ^ { 2 }$ , then -x is the vector that points in the direction opposite to that of x and whose length is $| \lambda |$ times the length of x, as shown here.
+如果 - 是负数且 x 是 $\mathbf { R } ^ { 2 }$ 中的向量，那么 -x 是指向与 x 相反方向且长度为 x 长度的 $| \lambda |$ 倍的向量，如图所示。
 
-## Digression on Fields
+## 关于域的题外话
 
-Afield is a set containing at least two distinct elements called 0 and 1, along with operations of addition and multiplication satisfying all the properties listed in 1.3. Thus R and C are fields, as is the set of rational numbers along with the usual operations of addition and multiplication. Another example of a field is the set f0; 1g with the usual operations of addition and multiplication except that 1 C 1 is defined to equal 0.
+域是一个至少包含两个不同元素（称为 0 和 1）的集合，并配有满足 1.3 中所列全部性质的加法与乘法运算。因此，R 和 C 是域，有理数集连同通常的加法与乘法运算也是域。域的另一个例子是集合 f0; 1g，其加法与乘法运算与通常相同，只是规定 1 C 1 等于 0。
 
-In this book we will not need to deal with fields other than R and C. However, many of the definitions, theorems, and proofs in linear algebra that work for both R and C also work without change for arbitrary fields. If you prefer to do so, throughout Chapters 1, 2, and 3 you can think of F as denoting an arbitrary field instead of R or C, except that some of the examples and exercises require that for each positive integer n we have $\ ! + 1 + \cdots + 1 \neq 0$
+在本书中，我们不需要处理 R 和 C 以外的域。然而，线性代数中许多对 R 和 C 都成立的定义、定理和证明，对任意域也同样成立而无需改动。如果你愿意，在第 1、2、3 章中你可以把 F 理解为表示任意域而不是 R 或 C，只是某些例子和习题要求对每个正整数 n 都有 $\ ! + 1 + \cdots + 1 \neq 0$
 
-1 Suppose a and b are real numbers, not both 0. Find real numbers c and d such that
+1 设 a 和 b 是实数，且不全为 0。求实数 c 和 d 使得
 
 $$
 1 / (a + b i) = c + d i.
 $$
 
-2 Show that
+2 证明
 
 $$
 \frac {- 1 + \sqrt {3} i}{2}
 $$
 
-is a cube root of 1 (meaning that its cube equals 1).
+是 1 的一个立方根（即它的立方等于 1）。
 
-3 Find two distinct square roots of i.
+3 求 i 的两个不同的平方根。
 
-4 Show that $\alpha + \beta = \beta + \alpha { \mathrm { ~ f o r ~ a l l ~ } } \alpha , \beta \in \mathbf { C }$
+4 证明 $\alpha + \beta = \beta + \alpha { \mathrm { ~ f o r ~ a l l ~ } } \alpha , \beta \in \mathbf { C }$
 
-5 Show that $( \alpha + \beta ) + \lambda = \alpha + ( \beta + \lambda )$ for all ˛; $\beta , \lambda \in \mathbf { C }$
+5 证明对所有 α 都有 $( \alpha + \beta ) + \lambda = \alpha + ( \beta + \lambda )$；$\beta , \lambda \in \mathbf { C }$
 
-6 Show that $( \alpha \beta ) \lambda = \alpha ( \beta \lambda )$ for all ˛; $\beta , \lambda \in \mathbf { C }$
+6 证明对所有 α 都有 $( \alpha \beta ) \lambda = \alpha ( \beta \lambda )$；$\beta , \lambda \in \mathbf { C }$
 
-7 Show that for every $\alpha \in \mathbf { C }$ , there exists a unique $\beta \in \mathbf { C }$ such that $\alpha + \beta = 0 .$
+7 证明：对每个 $\alpha \in \mathbf { C }$，存在唯一的 $\beta \in \mathbf { C }$ 使得 $\alpha + \beta = 0 .$
 
-8 Show that for every $\alpha \in \mathbf { C }$ with $\alpha \neq 0$ , there exists a unique $\beta \in \mathbf { C }$ such that $\alpha \beta = 1$
+8 证明：对每个满足 $\alpha \neq 0$ 的 $\alpha \in \mathbf { C }$，存在唯一的 $\beta \in \mathbf { C }$ 使得 $\alpha \beta = 1$
 
-9 Show that $\lambda ( \alpha + \beta ) = \lambda \alpha + \lambda \beta$ for all $\lambda , \alpha , \beta \in \mathbf { C }$
+9 证明：对所有 $\lambda , \alpha , \beta \in \mathbf { C }$，有 $\lambda ( \alpha + \beta ) = \lambda \alpha + \lambda \beta$
 
-10 Find $\boldsymbol { x } \in \mathbb { R } ^ { 4 }$ such that
+10 求 $\boldsymbol { x } \in \mathbb { R } ^ { 4 }$ 使得
 
 $$
 (4, - 3, 1, 7) + 2 x = (5, 9, - 6, 8).
 $$
 
-11 Explain why there does not exist $\lambda \in \mathbf { C }$ such that
+11 解释为什么不存在 $\lambda \in \mathbf { C }$ 使得
 
 $$
 \lambda (2 - 3 i, 5 + 4 i, - 6 + 7 i) = (1 2 - 5 i, 7 + 2 2 i, - 3 2 - 9 i).
 $$
 
-12 Show that $( x + y ) + z = x + ( y + z )$ for all $x , y , z \in \mathbf { F } ^ { n }$
+12 证明：对所有 $x , y , z \in \mathbf { F } ^ { n }$，有 $( x + y ) + z = x + ( y + z )$
 
-13 Show that $( a b ) x = a ( b x )$ for all $x \in \mathbf { F } ^ { n }$ and all $a , b \in \mathbf { F }$
+13 证明：对所有 $x \in \mathbf { F } ^ { n }$ 和所有 $a , b \in \mathbf { F }$，有 $( a b ) x = a ( b x )$
 
-14 Show that 1x x for all $x \in \mathbf { F } ^ { n }$
+14 证明：对所有 $x \in \mathbf { F } ^ { n }$，有 1x x
 
-15 Show that $\lambda ( x + y ) = \lambda x + \lambda y$ for all $\lambda \in \mathbf { F }$ and all $x , y \in \mathbf { F } ^ { n }$
+15 证明：对所有 $\lambda \in \mathbf { F }$ 和所有 $x , y \in \mathbf { F } ^ { n }$，有 $\lambda ( x + y ) = \lambda x + \lambda y$
 
-16 Show that $( a + b ) x = a x + b x$ for all $a , b \in \mathbf { F }$ and all $x \in \mathbf { F } ^ { n }$
+16 证明：对所有 $a , b \in \mathbf { F }$ 和所有 $x \in \mathbf { F } ^ { n }$，有 $( a + b ) x = a x + b x$
 
-## 1.B Definition ofVector Space
+## 1.B 向量空间的定义
 
-The motivation for the definition of a vector space comes from properties of addition and scalar multiplication in F<sup>n</sup>: Addition is commutative, associative, and has an identity. Every element has an additive inverse. Scalar multiplication is associative. Scalar multiplication by 1 acts as expected. Addition and scalar multiplication are connected by distributive properties.
+向量空间定义的动机来自 F<sup>n</sup> 中加法与标量乘法的性质：加法满足交换律、结合律，并且有加法单位元。每个元素都有加法逆元。标量乘法满足结合律。用 1 作标量乘法的作用符合预期。加法与标量乘法通过分配性质相联系。
 
-We will define a vector space to be a set V with an addition and a scalar multiplication on V that satisfy the properties in the paragraph above.
+我们将向量空间定义为一个集合 V，其上配有加法与标量乘法，且满足上一段中的性质。
 
-## 1.18 Definition addition, scalar multiplication
+## 1.18 定义 加法、标量乘法
 
-\- An addition on a set V is a function that assigns an element $u + \nu \in V$ to each pair of elements u; $\nu \in V .$
+- 集合 V 上的加法是一个函数，它对每一对元素 u；$\nu \in V .$ 指定一个元素 $u + \nu \in V$
 
-\- A scalar multiplication on a set V is a function that assigns an element $\lambda \nu \in V$ to each - 2 F and each v 2 V.
+- 集合 V 上的标量乘法是一个函数，它对每个 - 2 F 和每个 v 2 V 指定一个元素 $\lambda \nu \in V$。
 
-Now we are ready to give the formal definition of a vector space.
+现在我们准备给出向量空间的形式定义。
 
-## 1.19 Definition vector space
+## 1.19 定义 向量空间
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-A vector space is a set $V$ along with an addition on $V$ and a scalar multiplication on $V$ such that the following properties hold:  
-commutativity  
-$u + v = v + u$ for all $u, v \in V$;  
-associativity  
-$(u + v) + w = u + (v + w)$ and $(ab)v = a(bv)$ for all $u, v, w \in V$ and all $a, b \in \mathbf{F}$;  
-additive identity  
-there exists an element $0 \in V$ such that $v + 0 = v$ for all $v \in V$;  
-additive inverse  
-for every $v \in V$, there exists $w \in V$ such that $v + w = 0$;  
-multiplicative identity  
-$1v = v$ for all $v \in V$;  
-distributive properties  
-$a(u + v) = au + av$ and $(a + b)v = av + bv$ for all $a, b \in \mathbf{F}$ and all $u, v \in V$.
+向量空间是一个集合 $V$，连同 $V$ 上的一个加法和 $V$ 上的一个标量乘法，使得下列性质成立：  
+交换性  
+$u + v = v + u$ 对所有 $u, v \in V$；  
+结合性  
+$(u + v) + w = u + (v + w)$ 和 $(ab)v = a(bv)$ 对所有 $u, v, w \in V$ 和所有 $a, b \in \mathbf{F}$；  
+加法单位元  
+存在元素 $0 \in V$ 使得 $v + 0 = v$ 对所有 $v \in V$；  
+加法逆元  
+对每个 $v \in V$，存在 $w \in V$ 使得 $v + w = 0$；  
+乘法单位元  
+$1v = v$ 对所有 $v \in V$；  
+分配性质  
+$a(u + v) = au + av$ 和 $(a + b)v = av + bv$ 对所有 $a, b \in \mathbf{F}$ 和所有 $u, v \in V$。
 </div>
 
-The following geometric language sometimes aids our intuition.
+下面的几何语言有时有助于我们的直觉。
 
-## 1.20 Definition vector, point
+## 1.20 定义 向量、点
 
-Elements of a vector space are called vectors or points.
+向量空间的元素称为向量或点。
 
-The scalar multiplication in a vector space depends on F. Thus when we need to be precise, we will say that V is a vector space over F instead of saying simply that V is a vector space. For example, $\mathbf { R } ^ { n }$ is a vector space over R, and $\mathbf { C } ^ { n }$ is a vector space over C.
+向量空间中的标量乘法依赖于 F。因此，当我们需要精确表述时，我们会说 V 是 F 上的向量空间，而不是简单地说 V 是向量空间。例如，$\mathbf { R } ^ { n }$ 是 R 上的向量空间，而 $\mathbf { C } ^ { n }$ 是 C 上的向量空间。
 
-1.21 Definition real vector space, complex vector space
+1.21 定义 实向量空间、复向量空间
 
-\- A vector space over R is called a real vector space.
+- R 上的向量空间称为实向量空间。
 
-\- A vector space over C is called a complex vector space.
+- 复数域 C 上的向量空间称为复向量空间。
 
-Usually the choice of F is either obvious from the context or irrelevant. Thus we often assume that F is lurking in the background without specifically mentioning it.
+通常 F 的选择要么由上下文显而易见，要么无关紧要。因此我们常常假定 F 潜伏在背景中，而不特别提及它。
 
-With the usual operations of addition and scalar multiplication, $\mathbf { F } ^ { n }$ is a vector space over F, as you should verify. The example of $\mathbf { F } ^ { n }$ motivated our definition of vector space.
+在通常的加法与标量乘法运算下，$\mathbf { F } ^ { n }$ 是 F 上的向量空间，这一点你应该验证。$\mathbf { F } ^ { n }$ 这个例子启发了我们给出向量空间的定义。
 
-The simplest vector space contains only one point. In other words, f0g is a vector space.
+最简单的向量空间只含有一个点。换句话说，f0g 是一个向量空间。
 
-1.22 Example $\mathbf { F } ^ { \infty }$ is defined to be the set of all sequences of elements of F:
+1.22 例 $\mathbf { F } ^ { \infty }$ 定义为 F 中元素的所有序列的集合：
 
 $$
 \mathbf {F} ^ {\infty} = \left\{\left(x _ {1}, x _ {2}, \dots\right): x _ {j} \in \mathbf {F} \text {   for   } j = 1, 2, \dots \right\}.
 $$
 
-Addition and scalar multiplication on $\mathbf { F } ^ { \infty }$ are defined as expected:
+$\mathbf { F } ^ { \infty }$ 上的加法与标量乘法按预期方式定义：
 
 $$
 \begin{array}{c} (x _ {1}, x _ {2}, \ldots) + (y _ {1}, y _ {2}, \ldots) = (x _ {1} + y _ {1}, x _ {2} + y _ {2}, \ldots), \\ \lambda (x _ {1}, x _ {2}, \ldots) = (\lambda x _ {1}, \lambda x _ {2}, \ldots). \end{array}
 $$
 
-With these definitions, $\mathbf { F } ^ { \infty }$ becomes a vector space over F, as you should verify. The additive identity in this vector space is the sequence of all $0 ^ { \circ } \mathrm { s }$
+有了这些定义，$\mathbf { F } ^ { \infty }$ 就成为 F 上的向量空间，这一点你应该验证。这个向量空间中的加法单位元是所有 $0 ^ { \circ } \mathrm { s }$ 的序列。
 
-Our next example of a vector space involves a set of functions.
+我们的下一个向量空间的例子涉及一个函数集合。
 
-## Notation $\mathbf { F } ^ { S }$
+## 记号 $\mathbf { F } ^ { S }$
 
-If S is a set, then $\mathbf { F } ^ { S }$ denotes the set of functions from S to F.
+如果 S 是一个集合，那么 $\mathbf { F } ^ { S }$ 表示从 S 到 F 的所有函数的集合。
 
-\- For $f , g \in \mathbf { F } ^ { S }$ , the sum $f + g \in \mathbf { F } ^ { S }$ is the function defined by
+- 对于 $f , g \in \mathbf { F } ^ { S }$ ，和 $f + g \in \mathbf { F } ^ { S }$ 是由下式定义的函数
 
 $$
 (f + g) (x) = f (x) + g (x)
 $$
 
-for all $x \in S$
+对所有 $x \in S$ 成立。
 
-\- For $\lambda \in \bf { F }$ and $f \in \mathbf { F } ^ { S }$ , the product $\lambda f \in \mathbf { F } ^ { S }$ is the function defined by
+- 对于 $\lambda \in \bf { F }$ 和 $f \in \mathbf { F } ^ { S }$，乘积 $\lambda f \in \mathbf { F } ^ { S }$ 是由
 
 $$
 (\lambda f) (x) = \lambda f (x)
 $$
 
-for all $x \in S .$
+定义的对所有 $x \in S .$ 的函数
 
-As an example of the notation above, if S is the interval Œ0; 1 and $\mathbf { F } = \mathbf { R }$ 9 then $\mathbf { R } ^ { [ 0 , 1 ] }$ is the set of real-valued functions on the interval Œ0; 1.
+作为上述记号的一个例子，如果 S 是区间 [0; 1] 且 $\mathbf { F } = \mathbf { R }$ 9，那么 $\mathbf { R } ^ { [ 0 , 1 ] }$ 是区间 [0; 1] 上实值函数的集合。
 
-You should verify all three bullet points in the next example.
+你应该验证下一个例子中的全部三个要点。
 
-## 1.24 Example $\mathbf { F } ^ { S }$ is a vector space
+## 1.24 例 $\mathbf { F } ^ { S }$ 是向量空间
 
-\- If S is a nonempty set, then $\mathbf { F } ^ { S }$ (with the operations of addition and scalar multiplication as defined above) is a vector space over F.
+- 如果 S 是非空集合，那么 $\mathbf { F } ^ { S }$（配备如上定义的加法和标量乘法运算）是 F 上的向量空间。
 
-The additive identity of $\mathbf { F } ^ { S }$ is the function $0 : S  \mathbf { F }$ defined by
+$\mathbf { F } ^ { S }$ 的加法单位元是由下式定义的函数 $0 : S  \mathbf { F }$
 
 $$
 0 (x) = 0
 $$
 
-for all $x \in S$
+对所有 $x \in S$
 
-\- For $f \in \mathbf { F } ^ { S }$ , the additive inverse of f is the function $- f : S  \mathbf { F }$ defined by
+- 对 $f \in \mathbf { F } ^ { S }$，f 的加法逆元是由
 
 $$
 (- f) (x) = - f (x)
 $$
 
-for all $x \in S$
+对所有 $x \in S$
 
-The elements of the vector space R<sup>Œ0;1-</sup> are real-valuedfunctions on Œ0; 1, not lists. In general, a vector space is an abstract entity whose elements might be lists, functions, or weird objects.
+定义的函数 $- f : S  \mathbf { F }$
 
-Our previous examples of vector spaces, $\mathbf { F } ^ { n }$ and $\mathbf { F } ^ { \infty } .$ , are special cases of the vector space $\mathbf { F } ^ { S }$ because a list of length n of numbers in F can be thought of as a function from $\{ 1 , 2 , \ldots , n \}$ to F and a sequence of numbers in F can be thought of as a function from the set of
+向量空间 R<sup>[0;1-</sup> 的元素是 [0; 1] 上的实值函数，而不是列表。一般而言，向量空间是一个抽象实体，其元素可能是列表、函数或奇特的对象。
 
-positive integers to F. In other words, we can think of $\mathbf { F } ^ { n }$ as $\mathbf { F } ^ { \{ 1 , 2 , \ldots , n \} }$ and we can think of $\mathbf { F } ^ { \infty }$ as $\mathbf { F } ^ { \{ 1 , 2 , \hdots \} }$
+我们之前的向量空间例子 $\mathbf { F } ^ { n }$ 和 $\mathbf { F } ^ { \infty } .$ 是向量空间 $\mathbf { F } ^ { S }$ 的特殊情形，因为 F 中长度为 n 的数的列表可以看作从 $\{ 1 , 2 , \ldots , n \}$ 到 F 的函数，而 F 中的数列可以看作从正整数集合到 F 的函数。换言之，我们可以把 $\mathbf { F } ^ { n }$ 看作 $\mathbf { F } ^ { \{ 1 , 2 , \ldots , n \} }$，并且可以把 $\mathbf { F } ^ { \infty }$ 看作 $\mathbf { F } ^ { \{ 1 , 2 , \hdots \} }$
 
-Soon we will see further examples of vector spaces, but first we need to develop some of the elementary properties of vector spaces.
+很快我们将看到向量空间的更多例子，但首先我们需要建立向量空间的一些基本性质。
 
-The definition of a vector space requires that it have an additive identity. The result below states that this identity is unique.
+向量空间的定义要求它具有加法单位元。下面的结果表明这个单位元是唯一的。
 
-## 1.25 Unique additive identity
+## 1.25 唯一的加法单位元
 
-A vector space has a unique additive identity.
+向量空间具有唯一的加法单位元。
 
-Proof Suppose 0 and $0 ^ { \prime }$ are both additive identities for some vector space V. Then
+证明 假设 0 和 $0 ^ { \prime }$ 都是某个向量空间 V 的加法单位元。那么
 
 $$
 0 ^ {\prime} = 0 ^ {\prime} + 0 = 0 + 0 ^ {\prime} = 0,
 $$
 
-where the first equality holds because 0 is an additive identity, the second equality comes from commutativity, and the third equality holds because $0 ^ { \prime }$ is an additive identity. Thus $0 ^ { \prime } = 0$ , proving that V has only one additive identity. ■
+其中第一个等式成立是因为 0 是加法单位元，第二个等式来自交换律，第三个等式成立是因为 $0 ^ { \prime }$ 是加法单位元。因此 $0 ^ { \prime } = 0$，这就证明了 V 只有一个加法单位元。■
 
-Each element v in a vector space has an additive inverse, an element w in the vector space such that $\nu + w = 0$ . The next result shows that each element in a vector space has only one additive inverse.
+向量空间中的每个元素 v 都有加法逆元，即向量空间中的一个元素 w 使得 $\nu + w = 0$。下一个结果表明向量空间中的每个元素只有一个加法逆元。
 
-## 1.26 Unique additive inverse
+## 1.26 唯一的加法逆元
 
-Every element in a vector space has a unique additive inverse.
+向量空间中的每个元素都有唯一的加法逆元。
 
-Proof Suppose V is a vector space. Let $\nu \in V .$ Suppose w and $w ^ { \prime }$ are additive inverses of v. Then
+证明 假设 V 是向量空间。令 $\nu \in V .$。假设 w 和 $w ^ { \prime }$ 都是 v 的加法逆元。那么
 
 $$
 w = w + 0 = w + (v + w ^ {\prime}) = (w + v) + w ^ {\prime} = 0 + w ^ {\prime} = w ^ {\prime}.
 $$
 
-Thus $w = w ^ { \prime } ,$ as desired.
+因此 $w = w ^ { \prime } ,$，正如所要求的那样。
 
-Because additive inverses are unique, the following notation now makes sense.
+由于加法逆元是唯一的，下面的记号现在是有意义的。
 
-## 1.27 Notation v, w v
+## 1.27 记号 v, w v
 
-Let $\nu , w \in V .$ . Then
+令 $\nu , w \in V .$。那么
 
-\- v denotes the additive inverse of v;
+- v 表示 v 的加法逆元；
 
-\- $w - \nu$ is defined to be $w + ( - \nu )$
+- $w - \nu$ 定义为 $w + ( - \nu )$
 
-Almost all the results in this book involve some vector space. To avoid having to restate frequently that V is a vector space, we now make the necessary declaration once and for all:
+本书中几乎所有的结果都涉及某个向量空间。为了避免频繁地重述 V 是向量空间，我们现在一次性作出必要的声明：
 
-## 1.28 Notation V
+## 1.28 记号 V
 
-For the rest of the book, V denotes a vector space over F.
+在本书其余部分，\(V\) 表示 \(\mathbf{F}\) 上的向量空间。
 
-In the next result, 0 denotes a scalar (the number $0 \in \mathbf { F } )$ on the left side of the equation and a vector (the additive identity of V) on the right side of the equation.
+在下一个结果中，0 表示一个标量（等式左边的数 $0 \in \mathbf { F } )$）和一个向量（\(V\) 的加法单位元，在等式右边）。
 
-1.29 The number 0 times a vector
+1.29 数 0 乘以一个向量
 
 ```txt
-0v = 0 for every v ∈ V.
+对每个 \(v \in V\)，都有 \(0v = 0\)。
 ```
 
-Note that 1.29 asserts something about scalar multiplication and the additive identity of V. The only part of the definition of a vector space that connects scalar multiplication and vector addition is the distributive property. Thus the distributive property must be used in the proofof1.29.
+注意，1.29 断言的是关于标量乘法和 \(V\) 的加法单位元的结论。向量空间定义中唯一把标量乘法和向量加法联系起来的部分是分配性质。因此，在证明 1.29 时必须使用分配性质。
 
-Proof For $\nu \in V ,$ we have
+证明 对 $\nu \in V ,$，我们有
 
 $$
 0 v = (0 + 0) v = 0 v + 0 v.
 $$
 
-Adding the additive inverse of 0v to both sides of the equation above gives $0 =$ 0v, as desired.
+把 \(0v\) 的加法逆元加到上面等式的两边，得到 $0 =$ \(0v\)，正如所要证明的。
 
-In the next result, 0 denotes the additive identity of V. Although their proofs
+在下一个结果中，0 表示 \(V\) 的加法单位元。虽然它们的证明
 
-are similar, 1.29 and 1.30 are not identical. More precisely, 1.29 states that the product of the scalar 0 and any vector equals the vector 0, whereas 1.30 states that the product of any scalar and the vector 0 equals the vector 0.
+类似，但 1.29 和 1.30 并不相同。更准确地说，1.29 说的是标量 0 与任意向量的乘积等于向量 0，而 1.30 说的是任意标量与向量 0 的乘积等于向量 0。
 
-1.30 A number times the vector 0
+1.30 一个数乘以向量 0
 
-a0 <sub>D</sub> 0 for every $a \in \mathbf { F } .$
+对每个 $a \in \mathbf { F } .$，有 a0 = 0
 
-Proof For $a \in \mathbf { F }$ , we have
+证明 对于 $a \in \mathbf { F }$，我们有
 
 $$
 a 0 = a (0 + 0) = a 0 + a 0.
 $$
 
-Adding the additive inverse of a0 to both sides of the equation above gives $0 = a 0$ , as desired. ■
+在上式两边加上 a0 的加法逆元，得到 $0 = a 0$，正如所愿。■
 
-Now we show that if an element of V is multiplied by the scalar 1, then the result is the additive inverse of the element of V.
+现在我们证明，如果 V 中的一个元素乘以标量 1，那么结果就是该元素的加法逆元。
 
-1.31 The number 1 times a vector
+1.31 数 1 乘以向量
 
-.<sub></sub>1/v <sub>D </sub>v for every $\nu \in V .$
+.−1/v = −v 对每个 $\nu \in V .$
 
-Proof For $\nu \in V ,$ we have
+证明 对于 $\nu \in V ,$，我们有
 
 $$
 v + (- 1) v = 1 v + (- 1) v = (1 + (- 1)) v = 0 v = 0.
 $$
 
-This equation says that $( - 1 ) \nu ,$ when added to v, gives 0. Thus . 1/v is the additive inverse of v, as desired. ■
+这个等式表明，$( - 1 ) \nu ,$ 与 v 相加得到 0。因此，. 1/v 是 v 的加法逆元，正如所愿。■
 
-## EXERCISES 1.B
+## 习题 1.B
 
-1 Prove that <sub></sub>.<sub></sub>v/ <sub>D</sub> v for every $\nu \in V .$
+1 证明对每个 $\nu \in V .$，都有 −.−v/ = v
 
-2 Suppose $a \in \mathbf { F } , \nu \in V ,$ and $a \nu = 0$ . Prove that $a = 0 \mathrm { o r } \nu = 0 .$
+2 设 $a \in \mathbf { F } , \nu \in V ,$ 且 $a \nu = 0$。证明 $a = 0 \mathrm { o r } \nu = 0 .$
 
-3 Suppose v; $w \in V .$ Explain why there exists a unique $x \in V$ such that $\nu + 3 x = w .$
+3 设 v；$w \in V .$。解释为什么存在唯一的 $x \in V$ 使得 $\nu + 3 x = w .$
 
-4 The empty set is not a vector space. The empty set fails to satisfy only one of the requirements listed in 1.19. Which one?
+4 空集不是向量空间。空集只不满足 1.19 中所列要求中的一条。是哪一条？
 
-5 Show that in the definition of a vector space (1.19), the additive inverse condition can be replaced with the condition that
+5 证明在向量空间的定义（1.19）中，加法逆元条件可以替换为条件
 
 $$
 0 v = 0 \text {   for   all   } v \in V.
 $$
 
-Here the 0 on the left side is the number 0, and the 0 on the right side is the additive identity of V. (The phrase “a condition can be replaced” in a definition means that the collection of objects satisfying the definition is unchanged if the original condition is replaced with the new condition.)
+这里左边的 0 是数 0，右边的 0 是 V 的加法单位元。（定义中「一个条件可以被替换」的意思是：如果用新条件替换原条件，满足该定义的对象集合保持不变。）
 
-6 Let 1 and $- \infty$ denote two distinct objects, neither of which is in R. Define an addition and scalar multiplication on $\mathbf { R } \cup \{ \infty \} \cup \{ - \infty \}$ as you could guess from the notation. Specifically, the sum and product of two real numbers is as usual, and for $t \in \mathbf { R }$ define
+6 设 1 和 $- \infty$ 表示两个不同的对象，二者都不在 R 中。在 $\mathbf { R } \cup \{ \infty \} \cup \{ - \infty \}$ 上定义加法和标量乘法，其定义方式可以从记号中猜出。具体地说，两个实数的和与积按通常方式定义，并且对 $t \in \mathbf { R }$ 定义
 
 $$
 t \infty = \left\{ \begin{array}{l l} - \infty & \text {if} t <   0, \\ 0 & \text {if} t = 0, \\ \infty & \text {if} t > 0, \end{array} \right. \quad t (- \infty) = \left\{ \begin{array}{l l} \infty & \text {if} t <   0, \\ 0 & \text {if} t = 0, \\ - \infty & \text {if} t > 0, \end{array} \right.
@@ -637,162 +638,162 @@ $$
 \infty + \infty = \infty , \quad (- \infty) + (- \infty) = - \infty , \quad \infty + (- \infty) = 0.
 $$
 
-Is $\mathbf { R } \cup \{ \infty \} \cup \{ - \infty \}$ a vector space over R? Explain.
+$\mathbf { R } \cup \{ \infty \} \cup \{ - \infty \}$ 是 R 上的向量空间吗？解释。
 
-## 1.C Subspaces
+## 1.C 子空间
 
-By considering subspaces, we can greatly expand our examples of vector spaces.
+通过考虑子空间，我们可以极大地扩充向量空间的例子。
 
-## 1.32 Definition subspace
+## 1.32 定义 子空间
 
-A subset U of V is called a subspace of V if U is also a vector space (using the same addition and scalar multiplication as on V).
+若 V 的子集 U 也是一个向量空间（使用与 V 上相同的加法和标量乘法），则称 U 为 V 的子空间。
 
-1.33 Example $\{ ( x _ { 1 } , x _ { 2 } , 0 ) : x _ { 1 } , x _ { 2 } \in \mathbf { F } \}$ is a subspace of $\mathbf { F } ^ { 3 }$ .
+1.33 例 $\{ ( x _ { 1 } , x _ { 2 } , 0 ) : x _ { 1 } , x _ { 2 } \in \mathbf { F } \}$ 是 $\mathbf { F } ^ { 3 }$ 的子空间。
 
-Some mathematicians use the term linear subspace, which means the same as subspace.
+一些数学家使用术语线性子空间，其含义与子空间相同。
 
-The next result gives the easiest way to check whether a subset of a vector space is a subspace.
+下一个结果给出了检验向量空间的子集是否为子空间的最简便方法。
 
-## 1.34 Conditions for a subspace
+## 1.34 子空间的条件
 
-A subset U of V is a subspace of V if and only if U satisfies the following three conditions:
+V 的子集 U 是 V 的子空间，当且仅当 U 满足以下三个条件：
 
-additive identity
+加法单位元
 
 $$
 0 \in U
 $$
 
-closed under addition
+对加法封闭
 
-u; w 2 U implies $u + w \in U$ ;
+u; w 2 U 蕴含 $u + w \in U$ ；
 
-closed under scalar multiplication
+对标量乘法封闭
 
-$a \in \mathbf { F }$ and $u \in U$ implies au $\in U .$
+$a \in \mathbf { F }$ 且 $u \in U$ 蕴含 au $\in U .$
 
-The additive identity condition above could be replaced with the condition that U is nonempty (then taking $u \in U ,$ multiplying it by 0, and using the condition that U is closed under scalar multiplication would imply that $0 \in U )$ . However, if U is indeed a subspace of V, then the easiest way to show that U is nonempty is to show that $0 \in U .$
+上面的加法单位元条件可以替换为 U 非空这一条件（此时取 $u \in U ,$ 将其乘以 0，并利用 U 对标量乘法封闭这一条件，即可推出 $0 \in U )$ 。然而，如果 U 确实是 V 的子空间，那么证明 U 非空的最简便方法是证明 $0 \in U .$
 
-Proof If U is a subspace of V, then U satisfies the three conditions above by the definition of vector space.
+证明 若 U 是 V 的子空间，则由向量空间的定义，U 满足上述三个条件。
 
-Conversely, suppose U satisfies the three conditions above. The first condition above ensures that the additive identity of V is in U.
+反之，假设 U 满足上述三个条件。上述第一个条件保证 V 的加法单位元在 U 中。
 
-The second condition above ensures that addition makes sense on U. The third condition ensures that scalar multiplication makes sense on U.
+上述第二个条件保证加法在 U 上有意义。第三个条件保证标量乘法在 U 上有意义。
 
-If $u \in U ,$ , then u [which equals . 1/u by 1.31] is also in U by the third condition above. Hence every element of U has an additive inverse in U.
+若 $u \in U ,$ ，则由上述第三个条件，u［由 1.31 等于 . 1/u］也在 U 中。因此 U 的每个元素在 U 中都有加法逆元。
 
-The other parts of the definition of a vector space, such as associativity and commutativity, are automatically satisfied for U because they hold on the larger space V. Thus U is a vector space and hence is a subspace of V.
+向量空间定义的其他部分，例如结合律和交换律，对 U 自动成立，因为它们在更大的空间 V 上成立。因此 U 是向量空间，从而是 V 的子空间。
 
-The three conditions in the result above usually enable us to determine quickly whether a given subset of V is a subspace of V. You should verify all the assertions in the next example.
+上述结果中的三个条件通常使我们能够快速判断 V 的给定子集是否为 V 的子空间。你应该验证下一个例子中的所有断言。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-1.35 Example subspaces
-(a) If  $b \in F$ , then
+1.35 例 子空间
+(a) 若 $b \in F$ ，则
  $\{(x_{1}, x_{2}, x_{3}, x_{4}) \in \mathbf{F}^{4}: x_{3} = 5x_{4} + b\}$ 
-is a subspace of  $F^{4}$  if and only if b = 0.
-(b) The set of continuous real-valued functions on the interval [0, 1] is a subspace of  $R^{[0,1]}$ .
-(c) The set of differentiable real-valued functions on R is a subspace of  $R^{R}$ .
-(d) The set of differentiable real-valued functions f on the interval (0, 3) such that  $f'(2) = b$  is a subspace of  $\mathbf{R}^{(0,3)}$  if and only if b = 0.
-(e) The set of all sequences of complex numbers with limit 0 is a subspace of  $C^{\infty}$ .
+是 $F^{4}$ 的子空间当且仅当 b = 0。
+(b) 区间 [0, 1] 上的连续实值函数构成的集合是 $R^{[0,1]}$ 的子空间。
+(c) R 上的可微实值函数构成的集合是 $R^{R}$ 的子空间。
+(d) 区间 (0, 3) 上满足 $f'(2) = b$ 的可微实值函数 f 构成的集合是 $\mathbf{R}^{(0,3)}$ 的子空间当且仅当 b = 0。
+(e) 极限为 0 的复数序列构成的集合是 $C^{\infty}$ 的子空间。
 </div>
 
-Verifying some of the items above shows the linear structure underlying parts of calculus. For example, the second item above requires the result that the sum of two continuous functions is continuous. As another example, the fourth item above requires the result that for a constant $c _ { i }$ , the derivative of $c f$ equals c times the derivative of $f$ .
+验证上述某些条目揭示了微积分各部分背后的线性结构。例如，上述第二个条目需要用到两个连续函数之和仍连续这一结果。又如，上述第四个条目需要用到：对于常数 $c _ { i }$ ，$c f$ 的导数等于 c 乘以 $f$ 的导数。
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-Clearly  $\{0\}$  is the smallest subspace of V and V itself is the largest subspace of V. The empty set is not a subspace of V because a subspace must be a vector space and hence must contain at least one element, namely, an additive identity.
+显然，$\{0\}$ 是 V 的最小子空间，而 V 本身是 V 的最大子空间。空集不是 V 的子空间，因为子空间必须是向量空间，因而必须至少包含一个元素，即加法单位元。
 </div>
 
-The subspaces of $\mathbf { R } ^ { 2 }$ are precisely $\{ 0 \} , { \bf R } ^ { 2 }$ , and all lines in ${ \bf R } ^ { 2 }$ through the origin. The subspaces of ${ \mathbf { R } } ^ { 3 }$ are precisely $\{ 0 \} , { \bf R } ^ { 3 }$ , all lines in ${ \mathbf { R } } ^ { 3 }$ through the origin, and all planes in $\mathbf { R } ^ { 3 }$ through the origin. To prove that all these objects are indeed subspaces is easy—the hard part is to show that they are the only subspaces of ${ \bf R } ^ { 2 }$ and ${ \mathbf { R } } ^ { 3 }$ . That task will be easier after we introduce some additional tools in the next chapter.
+$\mathbf { R } ^ { 2 }$ 的子空间恰好是 $\{ 0 \} , { \bf R } ^ { 2 }$ 以及 ${ \bf R } ^ { 2 }$ 中所有过原点的直线。${ \mathbf { R } } ^ { 3 }$ 的子空间恰好是 $\{ 0 \} , { \bf R } ^ { 3 }$、${ \mathbf { R } } ^ { 3 }$ 中所有过原点的直线以及 $\mathbf { R } ^ { 3 }$ 中所有过原点的平面。证明这些对象确实都是子空间很容易——困难之处在于证明它们是 ${ \bf R } ^ { 2 }$ 和 ${ \mathbf { R } } ^ { 3 }$ 仅有的子空间。在下一章引入一些额外工具之后，这一任务将会更容易。
 
-## Sums of Subspaces
+## 子空间的和
 
-The union ofsubspaces is rarely a subspace (see Exercise 12), which is why we usually work with sums rather than unions.
+子空间的并很少是子空间（见习题 12），这就是为什么我们通常使用和而不是并。
 
-When dealing with vector spaces, we are usually interested only in subspaces, as opposed to arbitrary subsets. The notion of the sum of subspaces will be useful.
+在处理向量空间时，我们通常只对子空间感兴趣，而不是任意子集。子空间之和的概念将会很有用。
 
-## 1.36 Definition sum ofsubsets
+## 1.36 定义 子集的和
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are subsets of V. The sum of $U _ { 1 } , \dots , U _ { m }$ , denoted $U _ { 1 } + \cdots + U _ { m }$ , is the set of all possible sums of elements of $U _ { 1 } , \dots , U _ { m }$ More precisely,
+假设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的子集。$U _ { 1 } , \dots , U _ { m }$ 的和，记作 $U _ { 1 } + \cdots + U _ { m }$，是 $U _ { 1 } , \dots , U _ { m }$ 中元素所有可能之和构成的集合。更确切地说，
 
 $$
 U _ {1} + \dots + U _ {m} = \left\{u _ {1} + \dots + u _ {m}: u _ {1} \in U _ {1}, \dots , u _ {m} \in U _ {m} \right\}.
 $$
 
-Let’s look at some examples of sums of subspaces.
+让我们看一些子空间之和的例子。
 
-1.37 Example Suppose U is the set of all elements of $\mathbf { F } ^ { 3 }$ whose second and third coordinates equal 0, and W is the set of all elements of $\mathbf { F } ^ { 3 }$ whose first and third coordinates equal 0:
+1.37 例 设 U 是 $\mathbf { F } ^ { 3 }$ 中所有第二个和第三个坐标等于 0 的元素构成的集合，W 是 $\mathbf { F } ^ { 3 }$ 中所有第一个和第三个坐标等于 0 的元素构成的集合：
 
 $$
 U = \{(x, 0, 0) \in \mathbf {F} ^ {3}: x \in \mathbf {F} \} \quad \text { and } \quad W = \{(0, y, 0) \in \mathbf {F} ^ {3}: y \in \mathbf {F} \}.
 $$
 
-Then
+那么
 
 $$
 U + W = \{(x, y, 0): x, y \in \mathbf {F} \},
 $$
 
-as you should verify.
+正如你应该验证的那样。
 
-1.38 Example Suppose that $U = \{ ( x , x , y , y ) \in \mathbf { F } ^ { 4 } : x , y \in \mathbf { F } \}$ and $W = \{ ( x , x , x , y ) \in \mathbf { F } ^ { 4 } : x , y \in \mathbf { F } \}$ . Then
+1.38 例 设 $U = \{ ( x , x , y , y ) \in \mathbf { F } ^ { 4 } : x , y \in \mathbf { F } \}$ 且 $W = \{ ( x , x , x , y ) \in \mathbf { F } ^ { 4 } : x , y \in \mathbf { F } \}$。那么
 
 $$
 U + W = \{(x, x, y, z) \in \mathbf {F} ^ {4}: x, y, z \in \mathbf {F} \},
 $$
 
-as you should verify.
+正如你应该验证的那样。
 
-The next result states that the sum of subspaces is a subspace, and is in fact the smallest subspace containing all the summands.
+下一个结果表明，子空间的和是一个子空间，并且事实上是包含所有被加项的最小子空间。
 
-## 1.39 Sum of subspaces is the smallest containing subspace
+## 1.39 子空间的和是包含它们的最小子空间
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are subspaces of V. Then $U _ { 1 } + \cdots + U _ { m }$ is the smallest subspace of V containing $U _ { 1 } , \dots , U _ { m }$
+设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的子空间。那么 $U _ { 1 } + \cdots + U _ { m }$ 是 V 中包含 $U _ { 1 } , \dots , U _ { m }$ 的最小子空间。
 
-Proof It is easy to see that $0 \in U _ { 1 } + \cdots + U _ { m }$ and that $U _ { 1 } + \cdots + U _ { m }$ is closed under addition and scalar multiplication. Thus 1.34 implies that $U _ { 1 } + \cdots + U _ { m }$ is a subspace of V.
+证明 容易看出 $0 \in U _ { 1 } + \cdots + U _ { m }$，并且 $U _ { 1 } + \cdots + U _ { m }$ 对加法和标量乘法封闭。因此由 1.34 可知 $U _ { 1 } + \cdots + U _ { m }$ 是 V 的子空间。
 
-Clearly $U _ { 1 } , \dots , U _ { m }$ are all contained in $U _ { 1 } + \cdots + U _ { m }$ (to see this, consider sums $u _ { 1 } + \cdots + u _ { m }$ where all except one of the $u ^ { \prime } \mathrm { s }$ are 0). Conversely, every subspace of V containing $U _ { 1 } , \dots , U _ { m }$ contains $U _ { 1 } + \cdots + U _ { m }$ (because subspaces must contain all finite sums of their elements). Thus $U _ { 1 } + \cdots + U _ { m }$ is the smallest subspace of V containing $U _ { 1 } , \dots , U _ { m }$ ■
+显然，$U _ { 1 } , \dots , U _ { m }$ 都包含在 $U _ { 1 } + \cdots + U _ { m }$ 中（要看出这一点，考虑和 $u _ { 1 } + \cdots + u _ { m }$，其中除一个 $u ^ { \prime } \mathrm { s }$ 外其余均为 0）。反过来，V 的每个包含 $U _ { 1 } , \dots , U _ { m }$ 的子空间都包含 $U _ { 1 } + \cdots + U _ { m }$（因为子空间必须包含其元素的所有有限和）。因此，$U _ { 1 } + \cdots + U _ { m }$ 是 V 中包含 $U _ { 1 } , \dots , U _ { m }$ 的最小子空间 ■
 
 ```txt
-Sums of subspaces in the theory of vector spaces are analogous to unions of subsets in set theory. Given two subspaces of a vector space, the smallest subspace containing them is their sum. Analogously, given two subsets of a set, the smallest subset containing them is their union.
+向量空间理论中子空间的和类似于集合论中子集的并。给定向量空间的两个子空间，包含它们的最小子空间就是它们的和。类似地，给定一个集合的两个子集，包含它们的最小子集就是它们的并。
 ```
 
-## Direct Sums
+## 直和
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are subspaces of V. Every element of $U _ { 1 } + \cdots + U _ { m }$ can be written in the form
+假设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的子空间。$U _ { 1 } + \cdots + U _ { m }$ 的每个元素都可以写成形式
 
 $$
 u _ {1} + \dots + u _ {m},
 $$
 
-where each $u _ { j }$ is in $U _ { j }$ . We will be especially interested in cases where each vector in $U _ { 1 } + \cdots + U _ { m }$ can be represented in the form above in only one way. This situation is so important that we give it a special name: direct sum.
+其中每个 $u _ { j }$ 都在 $U _ { j }$ 中。我们将特别关注 $U _ { 1 } + \cdots + U _ { m }$ 中的每个向量只能以一种方式表示成上述形式的情形。这种情况如此重要，以至于我们给它一个特殊的名称：直和。
 
-## 1.40 Definition direct sum
+## 1.40 定义 直和
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are subspaces of $V .$
+假设 $U _ { 1 } , \dots , U _ { m }$ 是 $V .$ 的子空间
 
-\- The sum $U _ { 1 } + \cdots + U _ { m }$ is called a direct sum if each element of $U _ { 1 } + \cdots + U _ { m }$ can be written in only one way as a sum $u _ { 1 } + \cdots + u _ { m }$ , where each $u _ { j }$ is in $U _ { j }$
+- 和 $U _ { 1 } + \cdots + U _ { m }$ 称为直和，如果 $U _ { 1 } + \cdots + U _ { m }$ 的每个元素只能以一种方式写成和 $u _ { 1 } + \cdots + u _ { m }$，其中每个 $u _ { j }$ 都在 $U _ { j }$ 中
 
-\- If $U _ { 1 } + \cdots + U _ { m }$ is a direct sum, then $U _ { 1 } \oplus \cdots \oplus U _ { m }$ denotes $U _ { 1 } + \cdots + U _ { m }$ , with the $\oplus$ notation serving as an indication that this is a direct sum.
+- 如果 $U _ { 1 } + \cdots + U _ { m }$ 是直和，那么 $U _ { 1 } \oplus \cdots \oplus U _ { m }$ 表示 $U _ { 1 } + \cdots + U _ { m }$，其中 $\oplus$ 记号表示这是一个直和。
 
-1.41 Example Suppose U is the subspace of $\mathbf { F } ^ { 3 }$ of those vectors whose last coordinate equals 0, and W is the subspace of $\mathbf { F } ^ { 3 }$ of those vectors whose first two coordinates equal 0:
+1.41 例 设 U 是 $\mathbf { F } ^ { 3 }$ 中最后一个坐标等于 0 的那些向量构成的子空间，W 是 $\mathbf { F } ^ { 3 }$ 中前两个坐标等于 0 的那些向量构成的子空间：
 
 $$
 U = \{(x, y, 0) \in \mathbf {F} ^ {3}: x, y \in \mathbf {F} \} \quad \text { and } \quad W = \{(0, 0, z) \in \mathbf {F} ^ {3}: z \in \mathbf {F} \}.
 $$
 
-Then $\mathbf { F } ^ { 3 } = U \oplus W ,$ as you should verify.
+那么 $\mathbf { F } ^ { 3 } = U \oplus W ,$，这一点你应该验证。
 
-1.42 Example Suppose $U _ { j }$ is the subspace of $\mathbf { F } ^ { n }$ of those vectors whose coordinates are all 0, except possibly in the $j ^ { \mathrm { t h } }$ slot (thus, for example, $U _ { 2 } = \{ ( 0 , x , 0 , \ldots , 0 ) \in \mathbf { F } ^ { n } : x \in \mathbf { F } \}$ . Then
+1.42 例 设 $U _ { j }$ 是 $\mathbf { F } ^ { n }$ 中除 $j ^ { \mathrm { t h } }$ 位置外其余坐标全为 0 的那些向量构成的子空间（因此，例如 $U _ { 2 } = \{ ( 0 , x , 0 , \ldots , 0 ) \in \mathbf { F } ^ { n } : x \in \mathbf { F } \}$）。那么
 
 $$
 \mathbf {F} ^ {n} = U _ {1} \oplus \dots \oplus U _ {n},
 $$
 
-as you should verify.
+这一点你应该验证。
 
-Sometimes nonexamples add to our understanding as much as examples.
+有时，反例和例子一样能增进我们的理解。
 
-## 1.43 Example Let
+## 1.43 例 设
 
 $$
 U _ {1} = \{(x, y, 0) \in \mathbf {F} ^ {3}: x, y \in \mathbf {F} \},
@@ -806,189 +807,189 @@ $$
 U _ {3} = \{(0, y, y) \in \mathbf {F} ^ {3}: y \in \mathbf {F} \}.
 $$
 
-Show that $U _ { 1 } + U _ { 2 } + U _ { 3 }$ is not a direct sum.
+证明 $U _ { 1 } + U _ { 2 } + U _ { 3 }$ 不是直和。
 
-Solution Clearly $\mathbf { F } ^ { 3 } = U _ { 1 } + U _ { 2 } + U _ { 3 }$ , because every vector $( x , y , z ) \in \mathbf { F } ^ { 3 }$ can be written as
+解 显然 $\mathbf { F } ^ { 3 } = U _ { 1 } + U _ { 2 } + U _ { 3 }$，因为每个向量 $( x , y , z ) \in \mathbf { F } ^ { 3 }$ 都可以写成
 
 $$
 (x, y, z) = (x, y, 0) + (0, 0, z) + (0, 0, 0),
 $$
 
-where the first vector on the right side is in $U _ { 1 }$ , the second vector is in $U _ { 2 }$ and the third vector is in $U _ { 3 }$
+其中右边的第一个向量属于 $U _ { 1 }$，第二个向量属于 $U _ { 2 }$，第三个向量属于 $U _ { 3 }$
 
-However, $\mathbf { F } ^ { 3 }$ does not equal the direct sum of $U _ { 1 } , U _ { 2 } , U _ { 3 }$ , because the vector $( 0 , 0 , 0 )$ can be written in two different ways as a sum $u _ { 1 } + u _ { 2 } + u _ { 3 }$ with each $u _ { j }$ in $U _ { j }$ . Specifically, we have
+然而，$\mathbf { F } ^ { 3 }$ 不等于 $U _ { 1 } , U _ { 2 } , U _ { 3 }$ 的直和，因为向量 $( 0 , 0 , 0 )$ 可以写成两种不同的方式，即写成和 $u _ { 1 } + u _ { 2 } + u _ { 3 }$，其中每个 $u _ { j }$ 都在 $U _ { j }$ 中。具体地说，我们有
 
 $$
 (0, 0, 0) = (0, 1, 0) + (0, 0, 1) + (0, - 1, - 1)
 $$
 
-and, of course,
+当然还有
 
 $$
 (0, 0, 0) = (0, 0, 0) + (0, 0, 0) + (0, 0, 0),
 $$
 
-where the first vector on the right side of each equation above is in $U _ { 1 }$ , the second vector is in $U _ { 2 }$ , and the third vector is in $U _ { 3 }$
+其中上面每个等式右边的第一个向量在 $U _ { 1 }$ 中，第二个向量在 $U _ { 2 }$ 中，第三个向量在 $U _ { 3 }$ 中
 
 <div class="mineru-algorithm" style="white-space: pre-wrap; font-family:monospace;">
-The symbol  $\oplus$ , which is a plus sign inside a circle, serves as a reminder that we are dealing with a special type of sum of subspaces—each element in the direct sum can be represented only one way as a sum of elements from the specified subspaces.
+符号 $\oplus$（圆圈内的加号）提醒我们，我们正在处理一种特殊类型的子空间和——直和中的每个元素只能以一种方式表示为指定子空间中元素的和。
 </div>
 
-The definition of direct sum requires that every vector in the sum have a unique representation as an appropriate sum. The next result shows that when deciding whether a sum of subspaces is a direct sum, we need only consider whether 0 can be uniquely written as an appropriate sum.
+直和的定义要求和中每个向量都有作为相应和的唯一表示。下一个结果表明，在判断子空间的和是否为直和时，我们只需考虑 0 是否能唯一地写成相应的和。
 
-## 1.44 Condition for a direct sum
+## 1.44 直和的条件
 
-Suppose $U _ { 1 } , \dots , U _ { m }$ are subspaces of V. Then $U _ { 1 } + \cdots + U _ { m }$ is a direct sum if and only if the only way to write 0 as a sum $u _ { 1 } + \cdots + u _ { m }$ , where each $u _ { j }$ is in $U _ { j }$ , is by taking each $u _ { j }$ equal to 0.
+假设 $U _ { 1 } , \dots , U _ { m }$ 是 V 的子空间。那么 $U _ { 1 } + \cdots + U _ { m }$ 是直和，当且仅当把 0 写成和 $u _ { 1 } + \cdots + u _ { m }$（其中每个 $u _ { j }$ 都在 $U _ { j }$ 中）的唯一方式是取每个 $u _ { j }$ 都等于 0。
 
-Proof First suppose $U _ { 1 } + \cdots + U _ { m }$ is a direct sum. Then the definition of direct sum implies that the only way to write 0 as a sum $u _ { 1 } + \cdots + u _ { m }$ , where each $u _ { j }$ is in $U _ { j }$ , is by taking each $u _ { j }$ equal to 0.
+证明 首先假设 $U _ { 1 } + \cdots + U _ { m }$ 是直和。那么直和的定义蕴含：把 0 写成和 $u _ { 1 } + \cdots + u _ { m }$（其中每个 $u _ { j }$ 都在 $U _ { j }$ 中）的唯一方式是取每个 $u _ { j }$ 都等于 0。
 
-Now suppose that the only way to write 0 as a sum $u _ { 1 } + \cdots + u _ { m }$ , where each $u _ { j }$ is in $U _ { j }$ , is by taking each $u _ { j }$ equal to 0. To show that $U _ { 1 } + \cdots + U _ { m }$ is a direct sum, let $\nu \in U _ { 1 } + \cdots + U _ { m }$ . We can write
+现在假设将 0 写成和 $u _ { 1 } + \cdots + u _ { m }$ 的唯一方式，其中每个 $u _ { j }$ 都属于 $U _ { j }$，是令每个 $u _ { j }$ 都等于 0。为证明 $U _ { 1 } + \cdots + U _ { m }$ 是直和，设 $\nu \in U _ { 1 } + \cdots + U _ { m }$。我们可以写成
 
 $$
 v = u _ {1} + \dots + u _ {m}
 $$
 
-for some $u _ { 1 } \in U _ { 1 } , \dots , u _ { m } \in U _ { m }$ . To show that this representation is unique, suppose we also have
+其中 $u _ { 1 } \in U _ { 1 } , \dots , u _ { m } \in U _ { m }$。为证明这一表示是唯一的，假设我们还有
 
 $$
 v = v _ {1} + \dots + v _ {m},
 $$
 
-where $\nu _ { 1 } \in U _ { 1 } , \ldots , \nu _ { m } \in U _ { m }$ . Subtracting these two equations, we have
+其中 $\nu _ { 1 } \in U _ { 1 } , \ldots , \nu _ { m } \in U _ { m }$。将这两个等式相减，得到
 
 $$
 0 = (u _ {1} - v _ {1}) + \dots + (u _ {m} - v _ {m}).
 $$
 
-Because $u _ { 1 } - \nu _ { 1 } \in U _ { 1 } , \dots , u _ { m } - \nu _ { m } \in U _ { m }$ , the equation above implies that each $u _ { j } - \nu _ { j }$ equals 0. Thus $u _ { 1 } = \nu _ { 1 } , \dots , u _ { m } = \nu _ { m }$ , as desired.
+由于 $u _ { 1 } - \nu _ { 1 } \in U _ { 1 } , \dots , u _ { m } - \nu _ { m } \in U _ { m }$，上述等式蕴含每个 $u _ { j } - \nu _ { j }$ 都等于 0。因此 $u _ { 1 } = \nu _ { 1 } , \dots , u _ { m } = \nu _ { m }$，正如所愿。
 
-The next result gives a simple condition for testing which pairs of subspaces give a direct sum.
+下一个结果给出了检验哪些子空间对构成直和的一个简单条件。
 
-## 1.45 Direct sum of two subspaces
+## 1.45 两个子空间的直和
 
-Suppose U and W are subspaces of V. Then $U + W$ is a direct sum if and only if $U \cap W = \{ 0 \}$
+设 U 和 W 是 V 的子空间。则 $U + W$ 是直和当且仅当 $U \cap W = \{ 0 \}$
 
-Proof First suppose that $U + W$ is a direct sum. If $\nu \in U \cap W ,$ then $0 = \nu + ( - \nu )$ , where $\nu \in U$ and $- \nu \in W .$ By the unique representation of 0 as the sum of a vector in U and a vector in W, we have $\nu = 0$ . Thus $U \cap W = \{ 0 \}$ , completing the proof in one direction.
+证明 首先假设 $U + W$ 是直和。若 $\nu \in U \cap W ,$，则 $0 = \nu + ( - \nu )$，其中 $\nu \in U$ 且 $- \nu \in W .$。由 0 表示为 U 中一个向量与 W 中一个向量之和的唯一性，我们有 $\nu = 0$。因此 $U \cap W = \{ 0 \}$，完成了一个方向的证明。
 
-To prove the other direction, now suppose $U \cap W = \{ 0 \}$ . To prove that $U + W$ is a direct sum, suppose $u \in U , w \in W ,$ , and
+为证明另一个方向，现在假设 $U \cap W = \{ 0 \}$。为证明 $U + W$ 是直和，假设 $u \in U , w \in W ,$，并且
 
 $$
 0 = u + w.
 $$
 
-To complete the proof, we need only show that $u = w = 0 ( { \mathrm { b y ~ } } 1 . 4 4 )$ . The equation above implies that $u = - w \in W .$ Thus $u \in U \cap W$ . Hence $u = 0$ which by the equation above implies that $w = 0$ , completing the proof.
+为完成证明，我们只需证明 $u = w = 0 ( { \mathrm { b y ~ } } 1 . 4 4 )$ 。上面的等式蕴含 $u = - w \in W .$ 因此 $u \in U \cap W$ 。于是 $u = 0$ 由上面的等式可知这蕴含 $w = 0$ ，证明完成。
 
-Sums of subspaces are analogous to unions ofsubsets. Similarly, direct sums of subspaces are analogous to disjoint unions of subsets. No two subspaces ofa vector space can be disjoint, because both contain 0. So disjointness is replaced, at least in the case of two subspaces, with the requirement that the intersection equals f0g.
+子空间的和类似于子集的并。类似地，子空间的直和类似于子集的不交并。向量空间的任意两个子空间都不可能不交，因为二者都含有 0。所以至少在两个子空间的情形，不交性被替换为交集等于 f0g 这一要求。
 
-The result above deals only with the case of two subspaces. When asking about a possible direct sum with more than two subspaces, it is not enough to test that each pair of the subspaces intersect only at 0. To see this, consider Example 1.43. In that nonexample of a direct sum, we have $U _ { 1 } \cap U _ { 2 } = U _ { 1 } \cap U _ { 3 } = U _ { 2 } \cap U _ { 3 } = \{ 0 \}$
+上面的结果只处理了两个子空间的情形。当问及多于两个子空间的可能的直和时，仅仅检验每一对子空间只交于 0 是不够的。要看清这一点，考虑例 1.43。在那个直和的反例中，我们有 $U _ { 1 } \cap U _ { 2 } = U _ { 1 } \cap U _ { 3 } = U _ { 2 } \cap U _ { 3 } = \{ 0 \}$
 
-## EXERCISES 1.C
+## 习题 1.C
 
-1 For each of the following subsets of $\mathbf { F } ^ { 3 }$ , determine whether it is a subspace of $\mathbf { F } ^ { 3 }$ :
+1 对于下列 $\mathbf { F } ^ { 3 }$ 的各个子集，判断它是否是 $\mathbf { F } ^ { 3 }$ 的子空间：
 
 (a) $\{ ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { F } ^ { 3 } : x _ { 1 } + 2 x _ { 2 } + 3 x _ { 3 } = 0 \} \{$
 
 (b) $\{ ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { F } ^ { 3 } : x _ { 1 } + 2 x _ { 2 } + 3 x _ { 3 } = 4 \} \{$
 
-(c) $\{ ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { F } ^ { 3 } : x _ { 1 } x _ { 2 } x _ { 3 } = 0 \}$ ;
+(c) $\{ ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { F } ^ { 3 } : x _ { 1 } x _ { 2 } x _ { 3 } = 0 \}$ ；
 
 (d) $\{ ( x _ { 1 } , x _ { 2 } , x _ { 3 } ) \in \mathbf { F } ^ { 3 } : x _ { 1 } = 5 x _ { 3 } \} .$
 
-2 Verify all the assertions in Example 1.35.
+2 验证例 1.35 中的所有断言。
 
-3 Show that the set of differentiable real-valued functions f on the interval $( - 4 , 4 )$ such that $f ^ { \prime } ( - 1 ) = 3 f ( 2 )$ is a subspace of $\mathbf { R } ^ { ( - 4 , 4 ) }$
+3 证明：区间 $( - 4 , 4 )$ 上满足 $f ^ { \prime } ( - 1 ) = 3 f ( 2 )$ 的可微实值函数 f 的集合是 $\mathbf { R } ^ { ( - 4 , 4 ) }$ 的子空间
 
-4 Suppose $b \in \mathbf { R }$ . Show that the set of continuous real-valued functions f on the interval Œ0; 1 such that $\textstyle { \int _ { 0 } ^ { 1 } f = b }$ is a subspace of $\mathbf { R } ^ { [ 0 , 1 ] }$ if and only if $b = 0$
+4 设 $b \in \mathbf { R }$。证明：区间 [0; 1] 上满足 $\textstyle { \int _ { 0 } ^ { 1 } f = b }$ 的连续实值函数 f 的集合是 $\mathbf { R } ^ { [ 0 , 1 ] }$ 的子空间，当且仅当 $b = 0$
 
-5 Is ${ \bf R } ^ { 2 }$ a subspace of the complex vector space $\mathbf { C } ^ { 2 } \mathbf { \hat { \xi } } ^ { }$
+5 ${ \bf R } ^ { 2 }$ 是复向量空间 $\mathbf { C } ^ { 2 } \mathbf { \hat { \xi } } ^ { }$ 的子空间吗
 
-6 (a) Is $\{ ( a , b , c ) \in \mathbf { R } ^ { 3 } : a ^ { 3 } = b ^ { 3 } \}$ a subspace of $\mathbf { R } ^ { 3 \cdot }$ ?
+6 (a) $\{ ( a , b , c ) \in \mathbf { R } ^ { 3 } : a ^ { 3 } = b ^ { 3 } \}$ 是 $\mathbf { R } ^ { 3 \cdot }$ 的子空间吗？
 
-(b) Is $\{ ( a , b , c ) \in \mathbf { C } ^ { 3 } : a ^ { 3 } = b ^ { 3 } \}$ a subspace of $\mathbf { C } ^ { 3 } \mathbf { \mathrm { ? } }$
+(b) $\{ ( a , b , c ) \in \mathbf { C } ^ { 3 } : a ^ { 3 } = b ^ { 3 } \}$ 是 $\mathbf { C } ^ { 3 } \mathbf { \mathrm { ? } }$ 的子空间吗
 
-7 Give an example of a nonempty subset U of ${ \bf R } ^ { 2 }$ such that U is closed under addition and under taking additive inverses (meaning $- u \in U$ whenever $u \in U )$ , but U is not a subspace of ${ \bf R } ^ { 2 }$
+7 给出 ${ \bf R } ^ { 2 }$ 的一个非空子集 U 的例子，使得 U 对加法和取加法逆元封闭（即只要 $u \in U )$，就有 $- u \in U$），但 U 不是 ${ \bf R } ^ { 2 }$ 的子空间
 
-8 Give an example of a nonempty subset U of ${ \bf R } ^ { 2 }$ such that U is closed under scalar multiplication, but U is not a subspace of ${ \bf R } ^ { 2 }$
+8 给出 ${ \bf R } ^ { 2 }$ 的一个非空子集 U 的例子，使得 U 对标量乘法封闭，但 U 不是 ${ \bf R } ^ { 2 }$ 的子空间
 
-9 A function $f \colon \mathbf { R }  \mathbf { R } \quad$ is calledperiodic if there exists a positive number p such that $f ( x ) = f ( x + p )$ for all $x \in \textbf { R }$ . Is the set of periodic functions from R to R a subspace of $\mathbf { R } ^ { \mathbf { R } } ?$ Explain.
+9 若存在正数 p 使得对一切 $x \in \textbf { R }$ 都有 $f ( x ) = f ( x + p )$，则称函数 $f \colon \mathbf { R }  \mathbf { R } \quad$ 是周期的。从 R 到 R 的周期函数构成的集合是 $\mathbf { R } ^ { \mathbf { R } } ?$ 的子空间吗？请解释。
 
-10 Suppose $U _ { 1 }$ and $U _ { 2 }$ are subspaces of V. Prove that the intersection $U _ { 1 } \cap U _ { 2 }$ is a subspace of V.
+10 设 $U _ { 1 }$ 和 $U _ { 2 }$ 是 V 的子空间。证明：交 $U _ { 1 } \cap U _ { 2 }$ 是 V 的子空间。
 
-11 Prove that the intersection of every collection of subspaces of V is a subspace of V.
+11 证明：V 的任意一族子空间的交是 V 的子空间。
 
-12 Prove that the union of two subspaces of V is a subspace of V if and only if one of the subspaces is contained in the other.
+12 证明：V 的两个子空间的并集是 V 的子空间当且仅当其中一个子空间包含在另一个子空间中。
 
-13 Prove that the union of three subspaces of V is a subspace of V if and only if one of the subspaces contains the other two. [This exercise is surprisingly harder than the previous exercise, possibly because this exercise is not true ifwe replace F with afield containing only two elements.]
+13 证明：V 的三个子空间的并集是 V 的子空间当且仅当其中一个子空间包含另外两个子空间。[这个习题比前一个习题出人意料地更难，可能是因为如果我们把 F 换成一个只含两个元素的域，这个习题就不成立了。]
 
-14 Verify the assertion in Example 1.38.
+14 验证例 1.38 中的断言。
 
-15 Suppose U is a subspace of V. What is $U + U ?$
+15 设 U 是 V 的一个子空间。$U + U ?$ 是什么？
 
-16 Is the operation of addition on the subspaces of V commutative? In other words, if U and W are subspaces of V, is $U + W = W + U ?$
+16 子空间上的加法运算在 V 上是交换的吗？换句话说，如果 U 和 W 是 V 的子空间，是否有 $U + W = W + U ?$
 
-17 Is the operation of addition on the subspaces of V associative? In other words, if $U _ { 1 } , U _ { 2 } , U _ { 3 }$ are subspaces of V, is
+17 子空间上的加法运算在 V 上是结合的吗？换句话说，如果 $U _ { 1 } , U _ { 2 } , U _ { 3 }$ 是 V 的子空间，是否有
 
 $$
 (U _ {1} + U _ {2}) + U _ {3} = U _ {1} + (U _ {2} + U _ {3})?
 $$
 
-Does the operation of addition on the subspaces of V have an additive identity? Which subspaces have additive inverses?
+18 子空间上的加法运算在 V 上有加法单位元吗？哪些子空间有加法逆元？
 
-19 Prove or give a counterexample: if $U _ { 1 } , U _ { 2 }$ ; W are subspaces of V such that
+19 证明或给出反例：如果 $U _ { 1 } , U _ { 2 }$；W 是 V 的子空间，使得
 
 $$
 U _ {1} + W = U _ {2} + W,
 $$
 
-then $U _ { 1 } = U _ { 2 }$
+那么 $U _ { 1 } = U _ { 2 }$
 
-20 Suppose
+20 设
 
 $$
 U = \{(x, x, y, y) \in \mathbf {F} ^ {4}: x, y \in \mathbf {F} \}.
 $$
 
-Find a subspace W of $\mathbf { F } ^ { 4 }$ such that $\mathbf { F } ^ { 4 } = U \oplus W .$
+求 $\mathbf { F } ^ { 4 }$ 的一个子空间 W，使得 $\mathbf { F } ^ { 4 } = U \oplus W .$
 
-Suppose
-
-$$
-U = \{(x, y, x + y, x - y, 2 x) \in \mathbf {F} ^ {5}: x, y \in \mathbf {F} \}.
-$$
-
-Find a subspace W of $\mathbf { F } ^ { 5 }$ such that $\mathbf { F } ^ { 5 } = U \oplus W$
-
-Suppose
+21 设
 
 $$
 U = \{(x, y, x + y, x - y, 2 x) \in \mathbf {F} ^ {5}: x, y \in \mathbf {F} \}.
 $$
 
-Find three subspaces $W _ { 1 } , W _ { 2 } , W _ { 3 }$ of $\mathbf { F } ^ { 5 }$ , none of which equals f0g, such that $\mathbf { F } ^ { 5 } = U \oplus W _ { 1 } \oplus W _ { 2 } \oplus W _ { 3 }$
+求 $\mathbf { F } ^ { 5 }$ 的一个子空间 W，使得 $\mathbf { F } ^ { 5 } = U \oplus W$
 
-Prove or give a counterexample: if $U _ { 1 } , U _ { 2 }$ ; W are subspaces of V such that
+22 设
+
+$$
+U = \{(x, y, x + y, x - y, 2 x) \in \mathbf {F} ^ {5}: x, y \in \mathbf {F} \}.
+$$
+
+找出 $W _ { 1 } , W _ { 2 } , W _ { 3 }$ 的三个子空间 $\mathbf { F } ^ { 5 }$，其中没有一个等于 f0g，使得 $\mathbf { F } ^ { 5 } = U \oplus W _ { 1 } \oplus W _ { 2 } \oplus W _ { 3 }$
+
+证明或给出反例：如果 $U _ { 1 } , U _ { 2 }$；W 是 V 的子空间，使得
 
 $$
 V = U _ {1} \oplus W \quad \text { and } \quad V = U _ {2} \oplus W,
 $$
 
-then $U _ { 1 } = U _ { 2 }$
+那么 $U _ { 1 } = U _ { 2 }$
 
-A function $f \colon \mathbf { R }  \mathbf { R } \quad$ is called even if
+函数 $f \colon \mathbf { R }  \mathbf { R } \quad$ 称为偶函数，如果
 
 $$
 f (- x) = f (x)
 $$
 
-for all $x \in \mathbf { R }$ . A function f R R is called odd if
+对所有 $x \in \mathbf { R }$ 成立。函数 f R R 称为奇函数，如果
 
 $$
 f (- x) = - f (x)
 $$
 
-for all $x \in \mathbf { R }$ . Let $U _ { \mathrm { e } }$ denote the set of real-valued even functions on R and let $U _ { \mathrm { o } }$ denote the set of real-valued odd functions on R. Show that $\mathbf { R ^ { R } } = U _ { \mathrm { e } } \oplus U _ { \mathrm { o } }$
+对所有 $x \in \mathbf { R }$ 成立。令 $U _ { \mathrm { e } }$ 表示 R 上实值偶函数的集合，令 $U _ { \mathrm { o } }$ 表示 R 上实值奇函数的集合。证明 $\mathbf { R ^ { R } } = U _ { \mathrm { e } } \oplus U _ { \mathrm { o } }$
 
 ![](/images/4ff1c1e16bb68597710619e4264324f814544ce0f91ea1bad8018d2f7c5d0dad.jpg)
 
-![](/images/bb46524d5c71d0298b35b662c4f301fd414f4f6d8bc821c1980ab1423cc2352a.jpg)  
-American mathematician Paul Halmos (1916–2006), who in 1942 published thefirst modern linear algebra book. The title of Halmos’s book was the same as the title of this chapter.
+![](/images/bb46524d5c71d0298b35b662c4f301fd414f4f6d8bc821c1980ab1423cc2352a.jpg)
+美国数学家 Paul Halmos（1916–2006）于 1942 年出版了第一本现代线性代数书。Halmos 的书名与本章标题相同。

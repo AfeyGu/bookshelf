@@ -1,67 +1,67 @@
-## Preface for the Instructor
+# 致教师
 
-You are about to teach a course that will probably give students their second exposure to linear algebra. During their first brush with the subject, your students probably worked with Euclidean spaces and matrices. In contrast, this course will emphasize abstract vector spaces and linear maps.
+你即将讲授一门课程，这大概会是学生第二次接触线性代数。在他们初次接触这门学科时，你的学生可能处理过欧几里得空间和矩阵。相比之下，本课程将强调抽象向量空间和线性映射。
 
-The audacious title of this book deserves an explanation. Almost all linear algebra books use determinants to prove that every linear operator on a finite-dimensional complex vector space has an eigenvalue. Determinants are difficult, nonintuitive, and often defined without motivation. To prove the theorem about existence of eigenvalues on complex vector spaces, most books must define determinants, prove that a linear map is not invertible if and only if its determinant equals 0, and then define the characteristic polynomial. This tortuous (torturous?) path gives students little feeling for why eigenvalues exist.
+本书这个大胆的书名值得解释一番。几乎所有线性代数书都用行列式来证明有限维复向量空间上的每个线性算子都有特征值。行列式难以理解、缺乏直观，而且往往在没有动机的情况下就被定义。为了证明复向量空间上特征值存在性的定理，大多数书必须定义行列式，证明一个线性映射不可逆当且仅当其行列式等于 0，然后定义特征多项式。这条曲折（折磨人？）的路径让学生几乎感受不到特征值为何存在。
 
-In contrast, the simple determinant-free proofs presented here (for example, see 5.21) offer more insight. Once determinants have been banished to the end of the book, a new route opens to the main goal of linear algebra— understanding the structure of linear operators.
+相比之下，本书给出的简单且不依赖行列式的证明（例如，见 5.21）提供了更多洞见。一旦行列式被放逐到书的末尾，一条通往线性代数主要目标——理解线性算子的结构——的新路径便打开了。
 
-This book starts at the beginning of the subject, with no prerequisites other than the usual demand for suitable mathematical maturity. Even if your students have already seen some of the material in the first few chapters, they may be unaccustomed to working exercises of the type presented here, most of which require an understanding of proofs.
+本书从这门学科的起点讲起，除了通常要求的适当数学成熟度外，没有其他先修要求。即使你的学生已经见过前几章中的一些内容，他们可能也不习惯做本书所呈现的那类习题，其中大多数需要理解证明。
 
-Here is a chapter-by-chapter summary of the highlights of the book:
+以下是本书各章要点的逐章概述：
 
-\- Chapter 1: Vector spaces are defined in this chapter, and their basic properties are developed.
+- 第 1 章：本章定义向量空间，并展开其基本性质。
 
-\- Chapter 2: Linear independence, span, basis, and dimension are defined in this chapter, which presents the basic theory of finite-dimensional vector spaces.
+- 第 2 章：本章定义了线性无关、张成、基和维数，并给出了有限维向量空间的基本理论。
 
-\- Chapter 3: Linear maps are introduced in this chapter. The key result here is the Fundamental Theorem of Linear Maps (3.22): if T is a linear map on V, then dim V dim null T C dim range T. Quotient spaces and duality are topics in this chapter at a higher level of abstraction than other parts of the book; these topics can be skipped without running into problems elsewhere in the book.
+- 第 3 章：本章引入线性映射。这里的关键结果是线性映射基本定理（3.22）：若 T 是 V 上的线性映射，则 dim V dim null T C dim range T。商空间和对偶是本章中比本书其他部分抽象程度更高的主题；跳过这些主题不会给本书其他部分的学习带来问题。
 
-Chapter 4: The part of the theory of polynomials that will be needed to understand linear operators is presented in this chapter. This chapter contains no linear algebra. It can be covered quickly, especially if your students are already familiar with these results.
+第 4 章：本章介绍理解线性算子所需的多项式理论部分。本章不包含线性代数内容。可以快速讲授，尤其是当学生已经熟悉这些结果时。
 
-\- Chapter 5: The idea of studying a linear operator by restricting it to small subspaces leads to eigenvectors in the early part of this chapter. The highlight of this chapter is a simple proof that on complex vector spaces, eigenvalues always exist. This result is then used to show that each linear operator on a complex vector space has an upper-triangular matrix with respect to some basis. All this is done without defining determinants or characteristic polynomials!
+- 第 5 章：通过将线性算子限制到小子空间来研究线性算子的思想，在本章前半部分引出了特征向量。本章的亮点是一个简单证明：在复向量空间上，特征值总是存在。随后利用这一结果证明，复向量空间上的每个线性算子关于某个基都有上三角矩阵。所有这些都无需定义行列式或特征多项式！
 
-\- Chapter 6: Inner product spaces are defined in this chapter, and their basic properties are developed along with standard tools such as orthonormal bases and the Gram–Schmidt Procedure. This chapter also shows how orthogonal projections can be used to solve certain minimization problems.
+- 第 6 章：本章定义内积空间，并连同标准正交基和格拉姆-施密特过程等标准工具一起展开其基本性质。本章还展示如何用正交投影求解某些极小化问题。
 
-\- Chapter 7: The Spectral Theorem, which characterizes the linear operators for which there exists an orthonormal basis consisting of eigenvectors, is the highlight of this chapter. The work in earlier chapters pays off here with especially simple proofs. This chapter also deals with positive operators, isometries, the Polar Decomposition, and the Singular Value Decomposition.
+- 第7章：谱定理刻画了存在由特征向量构成的标准正交基的线性算子，是本章的重点。前面各章的工作在这里得到了回报，证明变得格外简洁。本章还讨论正算子、等距同构、极分解和奇异值分解。
 
-\- Chapter 8: Minimal polynomials, characteristic polynomials, and generalized eigenvectors are introduced in this chapter. The main achievement of this chapter is the description of a linear operator on a complex vector space in terms of its generalized eigenvectors. This description enables one to prove many of the results usually proved using Jordan Form. For example, these tools are used to prove that every invertible linear operator on a complex vector space has a square root. The chapter concludes with a proof that every linear operator on a complex vector space can be put into Jordan Form.
+- 第8章：本章介绍极小多项式、特征多项式和广义特征向量。本章的主要成就是用广义特征向量来描述复向量空间上的线性算子。这种描述使得人们能够证明许多通常用若尔当形证明的结果。例如，这些工具被用来证明复向量空间上的每个可逆线性算子都有平方根。本章最后证明了复向量空间上的每个线性算子都可以化为若尔当形。
 
-\- Chapter 9: Linear operators on real vector spaces occupy center stage in this chapter. Here the main technique is complexification, which is a natural extension of an operator on a real vector space to an operator on a complex vector space. Complexification allows our results about complex vector spaces to be transferred easily to real vector spaces. For example, this technique is used to show that every linear operator on a real vector space has an invariant subspace of dimension 1 or 2. As another example, we show that that every linear operator on an odd-dimensional real vector space has an eigenvalue.
+- 第9章：实向量空间上的线性算子是本章的核心内容。这里的主要技巧是复化，它是将实向量空间上的算子自然延拓为复向量空间上的算子。复化使我们关于复向量空间的结果能够容易地转移到实向量空间。例如，这一技巧被用来证明实向量空间上的每个线性算子都有一个维数为 1 或 2 的不变子空间。另一个例子是，我们证明奇数维实向量空间上的每个线性算子都有特征值。
 
-\- Chapter 10: The trace and determinant (on complex vector spaces) are defined in this chapter as the sum of the eigenvalues and the product of the eigenvalues, both counting multiplicity. These easy-to-remember definitions would not be possible with the traditional approach to eigenvalues, because the traditional method uses determinants to prove that sufficient eigenvalues exist. The standard theorems about determinants now become much clearer. The Polar Decomposition and the Real Spectral Theorem are used to derive the change of variables formula for multivariable integrals in a fashion that makes the appearance of the determinant there seem natural.
+- 第 10 章：迹和行列式（在复向量空间上）在本章中定义为特征值之和与特征值之积，两者均计重数。这些易于记忆的定义在传统的特征值方法下是不可能实现的，因为传统方法使用行列式来证明存在足够多的特征值。关于行列式的标准定理现在变得清晰得多。极分解和实谱定理被用来推导多变量积分的变量替换公式，其方式使得行列式在那里的出现显得自然。
 
-This book usually develops linear algebra simultaneously for real and complex vector spaces by letting F denote either the real or the complex numbers. If you and your students prefer to think of F as an arbitrary field, then see the comments at the end of Section 1.A. I prefer avoiding arbitrary fields at this level because they introduce extra abstraction without leading to any new linear algebra. Also, students are more comfortable thinking of polynomials as functions instead of the more formal objects needed for polynomials with coefficients in finite fields. Finally, even if the beginning part of the theory were developed with arbitrary fields, inner product spaces would push consideration back to just real and complex vector spaces.
+本书通常通过让 F 表示实数或复数来同时为实向量空间和复向量空间发展线性代数。如果你和你的学生更愿意把 F 看作任意域，那么请参阅 1.A 节末尾的评论。我倾向于在这个层次上避免任意域，因为它们引入了额外的抽象，却没有带来任何新的线性代数。此外，学生更习惯把多项式看作函数，而不是系数在有限域中的多项式所需要的更形式化的对象。最后，即使理论的起始部分用任意域来发展，内积空间也会把考虑拉回到实向量空间和复向量空间。
 
-You probably cannot cover everything in this book in one semester. Going through the first eight chapters is a good goal for a one-semester course. If you must reach Chapter 10, then consider covering Chapters 4 and 9 in fifteen minutes each, as well as skipping the material on quotient spaces and duality in Chapter 3.
+你大概无法在一个学期内覆盖本书的全部内容。通读前八章是一个学期课程的良好目标。如果你必须讲到第 10 章，那么可以考虑用十五分钟各讲完第 4 章和第 9 章，并跳过第 3 章中关于商空间和对偶的内容。
 
-A goal more important than teaching any particular theorem is to develop in students the ability to understand and manipulate the objects of linear algebra. Mathematics can be learned only by doing. Fortunately, linear algebra has many good homework exercises. When teaching this course, during each class I usually assign as homework several of the exercises, due the next class. Going over the homework might take up a third or even half of a typical class.
+比讲授任何特定定理更重要的目标，是培养学生理解和运用线性代数中各种对象的能力。数学只有通过实践才能学会。幸运的是，线性代数有许多好的家庭作业习题。在讲授这门课程时，每节课我通常会布置若干道习题作为家庭作业，下次上课时交。讲解家庭作业可能会占用一节典型课程的三分之一甚至一半时间。
 
-## xiv Preface for the Instructor
+## xiv 教师前言
 
-Major changes from the previous edition:
+与上一版相比的主要变化：
 
-This edition contains 561 exercises, including 337 new exercises that were not in the previous edition. Exercises now appear at the end of each section, rather than at the end of each chapter.
+本版包含 561 道习题，其中包括 337 道上一版中没有的新习题。习题现在出现在每节的末尾，而不是每章的末尾。
 
-\- Many new examples have been added to illustrate the key ideas of linear algebra.
+- 增加了许多新例子，用以说明线性代数的关键思想。
 
-\- Beautiful new formatting, including the use of color, creates pages with an unusually pleasant appearance in both print and electronic versions. As a visual aid, definitions are in beige boxes and theorems are in blue boxes (in color versions of the book).
+- 精美的全新排版（包括使用颜色）使页面在印刷版和电子版中都呈现出格外悦目的外观。作为视觉辅助，定义放在米色框中，定理放在蓝色框中（在本书的彩色版本中）。
 
-\- Each theorem now has a descriptive name.
+- 每个定理现在都有一个描述性的名称。
 
-\- New topics covered in the book include product spaces, quotient spaces, and duality.
+- 本书涵盖的新主题包括积空间、商空间和对偶。
 
-\- Chapter 9 (Operators on Real Vector Spaces) has been completely rewritten to take advantage of simplifications via complexification. This approach allows for more streamlined presentations in Chapters 5 and 7 because those chapters now focus mostly on complex vector spaces.
+- 第 9 章（实向量空间上的算子）已完全重写，以利用复化带来的简化。这种方法使得第 5 章和第 7 章能够以更精简的方式呈现，因为这两章现在主要关注复向量空间。
 
-Hundreds of improvements have been made throughout the book. For example, the proof of Jordan Form (Section 8.D) has been simplified.
+全书各处进行了数百处改进。例如，若尔当形（8.D 节）的证明已被简化。
 
-Please check the website below for additional information about the book. I may occasionally write new sections on additional topics. These new sections will be posted on the website. Your suggestions, comments, and corrections are most welcome.
+请查看下面的网站以获取关于本书的更多信息。我偶尔会就额外主题撰写新的章节。这些新章节将发布在网站上。非常欢迎您的建议、评论和指正。
 
-Best wishes for teaching a successful linear algebra class!
+祝您成功讲授线性代数课程！
 
-Sheldon Axler Mathematics Department San Francisco State University San Francisco, CA 94132, USA
+Sheldon Axler 数学系 旧金山州立大学 旧金山，CA 94132，美国
 
-website: linear.axler.net
+网站：linear.axler.net
 
-e-mail: linear@axler.net
+电子邮件：linear@axler.net
 
-Twitter: @AxlerLinear
+Twitter：@AxlerLinear
