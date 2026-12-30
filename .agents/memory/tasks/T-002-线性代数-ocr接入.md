@@ -1,6 +1,6 @@
 # T-002: Linear Algebra Done Right 接入（OCR → 书）
 
-- Status: active
+- Status: completed
 - Created: 2026-12-30
 - Updated: 2026-12-30
 
@@ -46,7 +46,7 @@
 - SKILL.md 增加「OCR 路径」小节 + split_ocr_md.py 一行。
 
 ## Next Actions
-- 等用户确认是否继续：OCR 噪声校对（标题层级 / 残留符号）、翻译（Book1 有中文翻译，这本尚未）。
+- 后续的翻译与校对另起 T-003（本任务已完成：OCR → 书接入）。
 
 ## Related Topics
 （暂无）

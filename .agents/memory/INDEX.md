@@ -8,12 +8,13 @@ bookshelf —— 多本 VitePress 电子书共用的仓库；每本书位于 `bo
 ## Active Tasks
 | ID | 名称 | 状态 | 文件 | 关联主题 |
 |---|---|---|---|---|
-| T-002 | Linear Algebra Done Right 接入（OCR → 书） | active | tasks/T-002-线性代数-ocr接入.md | — |
+| T-003 | Linear Algebra Done Right 翻译与校对 | active | tasks/T-003-线性代数翻译与校对.md | — |
 
 ## Other Tasks
 | ID | 名称 | 状态 | 文件 |
 |---|---|---|---|
 | T-001 | 泛化 pdf-to-vitepress-book skill | completed | tasks/T-001-泛化-pdf-to-vitepress-book-skill.md |
+| T-002 | Linear Algebra Done Right 接入（OCR → 书） | completed | tasks/T-002-线性代数-ocr接入.md |
 
 ## Topics
 （暂无）
@@ -33,6 +34,7 @@ bookshelf —— 多本 VitePress 电子书共用的仓库；每本书位于 `bo
 - 2026-12-30：新 key 写入 pdf-ocr/.env；第二本书 OCR 完成（T-002 active）。
 - 2026-12-30：linear-algebra-done-right 建 book.json / docs-source / docs，两书 build:all 通过（T-002）。
 - 2026-12-30：build-all 生成 `_site/index.html` 书架入口页（解决 Pages 根路径 404）；本地构建验证通过，未 push/部署。
+- 2026-12-30：T-002 完成（接入）；新建 T-003 启动翻译与校对。
 
 ## Archive
 （暂无）
