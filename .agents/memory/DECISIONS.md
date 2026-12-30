@@ -65,3 +65,25 @@ sidebar 可从 book.json 生成。
 
 ### Source
 用户 2026-12-30 回复「1 2 3 4 ok」。
+
+## DEC-005: 面向读者的站点内容不出现内部流程注记
+
+- Date: 2026-12-30
+- Status: accepted
+- Scope: workspace
+
+### Decision
+最终交付的 docs 站点内容（首页、config 文案、页脚等）不写流水线/制作过程注记（如「OCR 还原」「PDF 还原」「MinerU」「校对范围」「本地私有构建」「本地学习版」等）；读者可见内容只写书本身的信息与版权说明。
+
+### Rationale
+用户 2026-12-30：「不要有 OCR 还原 这种不应该出现在给用户看的内容里面，这是你自己的注记或注释」；随后同意同样清理第一本书。
+
+### Conditions and Constraints
+- 仅指面向读者的产物（`docs/`）；`book.json`、`docs-source/`、记忆等开发侧文件照旧。
+- 版权/授权说明保留，改为面向读者的常规表述（版权归原作者与出版方所有、仅供个人学习）。
+
+### Source
+用户 2026-12-30 两轮指示；已应用于 `books/linear-algebra-done-right/docs/`（T-003）与 `books/Build-a-large-language-models/docs/` 的 `index.md` / `config.mts`。
+
+### History
+DEC-004 中「Build-a-large-language-models/docs 保持不动」只适用 T-001 那轮；本轮按用户要求修改了该书 docs 的首页与 config 文案。

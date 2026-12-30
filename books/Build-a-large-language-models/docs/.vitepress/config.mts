@@ -3,7 +3,7 @@ import mathjax3 from 'markdown-it-mathjax3'
 
 export default defineConfig({
   title: '从零构建大语言模型',
-  description: 'Build a Large Language Model (From Scratch) 中文翻译 · 本地学习版',
+  description: 'Build a Large Language Model (From Scratch) 中文翻译',
   lang: 'zh-CN',
   // 多书仓库：项目站点下每本书占一个子路径，须与 deploy-pages.yml 中 _site/ 下的目录名一致
   base: process.env.GITHUB_PAGES === 'true' ? '/bookshelf/Build-a-large-language-models/' : '/',
@@ -77,8 +77,8 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/rasbt/LLMs-from-scratch' }
     ],
     footer: {
-      message: '原书 © Sebastian Raschka · Manning Publications · 本译文仅供个人学习，请勿公开传播',
-      copyright: '本地私有构建 · 未获得公开传播授权'
+      message: '原书 © Sebastian Raschka · Manning Publications · 本电子书仅供个人学习',
+      copyright: '版权归原作者与出版方所有'
     }
   }
 })
