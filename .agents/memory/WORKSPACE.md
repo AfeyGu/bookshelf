@@ -11,7 +11,7 @@
 - MinerU API Key 已写入 `D:/GXD/工作区/Sisyphus/Sisyph/.sisyph/skills/pdf-ocr/.env`（sk-… 新 key，2026-12-30）；旧 key 与 vision/.env 的 JWT 都已失效。
 - 技能：`.agents/skills/pdf-to-vitepress-book/`（工作流 SKILL.md + 配套脚本）。
 - 根 `package.json` 的 scripts 由 `tools/bookshelf.mjs` 管理：`dev/build/preview <slug>`、`build:all` → `_site/<slug>/`（GITHUB_PAGES=true）。
-- `.github/workflows/deploy-pages.yml` 为手动触发的 GitHub Pages 部署（`workflow_dispatch`），内部跑 `npm run build:all` 后上传 `_site`。
+- `.github/workflows/deploy-pages.yml` 为 GitHub Pages 部署（push 到 main 自动触发，也支持 `workflow_dispatch` 手动），内部跑 `npm run build:all` 后上传 `_site`。
 - `.gitignore` 已含 `**/docs-source/`，约定为中间产物目录。
 
 ## General Constraints
