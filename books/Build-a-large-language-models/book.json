@@ -1,0 +1,136 @@
+{
+  "slug": "Build-a-large-language-models",
+  "title": "从零构建大语言模型",
+  "pdf": "Build-a-large-language-models.pdf",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "translate": true,
+  "docs_dir": "docs",
+  "source_dir": "docs-source",
+  "chapters": [
+    {
+      "slug": "preface",
+      "title": "前言",
+      "start": 13,
+      "end": 14,
+      "kind": "front"
+    },
+    {
+      "slug": "acknowledgements",
+      "title": "致谢",
+      "start": 15,
+      "end": 16,
+      "kind": "front"
+    },
+    {
+      "slug": "about-this-book",
+      "title": "关于本书",
+      "start": 17,
+      "end": 20,
+      "kind": "front"
+    },
+    {
+      "slug": "about-the-author",
+      "title": "关于作者与封面",
+      "start": 21,
+      "end": 22,
+      "kind": "front"
+    },
+    {
+      "slug": "01-understanding-large-language-models",
+      "title": "第 1 章 理解大语言模型",
+      "start": 23,
+      "end": 38,
+      "kind": "chapter"
+    },
+    {
+      "slug": "02-working-with-text-data",
+      "title": "第 2 章 处理文本数据",
+      "start": 39,
+      "end": 71,
+      "kind": "chapter"
+    },
+    {
+      "slug": "03-coding-attention-mechanisms",
+      "title": "第 3 章 编写注意力机制",
+      "start": 72,
+      "end": 113,
+      "kind": "chapter"
+    },
+    {
+      "slug": "04-implementing-a-gpt-model",
+      "title": "第 4 章 从零实现 GPT 模型",
+      "start": 114,
+      "end": 149,
+      "kind": "chapter"
+    },
+    {
+      "slug": "05-pretraining-on-unlabeled-data",
+      "title": "第 5 章 在无标注数据上预训练",
+      "start": 150,
+      "end": 190,
+      "kind": "chapter"
+    },
+    {
+      "slug": "06-fine-tuning-for-classification",
+      "title": "第 6 章 针对分类任务微调",
+      "start": 191,
+      "end": 225,
+      "kind": "chapter"
+    },
+    {
+      "slug": "07-fine-tuning-to-follow-instructions",
+      "title": "第 7 章 针对指令遵循微调",
+      "start": 226,
+      "end": 272,
+      "kind": "chapter"
+    },
+    {
+      "slug": "a-introduction-to-pytorch",
+      "title": "附录 A PyTorch 入门",
+      "start": 273,
+      "end": 299,
+      "kind": "appendix"
+    }
+  ],
+  "fonts": {
+    "body": [
+      "Baskerville"
+    ],
+    "mono": [
+      "Courier"
+    ],
+    "noise_max_size": 7.6,
+    "body_min_size": 9.3
+  },
+  "captions": {
+    "figure": [
+      "Figure"
+    ],
+    "table": [
+      "Table"
+    ],
+    "number_pattern": "(?:[A-Za-z]\\.)?\\d+(?:\\.\\d+)?"
+  },
+  "page": {
+    "width": 531,
+    "height": 666,
+    "left_margin": 60,
+    "right_margin": 475,
+    "top_margin": 40,
+    "mono_char_width": 4.6
+  },
+  "header_footer_patterns": [
+    "^\\d+\\s+CHAPTER\\s+\\d+",
+    "^CHAPTER\\s+\\d+",
+    "^\\d+(\\.\\d+)*\\s+[A-Z][A-Za-z].*\\s+\\d{1,3}$",
+    "MANN I N G",
+    "M A N N I N G"
+  ],
+  "code": {
+    "languages": [
+      "python"
+    ]
+  },
+  "glossary": null
+}

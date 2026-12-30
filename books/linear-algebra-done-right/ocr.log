@@ -1,0 +1,19 @@
+[2026-12-30 17:35:34] ══ 开始处理 linear-algebra-done-right.pdf（352 页 → 2 份） ══
+[2026-12-30 17:35:37] [提交失败] 401 Client Error: Unauthorized for url: https://mineru.net/api/v4/file-urls/batch
+[2026-12-30 17:36:13] ══ 开始处理 linear-algebra-done-right.pdf（352 页 → 2 份） ══
+[2026-12-30 17:36:13] [resume] 已存在进度：0/2 份完成
+[2026-12-30 17:36:16] [提交失败] 401 Client Error: Unauthorized for url: https://mineru.net/api/v4/file-urls/batch
+[2026-12-30 17:45:05] ══ 开始处理 linear-algebra-done-right.pdf（352 页 → 2 份） ══
+[2026-12-30 17:45:05] [resume] 已存在进度：0/2 份完成
+[2026-12-30 17:45:07] [提交] 第 1 轮 batch_id=3f33e069-6699-4d93-a915-4e3651a7e20d（2 份）
+[2026-12-30 17:45:09] [提交] 全部上传完成，开始轮询（进度见 progress.json）
+[2026-12-30 17:47:45] [下载] 1-176 结果压缩包…
+[2026-12-30 17:47:48] [下载] 177-352 结果压缩包…
+[2026-12-30 17:47:52] [合并] 拼接 2 份 full.md → linear-algebra-done-right_合并版.md，合并图片 953 张（去重后共 953 张）
+[2026-12-30 17:47:52] [清理] 删除解压目录 linear-algebra-done-right_1-176
+[2026-12-30 17:47:52] [清理] 删除解压目录 linear-algebra-done-right_177-352
+[2026-12-30 17:47:52] ✅ 全部完成（progress.json 已标记 status=done）
+[2026-12-30 17:47:52]    产物: D:\GXD\工作区\其他\bookshelf\books\linear-algebra-done-right
+[2026-12-30 17:47:52]    linear-algebra-done-right_合并版.md
+[2026-12-30 17:47:52]    images/（953 张）
+[2026-12-30 17:47:52]    zip×2（OCR 原始凭证，可删除）

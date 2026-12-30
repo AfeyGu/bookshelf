@@ -1,0 +1,134 @@
+{
+  "slug": "linear-algebra-done-right",
+  "title": "Linear Algebra Done Right",
+  "pdf": "linear-algebra-done-right.pdf",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "translate": true,
+  "docs_dir": "docs",
+  "source_dir": "docs-source",
+  "chapters": [
+    {
+      "slug": "preface-for-the-instructor",
+      "title": "Preface for the Instructor",
+      "start": 12,
+      "end": 15,
+      "kind": "front"
+    },
+    {
+      "slug": "preface-for-the-student",
+      "title": "Preface for the Student",
+      "start": 16,
+      "end": 16,
+      "kind": "front"
+    },
+    {
+      "slug": "acknowledgments",
+      "title": "Acknowledgments",
+      "start": 17,
+      "end": 17,
+      "kind": "front"
+    },
+    {
+      "slug": "01-vector-spaces",
+      "title": "Chapter 1 Vector Spaces",
+      "start": 18,
+      "end": 43,
+      "kind": "chapter"
+    },
+    {
+      "slug": "02-finite-dimensional-vector-spaces",
+      "title": "Chapter 2 Finite-Dimensional Vector Spaces",
+      "start": 44,
+      "end": 66,
+      "kind": "chapter"
+    },
+    {
+      "slug": "03-linear-maps",
+      "title": "Chapter 3 Linear Maps",
+      "start": 67,
+      "end": 132,
+      "kind": "chapter"
+    },
+    {
+      "slug": "04-polynomials",
+      "title": "Chapter 4 Polynomials",
+      "start": 133,
+      "end": 146,
+      "kind": "chapter"
+    },
+    {
+      "slug": "05-eigenvalues-eigenvectors-and-invariant-subspaces",
+      "title": "Chapter 5 Eigenvalues, Eigenvectors, and Invariant Subspaces",
+      "start": 147,
+      "end": 177,
+      "kind": "chapter"
+    },
+    {
+      "slug": "06-inner-product-spaces",
+      "title": "Chapter 6 Inner Product Spaces",
+      "start": 178,
+      "end": 217,
+      "kind": "chapter"
+    },
+    {
+      "slug": "07-operators-on-inner-product-spaces",
+      "title": "Chapter 7 Operators on Inner Product Spaces",
+      "start": 218,
+      "end": 255,
+      "kind": "chapter"
+    },
+    {
+      "slug": "08-operators-on-complex-vector-spaces",
+      "title": "Chapter 8 Operators on Complex Vector Spaces",
+      "start": 256,
+      "end": 289,
+      "kind": "chapter"
+    },
+    {
+      "slug": "09-operators-on-real-vector-spaces",
+      "title": "Chapter 9 Operators on Real Vector Spaces",
+      "start": 290,
+      "end": 309,
+      "kind": "chapter"
+    },
+    {
+      "slug": "10-trace-and-determinant",
+      "title": "Chapter 10 Trace and Determinant",
+      "start": 310,
+      "end": 346,
+      "kind": "chapter"
+    }
+  ],
+  "fonts": {
+    "body": [
+      "JtgrxrJgnwqfNimbusRomNo9",
+      "TkjyfnJfmghwMT2MIT",
+      "WcwdmbKstxsxNimbusRomNo9"
+    ],
+    "mono": [],
+    "noise_max_size": 8.3,
+    "body_min_size": 10.1
+  },
+  "captions": {
+    "figure": [],
+    "table": [],
+    "number_pattern": "\\d+(?:\\.\\d+)?"
+  },
+  "page": {
+    "width": 375.0,
+    "height": 636.1,
+    "left_margin": 20,
+    "right_margin": 356,
+    "top_margin": 38,
+    "mono_char_width": 4.6
+  },
+  "header_footer_patterns": [
+    "^CHAPTER\\ \\d+$"
+  ],
+  "code": {
+    "languages": []
+  },
+  "glossary": null,
+  "source_type": "ocr"
+}

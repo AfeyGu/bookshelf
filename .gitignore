@@ -1,0 +1,19 @@
+# 依赖与构建产物（所有书通用）
+node_modules/
+**/docs/.vitepress/dist/
+**/docs/.vitepress/cache/
+_site/
+
+# 原始 PDF：商业书不得随公开仓库提交（如需提交，为该文件单独加 ! 例外）
+*.pdf
+
+# 本地环境与工具状态
+.env
+.env.local
+.DS_Store
+.workbuddy/
+**/docs-source/
+
+# Python 缓存
+__pycache__/
+*.pyc

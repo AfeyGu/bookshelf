@@ -1,0 +1,20 @@
+{
+  "name": "bookshelf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "多本 VitePress 电子书共用的仓库",
+  "scripts": {
+    "dev": "node tools/bookshelf.mjs dev",
+    "build": "node tools/bookshelf.mjs build",
+    "preview": "node tools/bookshelf.mjs preview",
+    "build:all": "node tools/bookshelf.mjs build-all",
+    "books": "node tools/bookshelf.mjs list",
+    "docs:dev": "node tools/bookshelf.mjs dev",
+    "docs:build": "node tools/bookshelf.mjs build",
+    "docs:preview": "node tools/bookshelf.mjs preview"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.4"
+  }
+}

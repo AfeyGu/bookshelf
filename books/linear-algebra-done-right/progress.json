@@ -1,0 +1,25 @@
+{
+  "pdf": "D:\\GXD\\工作区\\其他\\bookshelf\\books\\linear-algebra-done-right\\linear-algebra-done-right.pdf",
+  "parts": [
+    {
+      "range": "1-176",
+      "name": "split_1-176.pdf",
+      "state": "done",
+      "zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-12-30/656f5961-3709-4479-bcd1-3710c8d37ba2.zip",
+      "dir": null,
+      "err": null,
+      "retries": 0
+    },
+    {
+      "range": "177-352",
+      "name": "split_177-352.pdf",
+      "state": "done",
+      "zip_url": "https://cdn-mineru.openxlab.org.cn/pdf/2026-12-30/ca4c2926-7539-49d9-bc9d-b2e16fc2b559.zip",
+      "dir": null,
+      "err": null,
+      "retries": 0
+    }
+  ],
+  "batch_id": "3f33e069-6699-4d93-a915-4e3651a7e20d",
+  "status": "done"
+}
