@@ -22,7 +22,7 @@ npm run build:all          # 全部书（内置 GITHUB_PAGES=true）→ _site/<s
 
 ## 架构要点
 
-**配置 / 中间产物 / 成品三层**：`books/<slug>/book.json` 是唯一的书级配置（章节与起止页、字体字号、图注格式、页面几何、页眉页脚）；`books/<slug>/docs-source/` 是中间产物（gitignore）；`books/<slug>/docs/` 是 VitePress 站点源码（入库成品）。脚本里不含任何书的常量——换书只改 book.json，不碰代码。
+**配置 / 中间产物 / 成品三层**：`books/<slug>/book.json` 是唯一的书级配置（章节与起止页、字体字号、图注格式、页面几何、页眉页脚），有中译的书另有 `books/<slug>/translation-glossary.md` 术语表；`books/<slug>/docs-source/` 是中间产物（gitignore）；`books/<slug>/docs/` 是 VitePress 站点源码（入库成品）。脚本里不含任何书的常量——换书只改 book.json，不碰代码。
 
 章节落地路径由 book.json 的 `kind` 决定：`front` → `docs/<slug>.md`，`chapter` → `docs/chapters/<slug>.md`，`appendix` → `docs/appendices/<slug>.md`；插图目录按 slug 前缀推出（`01-…` → `figures/ch01`，`a-…` → `figures/appa`），可用 `figure_dir` 覆盖。
 
@@ -35,6 +35,7 @@ npm run build:all          # 全部书（内置 GITHUB_PAGES=true）→ _site/<s
 ## 约定与红线
 
 - 凭据不入库（环境变量或 `.env.local`）。`.gitignore` 已忽略 `*.pdf`、`**/docs-source/`、`node_modules/`、`**/docs/.vitepress/dist/`、`_site/`。
+- 面向读者的 `docs/` 内容不写制作过程注记（「OCR 还原」「PDF 还原」「校对范围」「本地私有构建」等，见 DEC-005）；这些只留在开发侧文件。
 - 是否公开、何时部署由人决定，AI 不触发部署；AI 的校对报告不得表述为「人工审校」。
 - 改脚本后的回归验证：用 `--source-dir` / `--docs-dir` 把输出指到临时目录跑完整条链，与现有 docs 对拍章节数、图片文件名集合、代码块数、图注/图片数。**不要覆盖现有 docs**。
 - 新增一本书的骨架：`books/<slug>/book.json`（`init_book.py` 出草稿再人工锁定）→ 抽取链 → `docs/`（index.md、config.mts、sidebar）→ `npm run build -- <slug>`。

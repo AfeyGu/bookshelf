@@ -36,6 +36,7 @@ bookshelf —— 多本 VitePress 电子书共用的仓库；每本书位于 `bo
 - 2026-12-30：T-002 完成（接入）；新建 T-003 启动翻译与校对。
 - 2026-12-30：T-003 完成：第二本书中译 + 轻校对（proofread 0 问题、build 通过）；docs/config/sidebar/首页中文化并去掉 OCR 类内部注记。
 - 2026-12-30：DEC-005：面向读者的内容不写内部流程注记；第一本书 index.md/config.mts 同步清理（「PDF 还原」「校对范围」「本地私有构建」等）。
+- 2026-12-30：README/AGENTS 同步（第二本中译状态、translation-glossary、DEC-005 约定）。
 
 ## Archive
 （暂无）
