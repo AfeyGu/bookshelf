@@ -22,7 +22,7 @@ npm run books              # 列出 books/ 下可构建的书
 npm run dev -- <slug>      # 本地开发服务器，例如 npm run dev -- linear-algebra-done-right
 npm run build -- <slug>    # 单书构建 → books/<slug>/docs/.vitepress/dist
 npm run preview -- <slug>  # 预览构建产物
-npm run build:all          # 全部书一起构建（GITHUB_PAGES=true）→ _site/<slug>/
+npm run build:all          # 全部书一起构建（GITHUB_PAGES=true）→ _site/<slug>/ + _site/index.html 书架入口
 ```
 
 只有一本书时 `<slug>` 可以省略。

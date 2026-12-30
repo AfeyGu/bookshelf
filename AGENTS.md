@@ -30,7 +30,7 @@ npm run build:all          # 全部书（内置 GITHUB_PAGES=true）→ _site/<s
 
 **站点装配**：`gen_sidebar.py` 从 book.json 的 chapters 生成 `docs/.vitepress/sidebar.generated.mts`，config.mts 里 `import sidebar` 使用（`Build-a-large-language-models` 的 config.mts 仍是手写 sidebar，尚无 generated 文件，两套不要混）。公式用 `markdown-it-mathjax3`，且必须在 `vue.template.compilerOptions.isCustomElement` 中声明 `mjx-*`，否则 Vue 报未知组件。
 
-**base 路径三处对齐**：config.mts 的 `base = process.env.GITHUB_PAGES === 'true' ? '/bookshelf/<slug>/' : '/'`（首段是 GitHub 仓库名，末段必须等于 `books/` 下的目录名）；`tools/bookshelf.mjs` 的 `build-all` 把各书 dist 复制到 `_site/<slug>/`；`.github/workflows/deploy-pages.yml` 上传 `_site`（push 到 main 自动部署，也可手动触发）。
+**base 路径三处对齐**：config.mts 的 `base = process.env.GITHUB_PAGES === 'true' ? '/bookshelf/<slug>/' : '/'`（首段是 GitHub 仓库名，末段必须等于 `books/` 下的目录名）；`tools/bookshelf.mjs` 的 `build-all` 把各书 dist 复制到 `_site/<slug>/` 并生成书架入口 `_site/index.html`（列出全部书的链接，标题取自各书 book.json）；`.github/workflows/deploy-pages.yml` 上传 `_site`（push 到 main 自动部署，也可手动触发）。
 
 ## 约定与红线
 

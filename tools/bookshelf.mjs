@@ -9,9 +9,10 @@
 //   node tools/bookshelf.mjs build-all
 //
 // <slug> 可省略：仓库里只有一本书时自动选中。
-// build-all 会对每本书以 GITHUB_PAGES=true 构建，并把 dist 复制到 _site/<slug>/。
+// build-all 会对每本书以 GITHUB_PAGES=true 构建，把 dist 复制到 _site/<slug>/，
+// 并在 _site/index.html 生成列出全部书的书架入口页。
 
-import { readdirSync, existsSync, cpSync, rmSync, mkdirSync } from 'node:fs'
+import { readdirSync, existsSync, cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
@@ -52,6 +53,57 @@ function runVite(command, slug, env = process.env) {
   if (r.status !== 0) process.exit(r.status ?? 1)
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+}
+
+// 书架总入口页：每本书的标题取自 book.json（缺失时退回 slug），链接到 _site/<slug>/
+function writeLanding(books) {
+  const items = books
+    .map((slug) => {
+      let title = slug
+      try {
+        const cfg = JSON.parse(readFileSync(join(booksDir, slug, 'book.json'), 'utf8'))
+        if (cfg.title) title = String(cfg.title)
+      } catch {}
+      return `      <li><a href="./${encodeURIComponent(slug)}/"><span class="title">${escapeHtml(title)}</span><span class="slug">${escapeHtml(slug)}</span></a></li>`
+    })
+    .join('\n')
+  const html = `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bookshelf</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #2c3e50; background: #f6f6f7; }
+    main { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
+    h1 { margin: 0 0 4px; font-size: 28px; }
+    p.sub { margin: 0 0 32px; color: #6b7280; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    a { display: block; padding: 16px 20px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; text-decoration: none; color: inherit; }
+    a:hover { border-color: #3451b2; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+    .title { display: block; font-size: 17px; font-weight: 600; }
+    .slug { display: block; margin-top: 4px; font-size: 13px; color: #6b7280; }
+    footer { margin-top: 40px; font-size: 13px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>bookshelf</h1>
+    <p class="sub">电子书架</p>
+    <ul>
+${items}
+    </ul>
+    <footer>个人学习用途整理，版权归原作者与出版方所有。</footer>
+  </main>
+</body>
+</html>
+`
+  writeFileSync(join(root, '_site', 'index.html'), html)
+  console.log('[bookshelf] -> _site/index.html')
+}
+
 function buildAll() {
   const books = findBooks()
   if (!books.length) fail('books/ 下没有书')
@@ -64,6 +116,7 @@ function buildAll() {
     cpSync(dist, dest, { recursive: true })
     console.log(`[bookshelf] -> _site/${slug}`)
   }
+  writeLanding(books)
   console.log(`[bookshelf] build-all 完成：${books.length} 本书 -> _site/`)
 }
 

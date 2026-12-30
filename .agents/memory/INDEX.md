@@ -32,6 +32,7 @@ bookshelf —— 多本 VitePress 电子书共用的仓库；每本书位于 `bo
 - 2026-12-30：T-001 完成（skill 泛化 + 多书化 + 验证），状态 completed。
 - 2026-12-30：新 key 写入 pdf-ocr/.env；第二本书 OCR 完成（T-002 active）。
 - 2026-12-30：linear-algebra-done-right 建 book.json / docs-source / docs，两书 build:all 通过（T-002）。
+- 2026-12-30：build-all 生成 `_site/index.html` 书架入口页（解决 Pages 根路径 404）；本地构建验证通过，未 push/部署。
 
 ## Archive
 （暂无）
