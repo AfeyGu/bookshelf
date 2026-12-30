@@ -2,6 +2,13 @@
 
 多本 VitePress 电子书共用的仓库：每本书一个目录，独立配置、独立构建，可一起部署到 GitHub Pages。
 
+## 在线访问
+
+书架入口：<https://afeygu.github.io/bookshelf/>
+
+- 从零构建大语言模型：<https://afeygu.github.io/bookshelf/Build-a-large-language-models/>
+- Linear Algebra Done Right：<https://afeygu.github.io/bookshelf/linear-algebra-done-right/>
+
 ## 收录的书
 
 | 目录 | 书名 | 来源 | 语言 |
