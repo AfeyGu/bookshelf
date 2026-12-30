@@ -1,7 +1,9 @@
 name: Deploy bookshelf to GitHub Pages
 
-# 仅手动触发：是否已获授权、是否公开、发布范围由人决定后再运行
+# push 到 main 自动部署；也可在 Actions 页手动 Run workflow
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
